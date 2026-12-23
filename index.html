@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>המוסד | סידור עבודה וזמינות צוות</title>
+  <title>HAMOSAD | סידור עבודה וזמינות צוות</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Anka";
@@ -23,211 +23,308 @@
     }
 
     :root {
-      --bg-cream: #FBF4E4;
-      --bg-card: #FFFFFF;
-      --orange: #D95D2B;
-      --orange-dark: #B6471C;
-      --mustard: #E5A92A;
-      --mustard-light: #F7D77E;
-      --mustard-soft: #FDF3D1;
-      --ink: #241F1C;
-      --ink-muted: #5F544C;
-      --ok-bg: #E2F4E9;
+      --cream: #F6EFE2;
+      --cream-soft: #FBF7EF;
+      --card: #FFFFFF;
+      --dark: #1E1916;
+      --dark-soft: #2B231E;
+      --orange: #CF5F27;
+      --orange-hover: #B8501E;
+      --mustard: #E3A528;
+      --mustard-soft: #F6E6BC;
+      --border: #E5D9C3;
+      --ink: #231D19;
+      --muted: #6E6258;
+      --ok-bg: #E4F3EA;
       --ok-text: #1B6A3A;
-      --bad-bg: #FDE5E1;
-      --bad-text: #A22A1B;
-      --shadow: 4px 4px 0 var(--ink);
-      --shadow-sm: 2px 2px 0 var(--ink);
-      --radius: 14px;
+      --bad-bg: #FCE7E4;
+      --bad-text: #A62B1E;
+      --shadow-sm: 0 2px 10px rgba(35, 29, 25, 0.06);
+      --shadow-md: 0 8px 26px rgba(35, 29, 25, 0.09);
+      --radius: 18px;
+      --pill: 999px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Anka", "Rubik", sans-serif;
-      background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(229, 169, 42, 0.28) 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
+      background: var(--cream);
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 48px;
+      line-height: 1.5;
+      padding-bottom: 56px;
     }
 
-    header.topbar {
-      background: var(--orange);
-      border-bottom: 3px solid var(--ink);
-      padding: 14px 16px;
-      color: #FFF;
+    /* TOP HEADER matching main site */
+    header.site-header {
+      background: rgba(246, 239, 226, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
-    .topbar-inner {
+    .header-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
-
-    .brand-badge {
-      background: var(--mustard);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      box-shadow: var(--shadow-sm);
-      border-radius: 10px;
-      padding: 4px 12px;
-      font-family: "Maccabi", "Secular One", "Anka", sans-serif;
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-meta .est {
-      font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--mustard-light);
-    }
-
-    .status-dot {
-      display: inline-flex;
+    .brand-link {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
-      background: rgba(255,255,255,0.2);
-      border: 1.5px solid #FFF;
-      border-radius: 999px;
-      padding: 2px 9px;
-      margin-top: 2px;
-      width: fit-content;
+      gap: 10px;
+      text-decoration: none;
     }
 
-    .mode-switch { display: flex; gap: 8px; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mustard);
+      flex-shrink: 0;
+    }
 
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: "Oswald", "Maccabi", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, var(--orange), var(--mustard));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-addr {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background: linear-gradient(180deg, rgba(24, 19, 16, 0.88), rgba(30, 24, 20, 0.94));
+      color: #FFF;
+      padding: 28px 16px 32px;
+      text-align: center;
+      border-bottom: 3px solid var(--mustard);
+    }
+
+    .hero-logo {
+      font-family: "Oswald", "Maccabi", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--mustard), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.05;
+    }
+
+    .hero-sub {
+      font-family: "Oswald", "Maccabi", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 2.5px;
+      color: #E8DFC8;
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: #CFC3AF;
+      margin-top: 8px;
+    }
+
+    /* PILL BUTTONS */
     .btn {
       font-family: "Anka", "Rubik", sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      border: 2.5px solid var(--ink);
-      border-radius: 10px;
-      padding: 8px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--pill);
+      padding: 8px 16px;
       cursor: pointer;
-      background: var(--bg-card);
+      background: var(--card);
       color: var(--ink);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
-    .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-    .btn-mustard { background: var(--mustard); color: var(--ink); }
-    .btn-orange { background: var(--orange); color: #FFF; }
-    .btn-soft { background: var(--mustard-soft); color: var(--ink); }
-    .btn-danger { background: var(--bad-bg); color: var(--bad-text); }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-width: 2px; white-space: nowrap; }
-    .btn-xs { padding: 2px 6px; font-size: 0.72rem; border-width: 1.5px; border-radius: 6px; box-shadow: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
 
-    .container { max-width: 1120px; margin: 20px auto; padding: 0 14px; }
+    .btn-mustard {
+      background: var(--mustard);
+      border-color: var(--mustard);
+      color: var(--dark);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFF;
+    }
+
+    .btn-orange:hover { background: var(--orange-hover); }
+
+    .btn-soft {
+      background: var(--cream-soft);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      background: var(--bad-bg);
+      border-color: #F3C4BE;
+      color: var(--bad-text);
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-xs { padding: 2px 7px; font-size: 0.72rem; box-shadow: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
 
     .card {
-      background: var(--bg-card);
-      border: 2.5px solid var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 20px;
       margin-bottom: 18px;
     }
 
-    .card-title {
-      font-family: "Maccabi", "Secular One", "Anka", sans-serif;
-      font-size: 1.4rem;
-      font-weight: 900;
-      margin-bottom: 10px;
+    .section-heading {
+      font-family: "Maccabi", "Anka", "Rubik", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 12px;
+      text-align: center;
     }
 
-    .card-sub { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 14px; }
-
-    .pill-tag {
-      display: inline-block;
+    .card-title {
       font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      background: var(--mustard-light);
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
       margin-bottom: 8px;
     }
 
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
     .manager-banner {
-      background: var(--mustard-light);
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: var(--mustard-soft);
+      border: 1.5px solid var(--mustard);
+      border-radius: 14px;
+      padding: 12px 16px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
     }
 
     .manager-banner-title {
-      font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      font-weight: 900;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 3px;
     }
 
-    .manager-banner-text { font-size: 0.95rem; white-space: pre-wrap; }
+    .manager-banner-text {
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
 
     .hidden { display: none !important; }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     label.field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.88rem;
+      gap: 6px;
+      font-size: 0.86rem;
       font-weight: 700;
-    }
-
-    .week-nav { display: flex; gap: 6px; align-items: center; }
-    .week-nav input {
-      text-align: center;
-      font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      font-weight: 700;
+      color: var(--ink);
     }
 
     select, input[type="text"], input[type="password"], textarea {
       font-family: "Anka", "Rubik", sans-serif;
-      font-size: 0.95rem;
-      padding: 9px 11px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      background: #FFFDF8;
+      font-size: 0.94rem;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--cream-soft);
       color: var(--ink);
       width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
     }
 
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--orange);
+      background: #FFF;
+    }
+
+    .week-nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .week-nav input {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* DAY CARDS - UNIFORM ACROSS ALL 7 DAYS */
     .day-card {
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
       margin-bottom: 10px;
-      background: #FFFBF0;
+      background: var(--cream-soft);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .day-card.missing { border-color: var(--bad-text); background: #FFF4F2; }
+    .day-card.missing {
+      border-color: var(--bad-text);
+      background: #FFF5F3;
+    }
 
     .day-header {
       display: flex;
@@ -236,19 +333,31 @@
       gap: 8px;
       flex-wrap: nowrap;
       margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px dashed #C7B99B;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
     }
 
     .day-name {
       font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      font-size: 1rem;
-      font-weight: 900;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
       white-space: nowrap;
     }
 
-    .req-star { color: var(--bad-text); font-weight: 900; font-size: 1.15rem; margin-right: 4px; }
-    .quick-actions { display: flex; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+    .req-star {
+      color: var(--bad-text);
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-right: 3px;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
 
     .shift-row {
       display: flex;
@@ -256,48 +365,54 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: nowrap;
-      padding: 6px 0;
+      padding: 5px 0;
     }
 
-    .shift-label { font-weight: 700; font-size: 0.92rem; min-width: 72px; white-space: nowrap; }
-    .seg-group { display: flex; gap: 8px; flex-wrap: nowrap; }
-
-    .seg-btn {
-      font-family: "Anka", "Rubik", sans-serif;
-      font-size: 0.88rem;
+    .shift-label {
       font-weight: 700;
-      padding: 7px 16px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      background: #FFF;
+      font-size: 0.9rem;
+      min-width: 68px;
       color: var(--ink);
-      cursor: pointer;
       white-space: nowrap;
     }
 
-    .seg-btn.active-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
-    .seg-btn.active-no { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-text); }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #FFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      border: 2px solid var(--mustard);
-      box-shadow: var(--shadow);
-      z-index: 90;
+    .seg-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
+    .seg-btn {
+      font-family: "Anka", "Rubik", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--pill);
+      background: #FFF;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .seg-btn.active-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-text);
+    }
+
+    .seg-btn.active-no {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: var(--bad-text);
+    }
+
+    /* MANAGER TOOLBAR */
     .mgr-toolbar-panel {
-      background: var(--mustard-soft);
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 12px 14px;
       margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
@@ -312,34 +427,55 @@
     }
 
     .mgr-tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--mustard); }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFF;
+    }
 
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* SCHEDULE TABLE */
     .table-wrap {
       overflow-x: auto;
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
       background: #FFF;
     }
 
     table.sched-table { width: 100%; border-collapse: collapse; min-width: 860px; }
     table.sched-table th, table.sched-table td {
-      border: 1.5px solid var(--ink);
+      border: 1px solid var(--border);
       padding: 8px 6px;
       vertical-align: top;
       text-align: center;
     }
+
     table.sched-table th {
+      background: var(--mustard-soft);
       font-family: "Maccabi", "Anka", "Rubik", sans-serif;
-      background: var(--mustard-light);
-      font-size: 0.95rem;
-      font-weight: 900;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--dark);
     }
 
-    .slot-box { border: 1.5px solid var(--ink); border-radius: 8px; padding: 5px; margin-bottom: 6px; font-size: 0.8rem; }
-    .slot-box.morning { background: #FDEBD0; }
-    .slot-box.mid { background: #E3F4E1; }
-    .slot-box.evening { background: #E1ECF7; }
+    .slot-box {
+      border: 1px solid rgba(35, 29, 25, 0.12);
+      border-radius: 10px;
+      padding: 6px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .slot-box.morning { background: #FDF0DC; }
+    .slot-box.mid { background: #E7F3E5; }
+    .slot-box.evening { background: #E7EFF8; }
 
     .slot-head {
       display: flex;
@@ -349,45 +485,44 @@
       margin-bottom: 4px;
     }
 
-    .slot-time { font-size: 0.72rem; color: var(--ink-muted); font-weight: 700; text-align: right; }
-    .slot-actions { display: flex; gap: 2px; flex-shrink: 0; }
-    .slot-select { font-size: 0.8rem; padding: 4px; border: 1.5px solid var(--ink); border-radius: 6px; background: #FFF; font-weight: 700; }
+    .slot-time { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-align: right; }
+    .slot-actions { display: flex; gap: 3px; flex-shrink: 0; }
+    .slot-select { font-size: 0.8rem; padding: 4px 6px; border-radius: 8px; background: #FFF; font-weight: 700; }
 
     .status-badge {
       display: inline-block;
       margin-top: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.7rem;
+      padding: 2px 9px;
+      border-radius: var(--pill);
+      font-size: 0.72rem;
       font-weight: 700;
-      border: 1px solid var(--ink);
     }
     .status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .status-bad { background: var(--bad-bg); color: var(--bad-text); }
 
+    /* ROSTER */
     .roster-table { width: 100%; border-collapse: collapse; }
-    .roster-table th, .roster-table td { border-bottom: 1.5px solid #E6DAC0; padding: 10px 8px; text-align: right; }
+    .roster-table th, .roster-table td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: right; }
 
-    .rating-pills { display: flex; gap: 4px; }
+    .rating-pills { display: flex; gap: 5px; }
     .rate-btn {
       width: 30px;
       height: 30px;
-      border-radius: 8px;
-      border: 2px solid var(--ink);
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
       background: #FFF;
-      font-family: "Maccabi", "Anka", sans-serif;
-      font-weight: 900;
+      font-weight: 800;
       cursor: pointer;
     }
-    .rate-btn.active { background: var(--orange); color: #FFF; }
+    .rate-btn.active { background: var(--orange); border-color: var(--orange); color: #FFF; }
 
-    .bar-track { height: 12px; background: #EFE4CA; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; min-width: 120px; }
-    .bar-fill { height: 100%; background: var(--orange); }
+    .bar-track { height: 10px; background: #EFE6D6; border-radius: var(--pill); overflow: hidden; min-width: 120px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--mustard)); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(36, 31, 28, 0.65);
+      background: rgba(24, 19, 16, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -396,44 +531,71 @@
     }
 
     .modal {
-      background: var(--bg-card);
-      border: 3px solid var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
       max-width: 96vw;
       max-height: 92vh;
       overflow: auto;
-      padding: 18px;
+      padding: 20px;
       min-width: 300px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: #FFF;
+      padding: 10px 20px;
+      border-radius: var(--pill);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">המוסד</div>
-        <div class="brand-meta">
-          <span class="est">EST.24 • סידור עבודה וזמינות צוות</span>
-          <span class="status-dot" id="storageStatus">● מצב מקומי (מוכן לחיבור Firebase)</span>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-link">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 16c0-6 5.4-10 12-10s12 4 12 10H6z"/>
+            <line x1="5" y1="20" x2="31" y2="20"/>
+            <path d="M6 24h24v2c0 2.5-2 4-4.5 4h-15C8 30 6 28.5 6 26v-2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">HAMOSAD</span>
+          <span class="brand-addr">אבן גבירול 67, תל אביב</span>
         </div>
       </div>
+
       <div class="mode-switch">
-        <button class="btn btn-mustard" id="btnEmployeeMode" type="button">מסך עובד</button>
-        <button class="btn" id="btnManagerMode" type="button">מסך מנהל</button>
+        <button class="btn btn-sm btn-orange" id="btnEmployeeMode" type="button">מסך עובד</button>
+        <button class="btn btn-sm btn-soft" id="btnManagerMode" type="button">מנהל</button>
       </div>
     </div>
   </header>
+
+  <section class="hero-banner">
+    <div class="hero-logo">HAMOSAD</div>
+    <div class="hero-sub">WORK SCHEDULES</div>
+    <p class="hero-desc">טופס זמינות ואילוצים שבועי לצוות הדלפק</p>
+  </section>
 
   <main class="container">
     <!-- EMPLOYEE VIEW -->
     <section id="employeeView">
       <div class="card">
-        <span class="pill-tag">טופס שבועי לצוות</span>
-        <h1 class="card-title">שליחת זמינות ואילוצים לשבוע הקרוב</h1>
+        <h2 class="section-heading">זמינות לשבוע הקרוב</h2>
 
         <div id="empManagerNoticeBox" class="manager-banner hidden">
-          <div class="manager-banner-title">📢 הודעה חשובה מהנהלת המוסד לסידור השבועי:</div>
+          <div class="manager-banner-title">📢 הודעה מהנהלת המוסד:</div>
           <div id="empManagerNoticeText" class="manager-banner-text"></div>
         </div>
 
@@ -454,46 +616,44 @@
 
         <div id="empDaysContainer"></div>
 
-        <label class="field" style="margin-top:12px;">
+        <label class="field" style="margin-top:14px;">
           הערה קצרה לשבוע (אופציונלי)
           <textarea id="empNoteInput" rows="2" placeholder="לדוגמה: מבחן בראשון בבוקר / לא יכול להגיע לפני 18:00..."></textarea>
         </label>
 
-        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <button class="btn btn-orange" id="btnSubmitAvail" type="button">שלח אילוצים ✓</button>
-          <span id="empSavedMsg" style="font-size:0.9rem; font-weight:700;"></span>
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
+          <button class="btn btn-mustard" id="btnSubmitAvail" type="button" style="padding:11px 28px; font-size:0.98rem;">שלח אילוצים ✓</button>
+          <span id="empSavedMsg" style="font-size:0.9rem; font-weight:700; width:100%; text-align:center;"></span>
         </div>
       </div>
     </section>
 
     <!-- MANAGER PIN LOCK -->
     <section id="managerLockView" class="hidden">
-      <div class="card" style="max-width:420px; margin:40px auto; text-align:center;">
-        <span class="pill-tag">אזור מוגן</span>
-        <h2 class="card-title">כניסת מנהל</h2>
+      <div class="card" style="max-width:400px; margin:30px auto; text-align:center;">
+        <h2 class="section-heading" style="margin-bottom:6px;">כניסת מנהל</h2>
         <p class="card-sub">הזן קוד מנהל לצפייה בלוח המשמרות, הדירוגים והשיבוץ האוטומטי.</p>
-        <input type="password" id="managerPinInput" inputmode="numeric" placeholder="קוד מנהל (2030)" style="text-align:center; font-size:1.2rem; margin-bottom:12px;" />
+        <input type="password" id="managerPinInput" inputmode="numeric" placeholder="קוד מנהל" style="text-align:center; font-size:1.15rem; margin-bottom:14px;" />
         <div style="display:flex; gap:8px; justify-content:center;">
           <button class="btn btn-orange" id="btnUnlockManager" type="button">כניסה</button>
-          <button class="btn" id="btnCancelLock" type="button">חזור</button>
+          <button class="btn btn-soft" id="btnCancelLock" type="button">חזור</button>
         </div>
       </div>
     </section>
 
     <!-- MANAGER VIEW -->
     <section id="managerView" class="hidden">
-      <!-- UNIFIED MANAGER TOOLBAR -->
       <div class="mgr-toolbar-panel">
         <div class="mgr-toolbar-row">
           <div class="mgr-tab-group">
-            <button class="btn tab-btn active" data-tab="schedule" type="button">📅 סידור ומשמרות</button>
-            <button class="btn tab-btn" data-tab="roster" type="button">👥 ניהול צוות ודירוג</button>
-            <button class="btn tab-btn" data-tab="analytics" type="button">📊 היסטוריית זמינות</button>
+            <button class="btn btn-sm tab-btn active" data-tab="schedule" type="button">📅 סידור ומשמרות</button>
+            <button class="btn btn-sm tab-btn" data-tab="roster" type="button">👥 ניהול צוות ודירוג</button>
+            <button class="btn btn-sm tab-btn" data-tab="analytics" type="button">📊 היסטוריית זמינות</button>
           </div>
-          <div class="week-nav" style="max-width:250px;">
-            <button class="btn btn-sm" id="btnPrevWeekMgr" type="button">◀</button>
+          <div class="week-nav" style="max-width:240px;">
+            <button class="btn btn-sm btn-soft" id="btnPrevWeekMgr" type="button">◀</button>
             <input type="text" id="mgrWeekInput" readonly />
-            <button class="btn btn-sm" id="btnNextWeekMgr" type="button">▶</button>
+            <button class="btn btn-sm btn-soft" id="btnNextWeekMgr" type="button">▶</button>
           </div>
         </div>
       </div>
@@ -501,11 +661,11 @@
       <!-- TAB: SCHEDULE -->
       <div id="tab-schedule" class="card">
         <h2 class="card-title">סידור עבודה שבועי — המוסד</h2>
-        <p class="card-sub">אפשר לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה בכל יום (+ משמרת) בלי לשנות את שאר השבועות.</p>
+        <p class="card-sub">ניתן לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה בכל יום (+ משמרת) באופן נקודתי לשבוע הנבחר.</p>
 
-        <div style="background:var(--mustard-soft); border:2px solid var(--ink); border-radius:12px; padding:12px; margin-bottom:14px;">
+        <div class="manager-banner">
           <label class="field">
-            📢 הודעת מנהל לעובדים לשבוע הנבחר (מוצגת לכל מי שנכנס למלא):
+            📢 הודעת מנהל לעובדים לשבוע הנבחר (מוצגת בראש מסך העובד):
             <textarea id="managerWeeklyNoticeInput" rows="2" placeholder="למשל: אירוע בחמישי בערב, צריך תגבור..."></textarea>
           </label>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
@@ -515,17 +675,17 @@
         </div>
 
         <div class="toolbar">
-          <button class="btn btn-mustard" id="btnAutoSchedule" type="button">שבץ שבוע אוטומטית ⚡</button>
-          <button class="btn btn-orange" id="btnOpenPngModal" type="button">צפה בטבלה / הורד PNG</button>
-          <button class="btn btn-soft" id="btnCopyWaText" type="button">העתק טקסט לוואטסאפ</button>
-          <button class="btn" id="btnResetWeekSlots" type="button">אפס מבנה משמרות</button>
-          <button class="btn btn-danger" id="btnClearSchedule" type="button">נקה שיבוץ</button>
+          <button class="btn btn-mustard btn-sm" id="btnAutoSchedule" type="button">שבץ שבוע אוטומטית ⚡</button>
+          <button class="btn btn-orange btn-sm" id="btnOpenPngModal" type="button">צפה בטבלה / הורד PNG</button>
+          <button class="btn btn-soft btn-sm" id="btnCopyWaText" type="button">העתק טקסט לוואטסאפ</button>
+          <button class="btn btn-soft btn-sm" id="btnResetWeekSlots" type="button">אפס מבנה משמרות</button>
+          <button class="btn btn-danger btn-sm" id="btnClearSchedule" type="button">נקה שיבוץ</button>
         </div>
 
         <div class="table-wrap">
           <table class="sched-table" id="managerScheduleTable"></table>
         </div>
-        <p style="font-size:0.82rem; color:var(--ink-muted); margin-top:8px;">
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:8px;">
           * הסימון (א') ו-(ב') מתייחס לעובד א' ועובד ב' בצ'קליסט סגירה.
         </p>
       </div>
@@ -533,15 +693,15 @@
       <!-- TAB: ROSTER -->
       <div id="tab-roster" class="card hidden">
         <h2 class="card-title">ניהול צוות ודירוג מקצועיות</h2>
-        <p class="card-sub"><strong>דירוג 1–5 (5 = הכי מקצועי).</strong> רק מנהל רואה את הדירוגים — הם מוסתרים לגמרי ממסך העובדים.</p>
+        <p class="card-sub"><strong>דירוג 1–5 (5 = הכי מקצועי).</strong> הדירוגים גלויים למנהל בלבד ומוסתרים לגמרי מהעובדים.</p>
 
-        <div style="background:var(--mustard-soft); border:2px solid var(--ink); border-radius:12px; padding:12px; margin-bottom:16px;">
-          <div style="font-weight:900; margin-bottom:8px;">הוספת עובד חדש לצוות</div>
+        <div class="manager-banner" style="background:var(--cream-soft); border-color:var(--border);">
+          <div style="font-weight:800; margin-bottom:8px;">הוספת עובד חדש לצוות</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="newEmpName" placeholder="שם העובד/ת" style="max-width:220px;" />
-            <label style="font-weight:700; display:flex; align-items:center; gap:6px;">
+            <label style="font-weight:700; display:flex; align-items:center; gap:6px; font-size:0.88rem;">
               דירוג:
-              <select id="newEmpRating" style="width:76px;">
+              <select id="newEmpRating" style="width:74px;">
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3" selected>3</option>
@@ -549,7 +709,7 @@
                 <option value="5">5</option>
               </select>
             </label>
-            <button class="btn btn-orange" id="btnAddEmployee" type="button">הוסף עובד +</button>
+            <button class="btn btn-orange btn-sm" id="btnAddEmployee" type="button">הוסף עובד +</button>
           </div>
         </div>
 
@@ -579,13 +739,13 @@
   <!-- SHIFT EDIT / ADD MODAL -->
   <div id="slotModal" class="modal-backdrop hidden">
     <div class="modal" style="max-width:400px;">
-      <h3 id="slotModalTitle" style="font-family:'Maccabi','Anka',sans-serif; font-weight:900; font-size:1.2rem; margin-bottom:12px;">עריכת משמרת</h3>
+      <h3 id="slotModalTitle" class="card-title" style="margin-bottom:12px;">עריכת משמרת</h3>
       <label class="field" style="margin-bottom:10px;">
         שעות / תיאור המשמרת
         <input type="text" id="slotTimeInput" placeholder="לדוגמה: 19:30–סגירה (תגבור)" />
       </label>
       <label class="field" style="margin-bottom:14px;">
-        סוג משמרת (לצבע ולחוקי איזון)
+        סוג משמרת
         <select id="slotTypeInput">
           <option value="morning">בוקר (10:30 / פתיחה)</option>
           <option value="mid">ביניים / צהריים</option>
@@ -593,8 +753,8 @@
         </select>
       </label>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn" id="btnCancelSlotModal" type="button">ביטול</button>
-        <button class="btn btn-orange" id="btnSaveSlotModal" type="button">שמור ✓</button>
+        <button class="btn btn-soft btn-sm" id="btnCancelSlotModal" type="button">ביטול</button>
+        <button class="btn btn-orange btn-sm" id="btnSaveSlotModal" type="button">שמור ✓</button>
       </div>
     </div>
   </div>
@@ -603,13 +763,13 @@
   <div id="pngModal" class="modal-backdrop hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-        <h3 style="font-family:'Maccabi','Anka',sans-serif; font-weight:900; font-size:1.15rem;">תצוגת טבלה להורדה (PNG)</h3>
-        <button class="btn btn-sm" id="btnClosePngModal" type="button">סגור ✕</button>
+        <h3 class="card-title" style="margin-bottom:0;">תצוגת טבלה להורדה (PNG)</h3>
+        <button class="btn btn-soft btn-sm" id="btnClosePngModal" type="button">סגור ✕</button>
       </div>
-      <canvas id="scheduleCanvas" style="max-width:100%; height:auto; border:2px solid var(--ink); border-radius:8px; display:block;"></canvas>
+      <canvas id="scheduleCanvas" style="max-width:100%; height:auto; border:1px solid var(--border); border-radius:10px; display:block;"></canvas>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn btn-orange" id="btnDownloadPng" type="button">הורד כתמונה (PNG)</button>
-        <button class="btn btn-mustard" id="btnCopyPng" type="button">העתק תמונה ללוח</button>
+        <button class="btn btn-orange btn-sm" id="btnDownloadPng" type="button">הורד כתמונה (PNG)</button>
+        <button class="btn btn-mustard btn-sm" id="btnCopyPng" type="button">העתק תמונה ללוח</button>
       </div>
     </div>
   </div>
@@ -619,11 +779,11 @@
   <script>
     (function () {
       const MANAGER_PIN = "2030";
-      const LS_ROSTER_KEY = "hamosad_roster_v8";
-      const LS_AVAIL_KEY = "hamosad_avail_v8";
-      const LS_SCHED_KEY = "hamosad_sched_v8";
-      const LS_SLOTS_KEY = "hamosad_slots_v8";
-      const LS_NOTICE_KEY = "hamosad_weekly_notice_v8";
+      const LS_ROSTER_KEY = "hamosad_roster_v9";
+      const LS_AVAIL_KEY = "hamosad_avail_v9";
+      const LS_SCHED_KEY = "hamosad_sched_v9";
+      const LS_SLOTS_KEY = "hamosad_slots_v9";
+      const LS_NOTICE_KEY = "hamosad_weekly_notice_v9";
 
       const DEFAULT_ROSTER = [
         { id: "itai", name: "איתי", rating: 5 },
@@ -716,9 +876,7 @@
         return d;
       }
 
-      function formatDM(date) {
-        return `${date.getDate()}/${date.getMonth() + 1}`;
-      }
+      function formatDM(date) { return `${date.getDate()}/${date.getMonth() + 1}`; }
 
       function getWeekKey(sundayDate) {
         const y = sundayDate.getFullYear();
@@ -836,7 +994,7 @@
       }
 
       function initDraftForEmployee(empId) {
-        const existing = getWeekAvail()[empId]?.days || {};
+        const existing = empId ? (getWeekAvail()[empId]?.days || {}) : {};
         state.draftAvail = {};
         state.validationActive = false;
         BASE_DAYS.forEach(d => {
@@ -845,15 +1003,17 @@
             evening: existing[d.key]?.evening || ""
           };
         });
-        document.getElementById("empNoteInput").value = getWeekAvail()[empId]?.note || "";
+        document.getElementById("empNoteInput").value = empId ? (getWeekAvail()[empId]?.note || "") : "";
         document.getElementById("empSavedMsg").textContent = "";
       }
 
       function renderEmployeeSelect() {
         const sel = document.getElementById("empNameSelect");
         const current = sel.value;
-        sel.innerHTML = state.roster.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
+        sel.innerHTML = `<option value="">— בחר/י שם —</option>` +
+          state.roster.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
         if (current && state.roster.some(e => e.id === current)) sel.value = current;
+        else sel.value = "";
         initDraftForEmployee(sel.value);
         renderEmployeeDays();
       }
@@ -938,7 +1098,7 @@
         const avail = getWeekAvail();
         const sched = getWeekSched();
 
-        const thead = `<thead><tr>${weekTpl.map(d => `<th>${d.label}<br><span style="font-size:0.78rem;font-weight:700;">${d.date}</span></th>`).join("")}</tr></thead>`;
+        const thead = `<thead><tr>${weekTpl.map(d => `<th>${d.label}<br><span style="font-size:0.78rem;font-weight:600;">${d.date}</span></th>`).join("")}</tr></thead>`;
         const bodyCells = weekTpl.map(d => {
           const slotsHtml = d.slots.map(s => {
             const assigned = sched[s.id] || "";
@@ -952,7 +1112,7 @@
                 <div class="slot-head">
                   <div class="slot-time">${s.time}</div>
                   <div class="slot-actions">
-                    <button type="button" class="btn btn-xs" data-edit-day="${d.key}" data-edit-slot="${s.id}" title="ערוך שעות">✎</button>
+                    <button type="button" class="btn btn-xs btn-soft" data-edit-day="${d.key}" data-edit-slot="${s.id}" title="ערוך שעות">✎</button>
                     <button type="button" class="btn btn-xs btn-danger" data-del-day="${d.key}" data-del-slot="${s.id}" title="מחק משמרת">✕</button>
                   </div>
                 </div>
@@ -1068,7 +1228,7 @@
         const tbody = document.getElementById("rosterTableBody");
         tbody.innerHTML = state.roster.map(emp => `
           <tr>
-            <td style="font-weight:900;">${emp.name}</td>
+            <td style="font-weight:800;">${emp.name}</td>
             <td>
               <div class="rating-pills">
                 ${[1,2,3,4,5].map(n => `<button type="button" class="rate-btn ${emp.rating === n ? "active" : ""}" data-rate-id="${emp.id}" data-rate-val="${n}">${n}</button>`).join("")}
@@ -1139,10 +1299,10 @@
           }
           const pct = Math.round((availDays / 7) * 100);
           return `
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1.5px solid #EFE4CA;">
-              <div style="font-weight:900; min-width:90px;">${emp.name}</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);">
+              <div style="font-weight:800; min-width:90px;">${emp.name}</div>
               <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;"></div></div>
-              <div style="font-weight:700; min-width:110px; text-align:left;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
+              <div style="font-weight:700; min-width:105px; text-align:left; font-size:0.86rem;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
             </div>
           `;
         }).join("");
@@ -1156,47 +1316,47 @@
         const W = 1260, H = 160 + maxSlots * 74 + 40;
         canvas.width = W; canvas.height = H;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#FBF4E4";
+        ctx.fillStyle = "#F6EFE2";
         ctx.fillRect(0, 0, W, H);
 
-        ctx.fillStyle = "#D95D2B";
+        ctx.fillStyle = "#1E1916";
         ctx.fillRect(0, 0, W, 68);
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 30px Maccabi, Rubik, sans-serif";
+        ctx.fillStyle = "#E3A528";
+        ctx.font = "bold 30px Rubik, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(`המוסד — סידור עבודה שבועי (${currentWeekRangeText()})`, W / 2, 44);
+        ctx.fillText(`HAMOSAD — סידור עבודה שבועי (${currentWeekRangeText()})`, W / 2, 44);
 
         const colW = (W - 40) / 7;
         weekTpl.forEach((d, idx) => {
           const x = W - 20 - (idx + 1) * colW;
-          ctx.fillStyle = "#F7D77E";
+          ctx.fillStyle = "#F6E6BC";
           ctx.fillRect(x, 84, colW - 4, 52);
-          ctx.strokeStyle = "#241F1C";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#E5D9C3";
+          ctx.lineWidth = 1.5;
           ctx.strokeRect(x, 84, colW - 4, 52);
-          ctx.fillStyle = "#241F1C";
-          ctx.font = "bold 18px Maccabi, Rubik, sans-serif";
+          ctx.fillStyle = "#231D19";
+          ctx.font = "bold 18px Rubik, sans-serif";
           ctx.fillText(d.label, x + (colW - 4) / 2, 108);
-          ctx.font = "14px Anka, Rubik, sans-serif";
+          ctx.font = "14px Rubik, sans-serif";
           ctx.fillText(d.date, x + (colW - 4) / 2, 128);
 
           d.slots.forEach((s, sIdx) => {
             const y = 144 + sIdx * 72;
-            ctx.fillStyle = s.type === "morning" ? "#FDEBD0" : s.type === "mid" ? "#E3F4E1" : "#E1ECF7";
+            ctx.fillStyle = s.type === "morning" ? "#FDF0DC" : s.type === "mid" ? "#E7F3E5" : "#E7EFF8";
             ctx.fillRect(x, y, colW - 4, 64);
             ctx.strokeRect(x, y, colW - 4, 64);
             const empName = state.roster.find(e => e.id === sched[s.id])?.name || "—";
-            ctx.fillStyle = "#241F1C";
-            ctx.font = "bold 18px Anka, Rubik, sans-serif";
+            ctx.fillStyle = "#231D19";
+            ctx.font = "bold 18px Rubik, sans-serif";
             ctx.fillText(empName, x + (colW - 4) / 2, y + 28);
-            ctx.fillStyle = "#5F544C";
-            ctx.font = "13px Anka, Rubik, sans-serif";
+            ctx.fillStyle = "#6E6258";
+            ctx.font = "13px Rubik, sans-serif";
             ctx.fillText(s.time, x + (colW - 4) / 2, y + 50);
           });
         });
 
-        ctx.fillStyle = "#5F544C";
-        ctx.font = "15px Anka, Rubik, sans-serif";
+        ctx.fillStyle = "#6E6258";
+        ctx.font = "15px Rubik, sans-serif";
         ctx.fillText("* הסימון (א') ו-(ב') מתייחס לעובד א' ועובד ב' בצ'קליסט סגירה.", W / 2, H - 20);
       }
 
@@ -1213,10 +1373,19 @@
       });
 
       document.getElementById("btnSubmitAvail").addEventListener("click", () => {
+        const msgEl = document.getElementById("empSavedMsg");
+        const empId = document.getElementById("empNameSelect").value;
+        if (!empId) {
+          msgEl.style.color = "var(--bad-text)";
+          msgEl.textContent = "נא לבחור את שמך מהרשימה לפני השליחה";
+          document.getElementById("empNameSelect").focus();
+          showToast("נא לבחור שם עובד/ת");
+          return;
+        }
+
         state.validationActive = true;
         renderEmployeeDays();
         const firstMissing = getWeekTemplate().find(d => !state.draftAvail[d.key].morning || !state.draftAvail[d.key].evening);
-        const msgEl = document.getElementById("empSavedMsg");
 
         if (firstMissing) {
           msgEl.style.color = "var(--bad-text)";
@@ -1226,7 +1395,6 @@
           return;
         }
 
-        const empId = document.getElementById("empNameSelect").value;
         getWeekAvail()[empId] = {
           days: JSON.parse(JSON.stringify(state.draftAvail)),
           note: document.getElementById("empNoteInput").value.trim(),
@@ -1234,7 +1402,7 @@
         };
         saveAll();
         msgEl.style.color = "var(--ok-text)";
-        msgEl.textContent = "נשמר בהצלחה ✓";
+        msgEl.textContent = "האילוצים נשלחו ונשמרו בהצלחה ✓";
         showToast("האילוצים נשמרו בהצלחה!");
       });
 
@@ -1300,15 +1468,15 @@
         empView.classList.remove("hidden");
         lockView.classList.add("hidden");
         mgrView.classList.add("hidden");
-        btnEmp.classList.add("btn-mustard");
-        btnMgr.classList.remove("btn-mustard");
+        btnEmp.classList.add("btn-orange"); btnEmp.classList.remove("btn-soft");
+        btnMgr.classList.add("btn-soft"); btnMgr.classList.remove("btn-orange");
         renderWeeklyNotice();
       });
 
       btnMgr.addEventListener("click", () => {
         empView.classList.add("hidden");
-        btnEmp.classList.remove("btn-mustard");
-        btnMgr.classList.add("btn-mustard");
+        btnMgr.classList.add("btn-orange"); btnMgr.classList.remove("btn-soft");
+        btnEmp.classList.add("btn-soft"); btnEmp.classList.remove("btn-orange");
         if (state.managerUnlocked) {
           mgrView.classList.remove("hidden");
           lockView.classList.add("hidden");

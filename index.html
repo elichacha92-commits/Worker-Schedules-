@@ -1434,7 +1434,9 @@
         const time = document.getElementById("slotTimeInput").value.trim();
         const type = document.getElementById("slotTypeInput").value;
         if (!time) return showToast("יש להזין שעות משמרת");
-        const period = type === "morning" ? "morning" : "evening";
+        const startHourMatch = time.match(/^(\d{1,2})/);
+const startHour = startHourMatch ? parseInt(startHourMatch[1], 10) : null;
+const period = (type === "morning" && (startHour === null || startHour < 14)) ? "morning" : "evening";
         const ctx = state.editingSlotCtx;
         const map = getWeekSlotsMap();
 

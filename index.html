@@ -56,7 +56,6 @@
       padding-bottom: 56px;
     }
 
-    /* TOP HEADER matching main site */
     header.site-header {
       background: rgba(246, 239, 226, 0.96);
       backdrop-filter: blur(8px);
@@ -122,7 +121,6 @@
       align-items: center;
     }
 
-    /* HERO BANNER */
     .hero-banner {
       background: linear-gradient(180deg, rgba(24, 19, 16, 0.88), rgba(30, 24, 20, 0.94));
       color: #FFF;
@@ -157,7 +155,6 @@
       margin-top: 8px;
     }
 
-    /* PILL BUTTONS */
     .btn {
       font-family: "Anka", "Rubik", sans-serif;
       font-size: 0.88rem;
@@ -176,32 +173,11 @@
     .btn:hover { transform: translateY(-1px); }
     .btn:active { transform: translateY(0); }
 
-    .btn-mustard {
-      background: var(--mustard);
-      border-color: var(--mustard);
-      color: var(--dark);
-    }
-
-    .btn-orange {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #FFF;
-    }
-
+    .btn-mustard { background: var(--mustard); border-color: var(--mustard); color: var(--dark); }
+    .btn-orange { background: var(--orange); border-color: var(--orange); color: #FFF; }
     .btn-orange:hover { background: var(--orange-hover); }
-
-    .btn-soft {
-      background: var(--cream-soft);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-
-    .btn-danger {
-      background: var(--bad-bg);
-      border-color: #F3C4BE;
-      color: var(--bad-text);
-    }
-
+    .btn-soft { background: var(--cream-soft); border-color: var(--border); color: var(--ink); }
+    .btn-danger { background: var(--bad-bg); border-color: #F3C4BE; color: var(--bad-text); }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
     .btn-xs { padding: 2px 7px; font-size: 0.72rem; box-shadow: none; }
 
@@ -300,18 +276,9 @@
       background: #FFF;
     }
 
-    .week-nav {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .week-nav { display: flex; gap: 6px; align-items: center; }
+    .week-nav input { text-align: center; font-weight: 700; }
 
-    .week-nav input {
-      text-align: center;
-      font-weight: 700;
-    }
-
-    /* DAY CARDS - UNIFORM ACROSS ALL 7 DAYS */
     .day-card {
       border: 1.5px solid var(--border);
       border-radius: 16px;
@@ -352,12 +319,7 @@
       margin-right: 3px;
     }
 
-    .quick-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: nowrap;
-      flex-shrink: 0;
-    }
+    .quick-actions { display: flex; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
 
     .shift-row {
       display: flex;
@@ -376,11 +338,7 @@
       white-space: nowrap;
     }
 
-    .seg-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
+    .seg-group { display: flex; gap: 8px; flex-wrap: nowrap; }
 
     .seg-btn {
       font-family: "Anka", "Rubik", sans-serif;
@@ -396,19 +354,9 @@
       transition: all 0.12s ease;
     }
 
-    .seg-btn.active-ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: var(--ok-text);
-    }
+    .seg-btn.active-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-text); }
+    .seg-btn.active-no { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-text); }
 
-    .seg-btn.active-no {
-      background: var(--bad-bg);
-      color: var(--bad-text);
-      border-color: var(--bad-text);
-    }
-
-    /* MANAGER TOOLBAR */
     .mgr-toolbar-panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -427,21 +375,9 @@
     }
 
     .mgr-tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #FFF;
-    }
+    .tab-btn.active { background: var(--orange); border-color: var(--orange); color: #FFF; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    /* SCHEDULE TABLE */
     .table-wrap {
       overflow-x: auto;
       border: 1.5px solid var(--border);
@@ -476,6 +412,20 @@
     .slot-box.morning { background: #FDF0DC; }
     .slot-box.mid { background: #E7F3E5; }
     .slot-box.evening { background: #E7EFF8; }
+    .slot-box.unassigned {
+      background: var(--bad-bg);
+      border: 2px dashed var(--bad-text);
+    }
+
+    .missing-badge {
+      background: var(--bad-text);
+      color: #FFF;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
 
     .slot-head {
       display: flex;
@@ -500,7 +450,6 @@
     .status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .status-bad { background: var(--bad-bg); color: var(--bad-text); }
 
-    /* ROSTER */
     .roster-table { width: 100%; border-collapse: collapse; }
     .roster-table th, .roster-table td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: right; }
 
@@ -661,7 +610,7 @@
       <!-- TAB: SCHEDULE -->
       <div id="tab-schedule" class="card">
         <h2 class="card-title">סידור עבודה שבועי — המוסד</h2>
-        <p class="card-sub">ניתן לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה בכל יום (+ משמרת) באופן נקודתי לשבוע הנבחר.</p>
+        <p class="card-sub">ניתן לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה בכל יום (+ משמרת) באופן נקודתי לשבוע הנבחר. משמרת ללא עובד מסומנת באדום.</p>
 
         <div class="manager-banner">
           <label class="field">
@@ -686,7 +635,7 @@
           <table class="sched-table" id="managerScheduleTable"></table>
         </div>
         <p style="font-size:0.8rem; color:var(--muted); margin-top:8px;">
-          * הסימון (א') ו-(ב') מתייחס לעובד א' ועובד ב' בצ'קליסט סגירה.
+          * הסימון (א') ו-(ב') מתייחס לעובד א' ועובד ב' בצ'קליסט סגירה. משמרות שמתחילות ב-14:00 ומעלה נחשבות אוטומטית לערב.
         </p>
       </div>
 
@@ -730,7 +679,7 @@
       <!-- TAB: ANALYTICS -->
       <div id="tab-analytics" class="card hidden">
         <h2 class="card-title">סיכום זמינות והגשות</h2>
-        <p class="card-sub">כמות ימים זמינים לכל עובד לפי האילוצים שנשלחו לשבוע הנבחר.</p>
+        <p class="card-sub">לחץ על <strong>פירוט ▼</strong> ליד כל עובד כדי לראות אילו ימים ומשמרות הוא פתח השבוע ומה כתב בהערות.</p>
         <div id="analyticsList"></div>
       </div>
     </section>
@@ -747,7 +696,7 @@
       <label class="field" style="margin-bottom:14px;">
         סוג משמרת
         <select id="slotTypeInput">
-          <option value="morning">בוקר (10:30 / פתיחה)</option>
+          <option value="morning">בוקר (פתיחה / לפני 14:00)</option>
           <option value="mid">ביניים / צהריים</option>
           <option value="evening">ערב / סגירה</option>
         </select>
@@ -779,11 +728,11 @@
   <script>
     (function () {
       const MANAGER_PIN = "2030";
-      const LS_ROSTER_KEY = "hamosad_roster_v9";
-      const LS_AVAIL_KEY = "hamosad_avail_v9";
-      const LS_SCHED_KEY = "hamosad_sched_v9";
-      const LS_SLOTS_KEY = "hamosad_slots_v9";
-      const LS_NOTICE_KEY = "hamosad_weekly_notice_v9";
+      const LS_ROSTER_KEY = "hamosad_roster_v10";
+      const LS_AVAIL_KEY = "hamosad_avail_v10";
+      const LS_SCHED_KEY = "hamosad_sched_v10";
+      const LS_SLOTS_KEY = "hamosad_slots_v10";
+      const LS_NOTICE_KEY = "hamosad_weekly_notice_v10";
 
       const DEFAULT_ROSTER = [
         { id: "itai", name: "איתי", rating: 5 },
@@ -980,29 +929,17 @@
         }
       }
 
-      function renderAnalytics() {
-        const list = document.getElementById("analyticsList");
-        const weekTpl = getWeekTemplate();
-        const avail = getWeekAvail();
-        list.innerHTML = state.roster.map(emp => {
-          const rec = avail[emp.id];
-          let availDays = 0;
-          if (rec?.days) {
-            weekTpl.forEach(d => {
-              const m = rec.days[d.key]?.morning;
-              const e = rec.days[d.key]?.evening;
-              if (m === "ok" || e === "ok") availDays++;
-            });
-          }
-          const pct = Math.round((availDays / 7) * 100);
-          return `
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);">
-              <div style="font-weight:800; min-width:90px;">${emp.name}</div>
-              <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;"></div></div>
-              <div style="font-weight:700; min-width:105px; text-align:left; font-size:0.86rem;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
-            </div>
-          `;
-        }).join("");
+      function renderWeeklyNotice() {
+        const notice = getWeekNotice();
+        const box = document.getElementById("empManagerNoticeBox");
+        const textEl = document.getElementById("empManagerNoticeText");
+        document.getElementById("managerWeeklyNoticeInput").value = notice;
+        if (notice.trim()) {
+          textEl.textContent = notice.trim();
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
       }
 
       function initDraftForEmployee(empId) {
@@ -1120,9 +1057,12 @@
               return `<option value="${emp.id}" ${assigned === emp.id ? "selected" : ""}>${emp.name} [${emp.rating}]${tag}</option>`;
             }).join("");
             return `
-              <div class="slot-box ${s.type}">
+              <div class="slot-box ${assigned ? s.type : 'unassigned'}">
                 <div class="slot-head">
-                  <div class="slot-time">${s.time}</div>
+                  <div class="slot-time">
+                    ${!assigned ? '<span class="missing-badge">חסר</span>' : ''}
+                    ${s.time}
+                  </div>
                   <div class="slot-actions">
                     <button type="button" class="btn btn-xs btn-soft" data-edit-day="${d.key}" data-edit-slot="${s.id}" title="ערוך שעות">✎</button>
                     <button type="button" class="btn btn-xs btn-danger" data-del-day="${d.key}" data-del-slot="${s.id}" title="מחק משמרת">✕</button>
@@ -1299,6 +1239,7 @@
         const list = document.getElementById("analyticsList");
         const weekTpl = getWeekTemplate();
         const avail = getWeekAvail();
+
         list.innerHTML = state.roster.map(emp => {
           const rec = avail[emp.id];
           let availDays = 0;
@@ -1310,14 +1251,52 @@
             });
           }
           const pct = Math.round((availDays / 7) * 100);
+
+          const daysDetailHtml = rec?.days
+            ? weekTpl.map(d => {
+                const m = rec.days[d.key]?.morning;
+                const e = rec.days[d.key]?.evening;
+                const badge = (val) =>
+                  val === "ok"
+                    ? `<span style="color:var(--ok-text);font-weight:700;">יכול ✓</span>`
+                    : val === "no"
+                    ? `<span style="color:var(--bad-text);font-weight:700;">לא יכול ✗</span>`
+                    : `<span style="color:var(--muted);">—</span>`;
+                return `
+                  <div style="display:flex; justify-content:space-between; padding:4px 8px; border-bottom:1px dashed var(--border); font-size:0.84rem;">
+                    <span style="font-weight:700;">${d.label} (${d.date})</span>
+                    <span>בוקר: ${badge(m)} &nbsp;|&nbsp; ערב: ${badge(e)}</span>
+                  </div>`;
+              }).join("")
+            : `<div style="font-size:0.85rem; color:var(--muted); padding:6px;">העובד טרם שלח אילוצים לשבוע זה.</div>`;
+
+          const noteHtml = rec?.note
+            ? `<div style="margin-top:8px; padding:6px 10px; background:var(--mustard-soft); border-radius:8px; font-size:0.84rem;"><strong>הערת העובד:</strong> ${rec.note}</div>`
+            : "";
+
           return `
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);">
-              <div style="font-weight:800; min-width:90px;">${emp.name}</div>
-              <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;"></div></div>
-              <div style="font-weight:700; min-width:105px; text-align:left; font-size:0.86rem;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
+            <div style="border-bottom:1px solid var(--border); padding:10px 0;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="font-weight:800; min-width:85px;">${emp.name}</div>
+                <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;"></div></div>
+                <div style="font-weight:700; min-width:82px; text-align:left; font-size:0.85rem;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
+                <button type="button" class="btn btn-xs btn-soft" data-toggle-detail="${emp.id}">פירוט ▼</button>
+              </div>
+              <div id="analytics-detail-${emp.id}" class="hidden" style="margin-top:8px; padding:8px; background:var(--cream-soft); border:1px solid var(--border); border-radius:12px;">
+                ${daysDetailHtml}
+                ${noteHtml}
+              </div>
             </div>
           `;
         }).join("");
+
+        list.querySelectorAll("[data-toggle-detail]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const box = document.getElementById("analytics-detail-" + btn.dataset.toggleDetail);
+            const isHidden = box.classList.toggle("hidden");
+            btn.textContent = isHidden ? "פירוט ▼" : "סגור ▲";
+          });
+        });
       }
 
       function drawScheduleCanvas() {
@@ -1413,9 +1392,15 @@
           updatedAt: new Date().toISOString()
         };
         saveAll();
+        showToast("האילוצים נשלחו ונשמרו בהצלחה ✓");
+
+        // איפוס הטופס וחזרה לראש המסך
+        document.getElementById("empNameSelect").value = "";
+        initDraftForEmployee("");
+        renderEmployeeDays();
         msgEl.style.color = "var(--ok-text)";
         msgEl.textContent = "האילוצים נשלחו ונשמרו בהצלחה ✓";
-        showToast("האילוצים נשמרו בהצלחה!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       document.getElementById("btnSaveWeeklyNotice").addEventListener("click", () => {
@@ -1447,8 +1432,8 @@
         const type = document.getElementById("slotTypeInput").value;
         if (!time) return showToast("יש להזין שעות משמרת");
         const startHourMatch = time.match(/^(\d{1,2})/);
-const startHour = startHourMatch ? parseInt(startHourMatch[1], 10) : null;
-const period = (type === "morning" && (startHour === null || startHour < 14)) ? "morning" : "evening";
+        const startHour = startHourMatch ? parseInt(startHourMatch[1], 10) : null;
+        const period = (type === "morning" && (startHour === null || startHour < 14)) ? "morning" : "evening";
         const ctx = state.editingSlotCtx;
         const map = getWeekSlotsMap();
 

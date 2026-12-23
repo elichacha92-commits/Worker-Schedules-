@@ -173,12 +173,12 @@
       white-space: nowrap;
     }
 
-    .btn:hover { transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
 
     .btn-mustard { background: var(--mustard); border-color: var(--mustard); color: var(--dark); }
     .btn-orange { background: var(--orange); border-color: var(--orange); color: #FFF; }
-    .btn-orange:hover { background: var(--orange-hover); }
+    .btn-orange:hover:not(:disabled) { background: var(--orange-hover); }
     .btn-soft { background: var(--cream-soft); border-color: var(--border); color: var(--ink); }
     .btn-danger { background: var(--bad-bg); border-color: #F3C4BE; color: var(--bad-text); }
     .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
@@ -821,11 +821,11 @@
       window.scrollTo(0, 0);
 
       const MANAGER_PIN = "2030";
-      const LS_ROSTER_KEY = "hamosad_roster_v12";
-      const LS_AVAIL_KEY = "hamosad_avail_v12";
-      const LS_SCHED_KEY = "hamosad_sched_v12";
-      const LS_SLOTS_KEY = "hamosad_slots_v12";
-      const LS_NOTICE_KEY = "hamosad_weekly_notice_v12";
+      const LS_ROSTER_KEY = "hamosad_roster_v13";
+      const LS_AVAIL_KEY = "hamosad_avail_v13";
+      const LS_SCHED_KEY = "hamosad_sched_v13";
+      const LS_SLOTS_KEY = "hamosad_slots_v13";
+      const LS_NOTICE_KEY = "hamosad_weekly_notice_v13";
 
       const DEFAULT_ROSTER = [
         { id: "itai", name: "איתי", rating: 5 },
@@ -1004,6 +1004,21 @@
         setTimeout(() => el.classList.add("hidden"), 2500);
       }
 
+      function isEmployeeLockedForCurrentWeek(empId) {
+        if (!empId) return false;
+        const rec = getWeekAvail()[empId];
+        if (!rec || !rec.updatedAt) return false;
+
+        const now = new Date();
+        const day = now.getDay(); // 0 = ראשון, 6 = שבת
+        const hour = now.getHours();
+
+        if (day === 6 && hour >= 22) return false;
+        if (day === 0) return false;
+
+        return true;
+      }
+
       function syncWeekInputs() {
         const text = currentWeekRangeText();
         document.getElementById("empWeekInput").value = text;
@@ -1046,7 +1061,23 @@
           };
         });
         document.getElementById("empNoteInput").value = empId ? (getWeekAvail()[empId]?.note || "") : "";
-        document.getElementById("empSavedMsg").textContent = "";
+
+        const submitBtn = document.getElementById("btnSubmitAvail");
+        const msgEl = document.getElementById("empSavedMsg");
+        const locked = isEmployeeLockedForCurrentWeek(empId);
+
+        if (locked) {
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = "0.5";
+          submitBtn.style.cursor = "not-allowed";
+          msgEl.style.color = "var(--bad-text)";
+          msgEl.textContent = "האילוצים שלך לשבוע זה כבר נשלחו וננעלו. לשינוי דחוף פנה למנהל.";
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = "1";
+          submitBtn.style.cursor = "pointer";
+          msgEl.textContent = "";
+        }
       }
 
       function renderEmployeeSelect() {
@@ -1475,6 +1506,13 @@
           msgEl.textContent = "נא לבחור את שמך מהרשימה לפני השליחה";
           document.getElementById("empNameSelect").focus();
           showToast("נא לבחור שם עובד/ת");
+          return;
+        }
+
+        if (isEmployeeLockedForCurrentWeek(empId)) {
+          msgEl.style.color = "var(--bad-text)";
+          msgEl.textContent = "כבר שלחת אילוצים לשבוע זה. השליחה תיפתח שוב ביום ראשון.";
+          showToast("האילוצים כבר נשלחו וננעלו");
           return;
         }
 

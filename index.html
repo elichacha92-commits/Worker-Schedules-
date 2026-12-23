@@ -47,22 +47,25 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      overflow-x: hidden;
+      scroll-padding-top: 24px;
+    }
+
     body {
       font-family: "Anka", "Rubik", sans-serif;
       background: var(--cream);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 56px;
+      padding-bottom: 72px;
     }
 
     header.site-header {
-      background: rgba(246, 239, 226, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(246, 239, 226, 0.98);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 40;
     }
 
@@ -435,7 +438,15 @@
       margin-bottom: 4px;
     }
 
-    .slot-time { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-align: right; }
+    .slot-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: right;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
     .slot-actions { display: flex; gap: 3px; flex-shrink: 0; }
     .slot-select { font-size: 0.8rem; padding: 4px 6px; border-radius: 8px; background: #FFF; font-weight: 700; }
 
@@ -505,6 +516,68 @@
       box-shadow: var(--shadow-md);
       z-index: 90;
     }
+
+    /* Accessibility FAB & Panel (ת"י 5568) */
+    .a11y-fab {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--mustard);
+      border: 2px solid var(--mustard);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      transition: transform 0.15s ease;
+    }
+    .a11y-fab:hover { transform: scale(1.06); }
+    .a11y-fab:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+    .a11y-panel {
+      position: fixed;
+      bottom: 68px;
+      left: 16px;
+      width: 240px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(35, 29, 25, 0.18);
+      padding: 12px;
+      z-index: 100;
+      direction: rtl;
+    }
+    .a11y-panel h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .a11y-opt {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream-soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .a11y-opt.active { background: var(--dark); color: var(--mustard); border-color: var(--dark); }
+
+    body.a11y-lg { font-size: 118%; }
+    body.a11y-contrast { filter: contrast(1.35) saturate(1.1); }
+    body.a11y-gray { filter: grayscale(1); }
+    body.a11y-links a, body.a11y-links button { text-decoration: underline !important; }
   </style>
 </head>
 <body>
@@ -723,16 +796,36 @@
     </div>
   </div>
 
+  <!-- ACCESSIBILITY FAB & PANEL (ת"י 5568) -->
+  <button type="button" class="a11y-fab" id="a11yBtn" aria-label="פתח תפריט נגישות" aria-expanded="false" title="נגישות">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="4.2" r="2"/>
+      <path d="M19 8.5h-5.2l-.3 1.2 1.8 7.5a1 1 0 0 1-.7 1.2 1 1 0 0 1-1.2-.7L12 12.2l-1.4 5.5a1 1 0 0 1-1.2.7 1 1 0 0 1-.7-1.2l1.8-7.5-.3-1.2H5a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2z"/>
+    </svg>
+  </button>
+
+  <div class="a11y-panel hidden" id="a11yPanel" role="dialog" aria-label="תפריט נגישות">
+    <h4>הגדרות נגישות (ת״י 5568)</h4>
+    <button type="button" class="a11y-opt" data-a11y="a11y-lg">הגדל טקסט</button>
+    <button type="button" class="a11y-opt" data-a11y="a11y-contrast">ניגודיות גבוהה</button>
+    <button type="button" class="a11y-opt" data-a11y="a11y-gray">גווני אפור</button>
+    <button type="button" class="a11y-opt" data-a11y="a11y-links">הדגשת קישורים וכפתורים</button>
+    <button type="button" class="a11y-opt" id="a11yReset">איפוס הגדרות</button>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
     (function () {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+
       const MANAGER_PIN = "2030";
-      const LS_ROSTER_KEY = "hamosad_roster_v10";
-      const LS_AVAIL_KEY = "hamosad_avail_v10";
-      const LS_SCHED_KEY = "hamosad_sched_v10";
-      const LS_SLOTS_KEY = "hamosad_slots_v10";
-      const LS_NOTICE_KEY = "hamosad_weekly_notice_v10";
+      const LS_ROSTER_KEY = "hamosad_roster_v12";
+      const LS_AVAIL_KEY = "hamosad_avail_v12";
+      const LS_SCHED_KEY = "hamosad_sched_v12";
+      const LS_SLOTS_KEY = "hamosad_slots_v12";
+      const LS_NOTICE_KEY = "hamosad_weekly_notice_v12";
 
       const DEFAULT_ROSTER = [
         { id: "itai", name: "איתי", rating: 5 },
@@ -1157,7 +1250,14 @@
               const aSt = avail[a.id]?.days?.[d.key]?.[s.period] === "ok" ? 0 : 1;
               const bSt = avail[b.id]?.days?.[d.key]?.[s.period] === "ok" ? 0 : 1;
               if (aSt !== bSt) return aSt - bSt;
-              if (s.role === "a" && (a.rating >= 4) !== (b.rating >= 4)) return b.rating - a.rating;
+
+              if (isMorningOpen && (a.rating === 5 || b.rating === 5) && a.rating !== b.rating) {
+                return b.rating - a.rating;
+              }
+              if (s.role === "a" && (a.rating >= 4) !== (b.rating >= 4)) {
+                return b.rating - a.rating;
+              }
+
               return counts[a.id] - counts[b.id];
             });
 
@@ -1340,9 +1440,13 @@
             ctx.fillStyle = "#231D19";
             ctx.font = "bold 18px Rubik, sans-serif";
             ctx.fillText(empName, x + (colW - 4) / 2, y + 28);
+
+            ctx.save();
+            ctx.direction = "ltr";
             ctx.fillStyle = "#6E6258";
             ctx.font = "13px Rubik, sans-serif";
             ctx.fillText(s.time, x + (colW - 4) / 2, y + 50);
+            ctx.restore();
           });
         });
 
@@ -1394,7 +1498,6 @@
         saveAll();
         showToast("האילוצים נשלחו ונשמרו בהצלחה ✓");
 
-        // איפוס הטופס וחזרה לראש המסך
         document.getElementById("empNameSelect").value = "";
         initDraftForEmployee("");
         renderEmployeeDays();
@@ -1546,7 +1649,7 @@
           lines.push(`*${d.label} (${d.date})*`);
           d.slots.forEach(s => {
             const name = state.roster.find(e => e.id === sched[s.id])?.name || "—";
-            lines.push(`• ${s.time}: ${name}`);
+            lines.push(`• \u2066${s.time}\u2069: ${name}`);
           });
           lines.push("");
         });
@@ -1577,6 +1680,25 @@
             showToast("השתמש בהורדת PNG");
           }
         });
+      });
+
+      // Accessibility menu
+      const a11yBtn = document.getElementById("a11yBtn");
+      const a11yPanel = document.getElementById("a11yPanel");
+      a11yBtn?.addEventListener("click", () => {
+        const open = a11yPanel.classList.toggle("hidden") === false;
+        a11yBtn.setAttribute("aria-expanded", String(open));
+      });
+      a11yPanel?.querySelectorAll("[data-a11y]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cls = btn.dataset.a11y;
+          const active = document.body.classList.toggle(cls);
+          btn.classList.toggle("active", active);
+        });
+      });
+      document.getElementById("a11yReset")?.addEventListener("click", () => {
+        ["a11y-lg", "a11y-contrast", "a11y-gray", "a11y-links"].forEach(c => document.body.classList.remove(c));
+        a11yPanel.querySelectorAll("[data-a11y]").forEach(b => b.classList.remove("active"));
       });
 
       renderWeeklyNotice();

@@ -1501,7 +1501,7 @@
             const candidates = state.roster.filter(emp => {
               if (usedToday.has(emp.id)) return false;
               const st = avail[emp.id]?.days?.[d.key]?.[s.period] || "";
-              if (st === "ok") return false;
+              if (st !== "ok") return false;
               if (isMorningOpen && emp.rating <= 2) return false;
               if (s.role === "a" && emp.rating <= 2) return false;
               return true;

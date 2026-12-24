@@ -1128,12 +1128,8 @@
             setSyncStatus("ok", "מסונכרן בענן ✓");
 
             renderWeeklyNotice();
-            const currentEmp = document.getElementById("empNameSelect").value;
             renderEmployeeSelect(true);
-            if (currentEmp && !document.activeElement?.classList?.contains("seg-btn")) {
-              initDraftForEmployee(currentEmp);
-              renderEmployeeDays();
-            }
+            
             if (state.managerUnlocked) {
               renderManagerSchedule();
               renderRoster();

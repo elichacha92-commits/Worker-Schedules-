@@ -461,6 +461,21 @@
     .status-ok { background: var(--ok-bg); color: var(--ok-text); }
     .status-bad { background: var(--bad-bg); color: var(--bad-text); }
 
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--pill);
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .sync-pill.ok { background: var(--ok-bg); color: var(--ok-text); border-color: #B7DEC6; }
+    .sync-pill.err { background: var(--bad-bg); color: var(--bad-text); border-color: #F3C4BE; }
+
     .roster-table { width: 100%; border-collapse: collapse; }
     .roster-table th, .roster-table td { border-bottom: 1px solid var(--border); padding: 11px 8px; text-align: right; }
 
@@ -598,6 +613,7 @@
       </div>
 
       <div class="mode-switch">
+        <span id="syncStatusPill" class="sync-pill">מתחבר לענן…</span>
         <button class="btn btn-sm btn-orange" id="btnEmployeeMode" type="button">מסך עובד</button>
         <button class="btn btn-sm btn-soft" id="btnManagerMode" type="button">מנהל</button>
       </div>
@@ -820,6 +836,19 @@
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
 
+      /* ===== Firebase Firestore REST Config (משותף עם Hamosad-VIP) ===== */
+      const PROJECT_ID = "client-manager-9c408";
+      const CONFIG_COL = "settings";
+      const SHIFTS_DOC_ID = "shifts_state";
+      const API_KEY = "";
+      const POLL_MS = 15000;
+      const FS_ROOT = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
+      const SHIFTS_DOC_URL = FS_ROOT + "/" + CONFIG_COL + "/" + SHIFTS_DOC_ID;
+
+      function apiUrl(url) {
+        return API_KEY ? (url + (url.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(API_KEY)) : url;
+      }
+
       const MANAGER_PIN = "2030";
       const LS_ROSTER_KEY = "hamosad_roster_v13";
       const LS_AVAIL_KEY = "hamosad_avail_v13";
@@ -940,6 +969,13 @@
         editingSlotCtx: null
       };
 
+      function setSyncStatus(cls, text) {
+        const el = document.getElementById("syncStatusPill");
+        if (!el) return;
+        el.className = "sync-pill " + (cls || "");
+        el.textContent = text;
+      }
+
       function currentWeekKey() { return getWeekKey(state.weekStart); }
       function currentWeekRangeText() {
         return `${formatDM(state.weekStart)} – ${formatDM(addDays(state.weekStart, 6))}`;
@@ -989,12 +1025,91 @@
         }
       }
 
-      function saveAll() {
+      function saveLocalOnly() {
         localStorage.setItem(LS_ROSTER_KEY, JSON.stringify(state.roster));
         localStorage.setItem(LS_AVAIL_KEY, JSON.stringify(state.availByWeek));
         localStorage.setItem(LS_SCHED_KEY, JSON.stringify(state.schedByWeek));
         localStorage.setItem(LS_SLOTS_KEY, JSON.stringify(state.slotsByWeek));
         localStorage.setItem(LS_NOTICE_KEY, JSON.stringify(state.noticeByWeek));
+      }
+
+      function saveToCloud() {
+        setSyncStatus("", "שומר בענן…");
+        const payload = {
+          fields: {
+            rosterJson: { stringValue: JSON.stringify(state.roster) },
+            availJson: { stringValue: JSON.stringify(state.availByWeek) },
+            schedJson: { stringValue: JSON.stringify(state.schedByWeek) },
+            slotsJson: { stringValue: JSON.stringify(state.slotsByWeek) },
+            noticeJson: { stringValue: JSON.stringify(state.noticeByWeek) },
+            updatedAt: { stringValue: new Date().toISOString() }
+          }
+        };
+        return fetch(apiUrl(SHIFTS_DOC_URL), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(res => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            setSyncStatus("ok", "מסונכרן בענן ✓");
+          })
+          .catch(() => {
+            setSyncStatus("err", "שגיאת סנכרון");
+          });
+      }
+
+      function saveAll() {
+        saveLocalOnly();
+        saveToCloud();
+      }
+
+      function syncFromCloud(showMsg) {
+        return fetch(apiUrl(SHIFTS_DOC_URL))
+          .then(res => {
+            if (res.status === 404) {
+              setSyncStatus("ok", "ענן מוכן ✓");
+              return null;
+            }
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(doc => {
+            if (!doc || !doc.fields) return;
+            const f = doc.fields;
+            const safeParse = (field, fallback) => {
+              try {
+                return (field && field.stringValue) ? JSON.parse(field.stringValue) : fallback;
+              } catch (e) {
+                return fallback;
+              }
+            };
+            if (f.rosterJson) state.roster = safeParse(f.rosterJson, state.roster);
+            if (f.availJson) state.availByWeek = safeParse(f.availJson, state.availByWeek);
+            if (f.schedJson) state.schedByWeek = safeParse(f.schedJson, state.schedByWeek);
+            if (f.slotsJson) state.slotsByWeek = safeParse(f.slotsJson, state.slotsByWeek);
+            if (f.noticeJson) state.noticeByWeek = safeParse(f.noticeJson, state.noticeByWeek);
+
+            saveLocalOnly();
+            setSyncStatus("ok", "מסונכרן בענן ✓");
+
+            renderWeeklyNotice();
+            const currentEmp = document.getElementById("empNameSelect").value;
+            renderEmployeeSelect(true);
+            if (currentEmp && !document.activeElement?.classList?.contains("seg-btn")) {
+              initDraftForEmployee(currentEmp);
+              renderEmployeeDays();
+            }
+            if (state.managerUnlocked) {
+              renderManagerSchedule();
+              renderRoster();
+              renderAnalytics();
+            }
+            if (showMsg) showToast("הנתונים עודכנו מהענן ✓");
+          })
+          .catch(() => {
+            setSyncStatus("err", "אין חיבור לענן");
+          });
       }
 
       function showToast(msg) {
@@ -1080,15 +1195,17 @@
         }
       }
 
-      function renderEmployeeSelect() {
+      function renderEmployeeSelect(keepDraft = false) {
         const sel = document.getElementById("empNameSelect");
         const current = sel.value;
         sel.innerHTML = `<option value="">— בחר/י שם —</option>` +
           state.roster.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
         if (current && state.roster.some(e => e.id === current)) sel.value = current;
         else sel.value = "";
-        initDraftForEmployee(sel.value);
-        renderEmployeeDays();
+        if (!keepDraft) {
+          initDraftForEmployee(sel.value);
+          renderEmployeeDays();
+        }
       }
 
       function renderEmployeeDays() {
@@ -1534,7 +1651,7 @@
           updatedAt: new Date().toISOString()
         };
         saveAll();
-        showToast("האילוצים נשלחו ונשמרו בהצלחה ✓");
+        showToast("האילוצים נשלחו ונשמרו בענן ✓");
 
         document.getElementById("empNameSelect").value = "";
         initDraftForEmployee("");
@@ -1548,7 +1665,7 @@
         state.noticeByWeek[currentWeekKey()] = document.getElementById("managerWeeklyNoticeInput").value.trim();
         saveAll();
         renderWeeklyNotice();
-        showToast("ההודעה לעובדים נשמרה ✓");
+        showToast("ההודעה לעובדים נשמרה בענן ✓");
       });
 
       document.getElementById("btnCopyReminderMsg").addEventListener("click", () => {
@@ -1624,6 +1741,7 @@
           renderManagerSchedule();
           renderRoster();
           renderAnalytics();
+          syncFromCloud(false);
         } else {
           lockView.classList.remove("hidden");
           mgrView.classList.add("hidden");
@@ -1639,6 +1757,7 @@
           renderManagerSchedule();
           renderRoster();
           renderAnalytics();
+          syncFromCloud(false);
         } else {
           showToast("קוד שגוי");
         }
@@ -1739,8 +1858,18 @@
         a11yPanel.querySelectorAll("[data-a11y]").forEach(b => b.classList.remove("active"));
       });
 
+      // Cloud sync hooks
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncFromCloud(false);
+      });
+      window.addEventListener("online", () => syncFromCloud(false));
+      setInterval(() => {
+        if (!document.hidden) syncFromCloud(false);
+      }, POLL_MS);
+
       renderWeeklyNotice();
       renderEmployeeSelect();
+      syncFromCloud(false);
     })();
   </script>
 </body>

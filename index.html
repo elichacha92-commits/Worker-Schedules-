@@ -741,9 +741,7 @@
         return data;
       }
       function managerIdToken() { return safeStore.get("ashmora_id_token") || ""; }
-      function apiUrl(url) {
-        return API_KEY ? (url + (url.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(API_KEY)) : url;
-      }
+      function apiUrl(url) { return url; }
 
       const LS_PREFIX = "sched_" + BIZ_ID + "_v14_";
       const LS_ROSTER_KEY = LS_PREFIX + "roster";
@@ -1056,7 +1054,7 @@
             }
             if (showMsg) showToast("הנתונים עודכנו מהענן ✓");
           })
-          .catch(() => setSyncStatus("err", "אין חיבור לענן"));
+          .catch(err => setSyncStatus("err", "אין חיבור לענן (" + (err && err.message ? err.message : "רשת") + ")"));
       }
 
 

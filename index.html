@@ -741,7 +741,7 @@
   <div id="toast" class="toast hidden"></div>
 
 
-  <div id="langFabWrap" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;">
+  <div id="langFabWrap" style="position:fixed;bottom:18px;left:18px;z-index:999;">
     <div id="langMenu" class="hidden" style="background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(18,33,27,.16);padding:6px;margin-bottom:8px;min-width:150px;">
       <button type="button" class="lang-opt" data-lang="he" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">עברית</button>
       <button type="button" class="lang-opt" data-lang="en" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">English</button>
@@ -2506,6 +2506,14 @@
         "מחק": {en:"Delete",ru:"Удалить",ar:"حذف",es:"Borrar"},
         "הגדל טקסט": {en:"Larger text",ru:"Крупнее текст",ar:"تكبير النص",es:"Texto más grande"},
         "גווני אפור": {en:"Grayscale",ru:"Оттенки серого",ar:"تدرج رمادي",es:"Escala de grises"},
+        "שם העובד/ת": {en:"Employee name",ru:"Имя сотрудника",ar:"اسم الموظف",es:"Nombre del empleado"},
+        "— בחר/י שם —": {en:"— Choose name —",ru:"— Выберите имя —",ar:"— اختر الاسم —",es:"— Elige nombre —"},
+        "שבוע (ראשון עד שבת)": {en:"Week (Sunday to Saturday)",ru:"Неделя (воскресенье–суббота)",ar:"الأسبوع (الأحد إلى السبت)",es:"Semana (domingo a sábado)"},
+        "הערה קצרה לשבוע (אופציונלי)": {en:"Short weekly note (optional)",ru:"Короткая заметка (необязательно)",ar:"ملاحظة قصيرة (اختياري)",es:"Nota breve (opcional)"},
+        "מסונכרן בענן ✓": {en:"Synced ✓",ru:"Синхронизировано ✓",ar:"متزامن ✓",es:"Sincronizado ✓"},
+        "🔁 בקש החלפת משמרת": {en:"🔁 Request shift swap",ru:"🔁 Запросить обмен",ar:"🔁 طلب تبديل وردية",es:"🔁 Pedir cambio de turno"},
+        "📌 פרסם משמרת ללוח החלפות": {en:"📌 Post shift to swap board",ru:"📌 Опубликовать смену",ar:"📌 نشر وردية للتبديل",es:"📌 Publicar turno"},
+        "📋 הסיכום החודשי שלי": {en:"📋 My monthly summary",ru:"📋 Мой итог месяца",ar:"📋 ملخصي الشهري",es:"📋 Mi resumen mensual"},
         "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
       };
       let currentLang = safeStore.get("ashmora_lang") || "he";

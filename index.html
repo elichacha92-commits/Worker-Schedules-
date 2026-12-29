@@ -2158,7 +2158,7 @@
           showToast("נשלח מייל לאיפוס סיסמה ✓");
         } catch (e) { showToast("שליחת מייל האיפוס נכשלה"); }
       });
-      document.getElementById("btnCancelLock").addEventListener("click", () => btnEmp.click());
+      document.getElementById("btnCancelLock")?.addEventListener("click", () => btnEmp.click());
 
             document.getElementById("posCsvInput")?.addEventListener("change", ev => {
         const file = ev.target.files && ev.target.files[0]; if (!file) return;

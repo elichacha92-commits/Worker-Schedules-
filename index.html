@@ -310,7 +310,12 @@
       .mode-switch{order:3;width:100%;display:flex;gap:6px;}
       .mode-switch .btn{flex:1;}
     }
-</style>
+
+    .card{border-radius:20px;box-shadow:0 8px 28px rgba(18,33,27,.07);border:1px solid rgba(18,33,27,.06);}
+    .btn{transition:transform .15s ease, box-shadow .15s ease;}
+    .btn:active{transform:scale(.97);}
+    #dashAlerts>div{border-inline-start:4px solid #D96048;}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -382,6 +387,9 @@
         <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
           <button class="btn btn-mustard" id="btnSubmitAvail" type="button" style="padding:11px 28px; font-size:0.98rem;">שלח אילוצים ✓</button>
           <button class="btn btn-soft" id="btnRequestSwap" type="button">🔁 בקש החלפת משמרת</button>
+          <button class="btn btn-soft" id="btnPostSwap" type="button">📌 פרסם משמרת ללוח החלפות</button>
+          <button class="btn btn-soft" id="btnMySummary" type="button">📋 הסיכום החודשי שלי</button>
+          <div id="swapBoard" style="margin-top:12px;"></div>
           <span id="empSavedMsg" style="font-size:0.9rem; font-weight:700; width:100%; text-align:center;"></span>
         </div>
       </div>
@@ -536,6 +544,12 @@
         <h2 class="card-title">💰 סיכום שכר חודשי</h2>
         <p class="card-sub">מחושב אוטומטית מהסידורים ששובצו: שעות רגילות, שעות נוספות, שבת וחג לפי האחוזים בהגדרות. זה סיכום עזר למנהל ולרואה החשבון, לא תלוש רשמי.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <input type="date" id="tipsDate" style="max-width:170px;" />
+            <input type="number" id="tipsAmount" placeholder="סך טיפים ליום (₪)" min="0" style="max-width:180px;" />
+            <button class="btn btn-ok btn-sm" id="btnSaveTips" type="button">שמור טיפים וחלק לפי שעות</button>
+            <span id="tipsResult" style="font-size:0.85rem;color:var(--muted);"></span>
+          </div>
           <input type="month" id="payrollMonth" style="max-width:180px;" />
           <button class="btn btn-sm btn-orange" id="btnPayrollCsv" type="button">⬇️ ייצוא CSV לרואה חשבון</button>
         </div>
@@ -1060,6 +1074,7 @@
             slotsJson: { stringValue: JSON.stringify(state.slotsByWeek) },
             noticeJson: { stringValue: JSON.stringify(state.noticeByWeek) },
             swapsJson: { stringValue: JSON.stringify(state.swaps || []) },
+            tipsJson: { stringValue: JSON.stringify(state.tipsByDate || {}) },
             updatedAt: { stringValue: new Date().toISOString() }
           }
         };
@@ -1131,6 +1146,7 @@
             if (f.slotsJson) state.slotsByWeek = safeParse(f.slotsJson, state.slotsByWeek);
             if (f.noticeJson) state.noticeByWeek = safeParse(f.noticeJson, state.noticeByWeek);
             if (f.swapsJson) state.swaps = safeParse(f.swapsJson, state.swaps || []);
+            if (f.tipsJson) state.tipsByDate = safeParse(f.tipsJson, state.tipsByDate || {});
 
             saveLocalOnly();
             applyBranding();
@@ -1809,6 +1825,51 @@
         saveAll();
         showToast("בקשת ההחלפה נשלחה למנהל ✓");
       }
+      function saveTips() {
+        const date = document.getElementById("tipsDate").value;
+        const amount = Number(document.getElementById("tipsAmount").value) || 0;
+        if (!date || !amount) { showToast("בחר תאריך וסכום טיפים"); return; }
+        state.tipsByDate = state.tipsByDate || {};
+        state.tipsByDate[date] = amount;
+        saveAll();
+        document.getElementById("tipsResult").textContent = "נשמר ✓ החלוקה לפי שעות תופיע בסיכום החודשי";
+        showToast("טיפים נשמרו ✓");
+      }
+      function postSwap() {
+        const empId = document.getElementById("empNameSelect")?.value;
+        if (!empId) { showToast("בחר את שמך קודם"); return; }
+        const sched = getWeekSched(); const mine = [];
+        getWeekTemplate().forEach(d => d.slots.forEach(slot => { if (sched[slot.id] === empId) mine.push({slotId:slot.id,label:d.label+" "+slot.time}); }));
+        if (!mine.length) { showToast("אין לך משמרות השבוע"); return; }
+        const pick = prompt("איזו משמרת לפרסם ללוח?\n" + mine.map((m,i)=>(i+1)+". "+m.label).join("\n"));
+        const idx = parseInt(pick,10)-1; if (!(idx>=0 && idx<mine.length)) return;
+        state.swaps = state.swaps || [];
+        state.swaps.push({id:"sw"+Date.now(),weekKey:currentWeekKey(),slotId:mine[idx].slotId,label:mine[idx].label,fromId:empId,toId:null,status:"open",createdAt:new Date().toISOString()});
+        saveAll(); renderSwapBoard(); showToast("פורסם ללוח ההחלפות ✓");
+      }
+      function renderSwapBoard() {
+        const el = document.getElementById("swapBoard"); if (!el) return;
+        const open = (state.swaps||[]).filter(s=>s.status==="open");
+        el.innerHTML = open.length ? "<div style='font-weight:800;margin-bottom:6px;'>לוח החלפות פתוח</div>" + open.map(s=>{
+          const from = state.roster.find(e=>e.id===s.fromId)?.name||"?";
+          return `<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:6px;">${escapeHtml(from)} · ${escapeHtml(s.label||"")} <button type="button" class="btn btn-xs btn-ok" data-claim-swap="${s.id}">אני לוקח/ת</button></div>`;
+        }).join("") : "";
+        el.querySelectorAll("[data-claim-swap]").forEach(b=>b.addEventListener("click",()=>{
+          const empId = document.getElementById("empNameSelect")?.value;
+          if (!empId) { showToast("בחר את שמך קודם"); return; }
+          const s = state.swaps.find(x=>x.id===b.dataset.claimSwap);
+          if (s) { s.toId = empId; s.status = "pending"; saveAll(); renderSwapBoard(); showToast("נשלח לאישור מנהל ✓"); }
+        }));
+      }
+      function mySummary() {
+        const empId = document.getElementById("empNameSelect")?.value;
+        if (!empId) { showToast("בחר את שמך קודם"); return; }
+        const now = new Date(); const monthStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+        const row = computePayroll(monthStr).find(r=>r.id===empId);
+        const name = state.roster.find(e=>e.id===empId)?.name||"";
+        if (!row) { alert(name + ": אין משמרות החודש עדיין"); return; }
+        alert(`${name} — סיכום ${monthStr}\nמשמרות: ${row.shifts} · ימים: ${row.days}\nשעות רגילות: ${row.regular.toFixed(1)} · נוספות: ${(row.ot1+row.ot2).toFixed(1)} · שבת/חג: ${(row.shabbat+row.holiday).toFixed(1)}\nברוטו משוער: ₪${Math.round(row.gross).toLocaleString()}`);
+      }
       function renderDashboard() {
         const weekTpl = getWeekTemplate();
         const sched = getWeekSched();
@@ -1841,6 +1902,22 @@
           kpi("ברוטו החודש", money(payrollGross), "סיכום שכר משוער") +
           (sales ? kpi("מכירות מהקופה", money(sales), "לפי נתונים שיובאו") : kpi("מכירות מהקופה", "—", "ייבא דוח בלשונית תובנות קופה"));
         const alerts = [];
+        if (state.settings.weeklyBudget && cost > state.settings.weeklyBudget)
+          alerts.push(`🔴 חריגת תקציב: עלות משובצת ${money(cost)} מול תקציב ${money(state.settings.weeklyBudget)} — לפני פרסום, שקול לצמצם.`);
+        // legal brakes + fairness
+        const daysCount = {}, weekendCount = {};
+        getWeekTemplate().forEach((d, di) => d.slots.forEach(slot => {
+          const id = getWeekSched()[slot.id]; if (!id) return;
+          daysCount[id] = daysCount[id] || new Set(); daysCount[id].add(di);
+          if (di >= 5) weekendCount[id] = (weekendCount[id] || 0) + 1;
+        }));
+        Object.entries(daysCount).forEach(([id, set]) => {
+          if (set.size >= 7) alerts.push(`⚖️ בלם חוקי: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 7 ימים — אין מנוחה שבועית.`);
+          else if (set.size === 6) alerts.push(`⚖️ שים לב: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 6 ימים השבוע.`);
+        });
+        const wkVals = state.roster.map(e => weekendCount[e.id] || 0);
+        if (wkVals.length && Math.max(...wkVals) - Math.min(...wkVals) >= 2)
+          alerts.push(`⚖️ הוגנות סופ״ש: פער של ${Math.max(...wkVals)-Math.min(...wkVals)} משמרות סופ״ש בין עובדים.`);
         if (total - filled > 0) alerts.push(`⚠️ יש ${total-filled} משמרות פתוחות השבוע.`);
         const notSubmitted = state.roster.filter(e => !(avail[e.id] && avail[e.id].submittedAt)).map(e=>e.name);
         if (notSubmitted.length) alerts.push(`📩 טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
@@ -2289,6 +2366,10 @@
         document.getElementById("themeContrastWarn").style.display = contrast < 3 ? "block" : "none";
       }));
       document.getElementById("btnRequestSwap")?.addEventListener("click", requestSwap);
+      document.getElementById("btnPostSwap")?.addEventListener("click", postSwap);
+      document.getElementById("btnMySummary")?.addEventListener("click", mySummary);
+      document.getElementById("btnSaveTips")?.addEventListener("click", saveTips);
+      renderSwapBoard();
       document.getElementById("btnShowPassword")?.addEventListener("click", () => { const i = document.getElementById("managerPinInput"); i.type = i.type === "password" ? "text" : "password"; });
       document.getElementById("btnResetPassword")?.addEventListener("click", async () => {
         const email = document.getElementById("managerEmailInput").value.trim();

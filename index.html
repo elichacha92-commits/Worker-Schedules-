@@ -2281,13 +2281,18 @@
           if (!n.__orig) n.__orig = n.textContent;
           const key = n.__orig.trim();
           const entry = I18N[key];
-          if (entry && lang !== "he" && entry[lang]) n.textContent = n.__orig.replace(key, entry[lang]);
-          else n.textContent = n.__orig;
+          const next = (entry && lang !== "he" && entry[lang]) ? n.__orig.replace(key, entry[lang]) : n.__orig;
+          if (n.textContent !== next) n.textContent = next;
         });
       }
       document.getElementById("langFab")?.addEventListener("click", () => document.getElementById("langMenu")?.classList.toggle("hidden"));
       document.querySelectorAll(".lang-opt").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); document.getElementById("langMenu")?.classList.add("hidden"); }));
-      new MutationObserver(() => { if (currentLang !== "he") applyLang(currentLang); })
+      let langApplying = false;
+      new MutationObserver(() => {
+        if (currentLang === "he" || langApplying) return;
+        langApplying = true;
+        requestAnimationFrame(() => { try { applyLang(currentLang); } finally { langApplying = false; } });
+      })
         .observe(document.body, { childList: true, subtree: true });
       syncFromCloud(false);
       try { renderWeeklyNotice(); } catch (e) { console.error(e); }

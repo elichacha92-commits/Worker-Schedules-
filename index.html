@@ -1418,7 +1418,7 @@
             const warns = [];
             if (assigned) {
               if (state.settings.enforceRest && s.period === "morning" && workedPreviousEvening(assigned, dIdx, weekTpl, sched)) {
-                warns.push("<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>אין 8 ש׳ מנוחה");
+                warns.push("<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>אין 8 ש׳ מנוחה");
               }
               if ((stats.hoursByEmp[assigned] || 0) > maxHrs) {
                 warns.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>מעל ${maxHrs} ש׳`);
@@ -1948,7 +1948,7 @@
         if (total - filled > 0) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>יש ${total-filled} משמרות פתוחות השבוע.`);
         const notSubmitted = state.roster.filter(e => !(avail[e.id] && avail[e.id].submittedAt)).map(e=>e.name);
         if (notSubmitted.length) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
-        if (!alerts.length) alerts.push("<svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>הכול מסודר השבוע.");
+        if (!alerts.length) alerts.push("<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/></svg>הכול מסודר השבוע.");
         const pendingSwaps = (state.swaps || []).filter(s => s.status === "pending");
         pendingSwaps.forEach(s => {
           const from = state.roster.find(e=>e.id===s.fromId)?.name || "?";
@@ -2640,7 +2640,7 @@
         "מחק הגשה ופתח למילוי מחדש": {en:"Delete submission & reopen",ru:"Удалить и открыть снова",ar:"حذف وإعادة فتح",es:"Borrar y reabrir"},
         "פירוט ▼": {en:"Details ▼",ru:"Подробно ▼",ar:"تفاصيل ▼",es:"Detalles ▼"},
         "אופציונלי — אפשר להשאיר ריק ולהסתפק בשכר שעתי ודירוג.": {en:"Optional — wage and rating are enough.",ru:"Необязательно.",ar:"اختياري.",es:"Opcional."},
-        "<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Color too light — text will be hard to read",ru:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Цвет слишком светлый",ar:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>اللون فاتح جدًا",es:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Color demasiado claro"},
+        "<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>Color too light — text will be hard to read",ru:"<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>Цвет слишком светлый",ar:"<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>اللون فاتح جدًا",es:"<svg class=\"tab-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 3L2 21h20zM12 10v5M12 18v.1\"/></svg>Color demasiado claro"},
         "לדוגמה: מבחן בראשון בבוקר / לא יכול להגיע לפני 18:00...": {en:"e.g. exam Sunday morning / can't arrive before 18:00...",ru:"Например: экзамен в воскресенье...",ar:"مثال: امتحان الأحد...",es:"Ej.: examen el domingo..."},
         "למשל: אירוע בחמישי בערב, צריך תגבור...": {en:"e.g. Thursday event, need backup...",ru:"Например: событие в четверг...",ar:"مثال: حدث الخميس...",es:"Ej.: evento el jueves..."},
         "שם העובד/ת": {en:"Employee name",ru:"Имя сотрудника",ar:"اسم الموظف",es:"Nombre del empleado"},

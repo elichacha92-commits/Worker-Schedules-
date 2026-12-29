@@ -740,6 +740,17 @@
 
   <div id="toast" class="toast hidden"></div>
 
+
+  <div id="langFabWrap" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;">
+    <div id="langMenu" class="hidden" style="background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(18,33,27,.16);padding:6px;margin-bottom:8px;min-width:150px;">
+      <button type="button" class="lang-opt" data-lang="he" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">עברית</button>
+      <button type="button" class="lang-opt" data-lang="en" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">English</button>
+      <button type="button" class="lang-opt" data-lang="ru" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Русский</button>
+      <button type="button" class="lang-opt" data-lang="ar" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">العربية</button>
+      <button type="button" class="lang-opt" data-lang="es" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Español</button>
+    </div>
+    <button type="button" id="langFab" aria-label="Language" style="width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:#12211B;color:#F7F0E0;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(18,33,27,.25);">🌐</button>
+  </div>
   <script>
     (function () {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -2531,15 +2542,5 @@
     })();
   </script>
 
-  <div id="langFabWrap" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;">
-    <div id="langMenu" class="hidden" style="background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(18,33,27,.16);padding:6px;margin-bottom:8px;min-width:150px;">
-      <button type="button" class="lang-opt" data-lang="he" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">עברית</button>
-      <button type="button" class="lang-opt" data-lang="en" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">English</button>
-      <button type="button" class="lang-opt" data-lang="ru" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Русский</button>
-      <button type="button" class="lang-opt" data-lang="ar" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">العربية</button>
-      <button type="button" class="lang-opt" data-lang="es" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Español</button>
-    </div>
-    <button type="button" id="langFab" aria-label="Language" style="width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:#12211B;color:#F7F0E0;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(18,33,27,.25);">🌐</button>
-  </div>
 </body>
 </html>

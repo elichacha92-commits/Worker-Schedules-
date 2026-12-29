@@ -2345,12 +2345,7 @@
         const password = document.getElementById("managerPinInput").value;
         if (!email || !password) { showToast("הזן אימייל וסיסמה"); return; }
         try {
-          try { await firebaseAuth(mode, email, password); }
-          catch (e1) {
-            if (mode === "signin" && String(e1.message).includes("INVALID_LOGIN")) {
-              await firebaseAuth("signup", email, password); mode = "signup";
-            } else throw e1;
-          }
+          await firebaseAuth(mode, email, password);
           state.managerUnlocked = true; lockView.classList.add("hidden"); mgrView.classList.remove("hidden");
           populateSettingsForm(); renderWeeklyNotice(); renderManagerSchedule(); renderRoster(); renderAnalytics(); try{renderDashboard();}catch(e){} syncFromCloud(false).then(loadPrivateFromCloud);
           showToast(mode === "signup" ? "חשבון מנהל נוצר ✓" : "ברוך הבא ✓");
@@ -2358,7 +2353,8 @@
           const msg = String(err.message || "");
           showToast(msg.includes("WEAK_PASSWORD") ? "סיסמה קצרה מדי — לפחות 6 תווים" :
                     msg.includes("EMAIL_EXISTS") ? "האימייל כבר רשום — לחץ כניסה" :
-                    msg.includes("EMAIL_NOT_FOUND") || msg.includes("INVALID_LOGIN") ? "אין חשבון עדיין — לחץ צור חשבון מנהל" :
+                    msg.includes("EMAIL_NOT_FOUND") ? "אין חשבון עדיין — לחץ צור חשבון מנהל" :
+                    msg.includes("INVALID_LOGIN") || msg.includes("INVALID_PASSWORD") ? "סיסמה שגויה — נסה שוב או לחץ שכחתי סיסמה" :
                     msg.includes("TOO_MANY") ? "יותר מדי ניסיונות — חכה כמה דקות" :
                     msg.includes("INVALID") || msg.includes("PASSWORD") ? "אימייל או סיסמה שגויים" : "ההתחברות נכשלה: " + msg);
         }

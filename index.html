@@ -1065,7 +1065,14 @@
               catch (e) { return fallback; }
             };
             if (f.settingsJson) state.settings = Object.assign({}, DEFAULT_SETTINGS, safeParse(f.settingsJson, state.settings));
-            if (f.rosterJson) state.roster = safeParse(f.rosterJson, state.roster);
+            if (f.rosterJson) {
+              const incoming = safeParse(f.rosterJson, state.roster);
+              const localById = Object.fromEntries(state.roster.map(e => [e.id, e]));
+              state.roster = incoming.map(e => {
+                const loc = localById[e.id];
+                return loc ? Object.assign({}, e, { wage: e.wage ?? loc.wage, phone: e.phone || loc.phone || "", payTerms: e.payTerms || loc.payTerms }) : e;
+              });
+            }
             if (f.availJson) state.availByWeek = safeParse(f.availJson, state.availByWeek);
             if (f.schedJson) state.schedByWeek = safeParse(f.schedJson, state.schedByWeek);
             if (f.slotsJson) state.slotsByWeek = safeParse(f.slotsJson, state.slotsByWeek);
@@ -1079,9 +1086,10 @@
             renderEmployeeSelect(true);
 
             if (state.managerUnlocked) {
-              populateSettingsForm();
+              const editing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && document.getElementById("mgrView")?.contains(document.activeElement);
+              if (!editing) populateSettingsForm();
               renderManagerSchedule();
-              renderRoster();
+              if (!editing) renderRoster();
               renderAnalytics();
               try { renderDashboard(); } catch (e) {}
             }
@@ -1831,6 +1839,7 @@
           });
         });
         tbody.querySelectorAll("[data-wage-id]").forEach(inp => {
+          inp.addEventListener("input", () => { const emp0 = state.roster.find(e => e.id === inp.dataset.wageId); if (emp0) emp0.wage = Number(inp.value) || 0; });
           inp.addEventListener("change", () => {
             const emp = state.roster.find(e => e.id === inp.dataset.wageId);
             if (emp) { emp.wage = Number(inp.value) || 0; saveAll(); renderManagerSchedule(); showToast("שכר שעתי עודכן ✓"); }

@@ -584,7 +584,7 @@
             </select>
           </label>
           <label class="field">צבע ראשי חופשי (אופציונלי)
-            <input type="color" id="setThemeAccent" value="#D96048" style="height:42px;padding:4px;" />
+            <input type="color" id="setThemeAccent" value="#D96048" style="height:42px;padding:4px;" /><span id="themeContrastWarn" style="display:none;color:#B3261E;font-size:0.8rem;font-weight:700;">⚠️ הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה</span>
           </label>
           <label class="field">אחוז שבת (%)<input type="number" id="setShabbatPct" min="100" step="5" /></label>
           <label class="field">אחוז חג (%)<input type="number" id="setHolidayPct" min="100" step="5" /></label>
@@ -2282,6 +2282,11 @@
         state.settings.themePalette = document.getElementById("setThemePalette").value;
         state.settings.themeAccent = document.getElementById("setThemeAccent").value;
         applyTheme();
+        const hex = document.getElementById("setThemeAccent").value;
+        const lum = c => { const v = parseInt(c,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+        const L = 0.2126*lum(hex.slice(1,3)) + 0.7152*lum(hex.slice(3,5)) + 0.0722*lum(hex.slice(5,7));
+        const contrast = 1.05 / (L + 0.05);
+        document.getElementById("themeContrastWarn").style.display = contrast < 3 ? "block" : "none";
       }));
       document.getElementById("btnRequestSwap")?.addEventListener("click", requestSwap);
       document.getElementById("btnShowPassword")?.addEventListener("click", () => { const i = document.getElementById("managerPinInput"); i.type = i.type === "password" ? "text" : "password"; });

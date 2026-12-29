@@ -1143,7 +1143,8 @@
               try { return (field && field.stringValue) ? JSON.parse(field.stringValue) : fallback; }
               catch (e) { return fallback; }
             };
-            if (f.settingsJson) state.settings = Object.assign({}, DEFAULT_SETTINGS, safeParse(f.settingsJson, state.settings));
+            if (f.settingsJson) { state.settings = Object.assign({}, DEFAULT_SETTINGS, safeParse(f.settingsJson, state.settings));
+              if (String(state.settings.waTemplate||"").includes("היי {name}")) state.settings.waTemplate = DEFAULT_SETTINGS.waTemplate; }
             if (f.rosterJson) {
               const incoming = safeParse(f.rosterJson, state.roster);
               const localById = Object.fromEntries(state.roster.map(e => [e.id, e]));

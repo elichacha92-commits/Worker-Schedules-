@@ -1019,7 +1019,11 @@
       function saveAll() { saveLocalOnly(); saveToCloud(); }
 
       function syncFromCloud(showMsg) {
-        return fetch(apiUrl(SHIFTS_DOC_URL))
+        setSyncStatus("", "מתחבר לענן…");
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 10000);
+        return fetch(apiUrl(SHIFTS_DOC_URL), { signal: ctrl.signal })
+          .finally(() => clearTimeout(timer))
           .then(res => {
             if (res.status === 404) { setSyncStatus("ok", "ענן מוכן ✓"); return null; }
             if (!res.ok) throw new Error("HTTP " + res.status);

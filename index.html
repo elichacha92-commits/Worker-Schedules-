@@ -372,6 +372,7 @@
 
         <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center;">
           <button class="btn btn-mustard" id="btnSubmitAvail" type="button" style="padding:11px 28px; font-size:0.98rem;">שלח אילוצים ✓</button>
+          <button class="btn btn-soft" id="btnRequestSwap" type="button">🔁 בקש החלפת משמרת</button>
           <span id="empSavedMsg" style="font-size:0.9rem; font-weight:700; width:100%; text-align:center;"></span>
         </div>
       </div>
@@ -1000,11 +1001,12 @@
         const payload = {
           fields: {
             settingsJson: { stringValue: JSON.stringify(state.settings) },
-            rosterJson: { stringValue: JSON.stringify(state.roster) },
+            rosterJson: { stringValue: JSON.stringify(state.roster.map(({wage, phone, ...rest}) => rest)) },
             availJson: { stringValue: JSON.stringify(state.availByWeek) },
             schedJson: { stringValue: JSON.stringify(state.schedByWeek) },
             slotsJson: { stringValue: JSON.stringify(state.slotsByWeek) },
             noticeJson: { stringValue: JSON.stringify(state.noticeByWeek) },
+            swapsJson: { stringValue: JSON.stringify(state.swaps || []) },
             updatedAt: { stringValue: new Date().toISOString() }
           }
         };
@@ -1016,10 +1018,32 @@
           .then(res => {
             if (!res.ok) throw new Error("HTTP " + res.status);
             setSyncStatus("ok", "מסונכרן בענן ✓");
+            savePrivateToCloud();
           })
           .catch(() => setSyncStatus("err", "שגיאת סנכרון"));
       }
 
+      const PRIVATE_DOC_URL = FS_ROOT + "/settings/" + (BIZ_ID === "hamosad" ? "shifts_private" : ("shifts_private_" + BIZ_ID));
+      function savePrivateToCloud() {
+        const token = managerIdToken(); if (!token) return;
+        const priv = {};
+        state.roster.forEach(e => { priv[e.id] = { wage: e.wage ?? null, phone: e.phone || "", payTerms: e.payTerms || null }; });
+        fetch(PRIVATE_DOC_URL, { method: "PATCH",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ fields: { privateJson: { stringValue: JSON.stringify(priv) }, updatedAt: { stringValue: new Date().toISOString() } } })
+        }).catch(() => {});
+      }
+      async function loadPrivateFromCloud() {
+        const token = managerIdToken(); if (!token) return;
+        try {
+          const res = await fetch(PRIVATE_DOC_URL, { headers: { "Authorization": "Bearer " + token } });
+          if (!res.ok) return;
+          const doc = await res.json();
+          const priv = JSON.parse(doc?.fields?.privateJson?.stringValue || "{}");
+          state.roster.forEach(e => { const v = priv[e.id]; if (v) { if (v.wage != null) e.wage = v.wage; e.phone = v.phone || e.phone || ""; if (v.payTerms) e.payTerms = v.payTerms; } });
+          renderRoster(); try { renderDashboard(); } catch (e) {}
+        } catch (e) {}
+      }
       function saveAll() { saveLocalOnly(); saveToCloud(); }
 
       function syncFromCloud(showMsg) {
@@ -1046,6 +1070,7 @@
             if (f.schedJson) state.schedByWeek = safeParse(f.schedJson, state.schedByWeek);
             if (f.slotsJson) state.slotsByWeek = safeParse(f.slotsJson, state.slotsByWeek);
             if (f.noticeJson) state.noticeByWeek = safeParse(f.noticeJson, state.noticeByWeek);
+            if (f.swapsJson) state.swaps = safeParse(f.swapsJson, state.swaps || []);
 
             saveLocalOnly();
             applyBranding();
@@ -1689,6 +1714,40 @@
         }).filter(Boolean);
       }
 
+      function decideSwap(id, approve) {
+        const s = (state.swaps || []).find(x => x.id === id); if (!s) return;
+        if (approve) {
+          const week = state.schedByWeek[s.weekKey] || (state.schedByWeek[s.weekKey] = {});
+          if (week[s.slotId] === s.fromId) week[s.slotId] = s.toId;
+          s.status = "approved";
+        } else s.status = "rejected";
+        saveAll(); renderDashboard(); renderManagerSchedule();
+        showToast(approve ? "ההחלפה אושרה ✓" : "הבקשה נדחתה");
+      }
+      function requestSwap() {
+        const empId = document.getElementById("empNameSelect")?.value;
+        if (!empId) { showToast("בחר את שמך קודם"); return; }
+        const weekKey = currentWeekKey();
+        const sched = getWeekSched();
+        const mine = [];
+        getWeekTemplate().forEach(d => d.slots.forEach(slot => {
+          if (sched[slot.id] === empId) mine.push({ slotId: slot.id, label: d.label + " " + slot.time });
+        }));
+        if (!mine.length) { showToast("אין לך משמרות משובצות השבוע"); return; }
+        const list = mine.map((m,i)=> (i+1) + ". " + m.label).join("\n");
+        const pick = prompt("איזו משמרת להחליף?\n" + list);
+        const idx = parseInt(pick, 10) - 1;
+        if (!(idx >= 0 && idx < mine.length)) return;
+        const others = state.roster.filter(e => e.id !== empId);
+        const list2 = others.map((e,i)=> (i+1) + ". " + e.name).join("\n");
+        const pick2 = prompt("עם מי להחליף?\n" + list2);
+        const idx2 = parseInt(pick2, 10) - 1;
+        if (!(idx2 >= 0 && idx2 < others.length)) return;
+        state.swaps = state.swaps || [];
+        state.swaps.push({ id: "sw" + Date.now(), weekKey, slotId: mine[idx].slotId, label: mine[idx].label, fromId: empId, toId: others[idx2].id, status: "pending", createdAt: new Date().toISOString() });
+        saveAll();
+        showToast("בקשת ההחלפה נשלחה למנהל ✓");
+      }
       function renderDashboard() {
         const weekTpl = getWeekTemplate();
         const sched = getWeekSched();
@@ -1708,14 +1767,14 @@
         const payrollGross = computePayroll(monthStr).reduce((a,r)=>a+r.gross,0);
         const money = n => "₪" + Math.round(n).toLocaleString();
         document.getElementById("dashWeekLabel").textContent = "שבוע " + currentWeekRangeText();
-        const kpi = (label, value, sub, accent) => `
-          <div style="background:var(--cream-soft);border:1px solid var(--border);border-radius:16px;padding:16px;">
-            <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">${label}</div>
-            <div style="font-size:1.7rem;font-weight:800;color:${accent||"var(--ink)"};line-height:1.15;margin:4px 0;">${value}</div>
-            <div style="font-size:0.82rem;color:var(--muted);">${sub}</div>
+        const kpi = (label, value, sub, accent, hero) => `
+          <div style="background:${hero?"linear-gradient(135deg,#1E4636,#265C48)":"#fff"};border:1px solid ${hero?"transparent":"var(--border)"};border-radius:20px;padding:20px;${hero?"grid-column:span 2;":""}box-shadow:0 1px 2px rgba(18,33,27,.04);">
+            <div style="font-size:0.78rem;font-weight:700;letter-spacing:.04em;color:${hero?"#A8C3A0":"var(--muted)"};">${label}</div>
+            <div style="font-size:${hero?"2.4rem":"1.9rem"};font-weight:800;color:${accent||(hero?"#F7EEDC":"var(--ink)")};line-height:1.1;margin:6px 0;font-variant-numeric:tabular-nums;">${value}</div>
+            <div style="font-size:0.84rem;color:${hero?"#D8E4D2":"var(--muted)"};">${sub}</div>
           </div>`;
         document.getElementById("dashKpis").innerHTML =
-          kpi("עלות עבודה השבוע", money(cost), Math.round(hours) + " שעות משובצות") +
+          kpi("עלות עבודה השבוע", money(cost), Math.round(hours) + " שעות משובצות", null, true) +
           kpi("משמרות שובצו", filled + "/" + total, total-filled ? (total-filled) + " משמרות פתוחות" : "השבוע מלא ✓", total-filled ? "#D96048" : "#265C48") +
           kpi("הגישו אילוצים", submitted + "/" + state.roster.length, "עובדים לשבוע הקרוב") +
           kpi("ברוטו החודש", money(payrollGross), "סיכום שכר משוער") +
@@ -1725,8 +1784,16 @@
         const notSubmitted = state.roster.filter(e => !(avail[e.id] && avail[e.id].submittedAt)).map(e=>e.name);
         if (notSubmitted.length) alerts.push(`📩 טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
         if (!alerts.length) alerts.push("✅ הכול מסודר השבוע.");
+        const pendingSwaps = (state.swaps || []).filter(s => s.status === "pending");
+        pendingSwaps.forEach(s => {
+          const from = state.roster.find(e=>e.id===s.fromId)?.name || "?";
+          const to = state.roster.find(e=>e.id===s.toId)?.name || "?";
+          alerts.push(`🔁 בקשת החלפה: ${escapeHtml(from)} ← ${escapeHtml(to)} · ${escapeHtml(s.label || "")} <button type="button" class="btn btn-xs btn-ok" data-swap-approve="${s.id}">אשר</button> <button type="button" class="btn btn-xs btn-soft" data-swap-reject="${s.id}">דחה</button>`);
+        });
         document.getElementById("dashAlerts").innerHTML = alerts.map(a =>
           `<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:600;">${a}</div>`).join("");
+        document.querySelectorAll("[data-swap-approve]").forEach(b => b.addEventListener("click", () => decideSwap(b.dataset.swapApprove, true)));
+        document.querySelectorAll("[data-swap-reject]").forEach(b => b.addEventListener("click", () => decideSwap(b.dataset.swapReject, false)));
       }
       function renderRoster() {
         const tbody = document.getElementById("rosterTableBody");
@@ -2132,7 +2199,7 @@
             } else throw e1;
           }
           state.managerUnlocked = true; lockView.classList.add("hidden"); mgrView.classList.remove("hidden");
-          populateSettingsForm(); renderWeeklyNotice(); renderManagerSchedule(); renderRoster(); renderAnalytics(); try{renderDashboard();}catch(e){} syncFromCloud(false);
+          populateSettingsForm(); renderWeeklyNotice(); renderManagerSchedule(); renderRoster(); renderAnalytics(); try{renderDashboard();}catch(e){} syncFromCloud(false).then(loadPrivateFromCloud);
           showToast(mode === "signup" ? "חשבון מנהל נוצר ✓" : "ברוך הבא ✓");
         } catch (err) {
           const msg = String(err.message || "");
@@ -2145,6 +2212,7 @@
       }
       document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
+      document.getElementById("btnRequestSwap")?.addEventListener("click", requestSwap);
       document.getElementById("btnShowPassword")?.addEventListener("click", () => { const i = document.getElementById("managerPinInput"); i.type = i.type === "password" ? "text" : "password"; });
       document.getElementById("btnResetPassword")?.addEventListener("click", async () => {
         const email = document.getElementById("managerEmailInput").value.trim();

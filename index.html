@@ -316,6 +316,10 @@
     .btn:active{transform:scale(.97);}
     #dashAlerts>div{border-inline-start:4px solid #D96048;}
   .tab-ico{width:15px;height:15px;vertical-align:-2px;margin-inline-end:5px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+    .hero-banner{position:relative;overflow:hidden}
+    .hero-plan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:150px;height:150px;opacity:.22;pointer-events:none}
+    .hero-banner>*:not(.hero-plan){position:relative;z-index:1}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEt0lEQVR4nO3dPY7jVhREYY7hDXkhkzv3ugxM2LmXMAvwhiZwQIAgZP1QKvLdqvvOFxp2WywdvddozKC/ff38sQCf+q36BSAbAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQEye/VL8DFH39/vfXv//vXnxe9kizzBvRuMc//82l7misgMZqDX3mqmKYI6Lpunv/vZiipc0CDu3nyAhqX1DOg8nRurK+nZUatAnLr5kbLA6nPz4HM69kLeqkvdTiBEt+PNpdadkCJ6ew1yCj4CkuvZxP9IJEnUPTid+UeRXknUL96NomPFhZQ4sRviXvAmCssbtmPZV1nGSfQPPVsUh45IKCUKU8X8eDuAUWMeB3/x7cOyH++AcxH8A3IfLiRnKcwDch5shK2gzgGZDtWLc9Z7ALynMmE4Th2ASGLV0CGnzA3bhMZBeQ2jS2roVwCshrFn89cLgEhlEVAPp+nICaj1QdkMkQih+nqA0K04oAcPkMDfP911VcuH5AT6HJrPdc1VKsyoPJPzwD7bi5qqHbGsoBmq+fRPzlF4ZhcYVd51Mr3X62uMwK6xMtE2jRUE1Dv++tgHOc2VDUpJ9DJjmfxT8zfyXumIKDGx09tPSXDcgKdZrazZ0VA55iznmV8QC3vL596xs/LCaTyqacEAUkmr2cZHFDL++uIkfUMHpkT6HMHj5+uZ8+KgD5EPSsC+gT1bMYF1OYbIP96Rk7NCfQe/3oGI6A3UM//EdBRbf4Ez7kI6BB+YPjIoICiv4NOrGfY4JxALyTWMxIBPUM9LxHQQ9RzBAHdRz0HEdAd1HMcAd1xMAvqWQjokZdxUM+KGe54eYVRz4YT6G3Us0dAkBAQJAQECQFBQkCQEBAkgwJK+S3obQwbnBMIEgKChIAgISBIxgXE99HDjJyaEwgSAoKEgCAZGhDfBg0weGROIEgICJLRAXGLXWr8vJxAkBAQJAUBcYtdpGRYTiBIagLiEDpd1aScQJAQECRlAXGLnahwzMoTiIZOUTsjVxgkxQFxCInKB+QEgqQ+oPLPUC6H6eoDWjyGiGMymkVAyOUSkMnnKYXPXC4BLU6jmLMayiigxWwaT24TeQWEOHYBuX3CrBiOYxfQYjmTA89ZHANaXMcqZDuIaUCL8WTjOU/hG9DiPdww5iNYB7TYz3c1/8d3D2hJGPEiEQ8eENASMuW5Uh455lcXrYNG//75g1LSWWWcQJuscT8Q94Dfvn7+qH4Nb+t6DsXVswRdYXv9rrPEdFZhV9he7ug3oh8k8gTapB9F0emssgNaJWbUIJ1V8BV2I+gtCXqpL3U4gTbbG+N5GnXqZtMqoI3bpdYynVXPgFblB1LjbjadA9oMLmmGbjZTBLTZv7XnxjRVNHtzBbR385a/29O0xdyYN6AbBPGZPj8HQgkCgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAiS/wB6tkHZ5isK4gAAAABJRU5ErkJggg=="><meta name="theme-color" content="#265C48"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="אשמורה">
 </head>
@@ -336,7 +340,14 @@
     </div>
   </header>
 
-  <section class="hero-banner">
+  <section class="hero-banner"><svg class="hero-plan" viewBox="0 0 160 160" fill="none" stroke="#F7F0E0" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<circle cx="80" cy="80" r="72" opacity=".5"/><circle cx="80" cy="80" r="56" opacity=".35"/>
+<g opacity=".95">
+<rect x="38" y="38" width="38" height="38" rx="8"/><circle cx="57" cy="52" r="6"/><path d="M46 72c2-8 20-8 22 0"/>
+<rect x="84" y="38" width="38" height="38" rx="8"/><path d="M103 48v18M94 57h18"/>
+<rect x="38" y="84" width="38" height="38" rx="8"/><text x="57" y="112" fill="#F7F0E0" stroke="none" font-size="22" text-anchor="middle" font-weight="700">₪</text>
+<rect x="84" y="84" width="38" height="38" rx="8"/><path d="M94 112l7-14 6 8 6-12" />
+</g></svg>
     <div style="display:flex;align-items:center;justify-content:center;gap:12px;"><img id="heroBizLogo" alt="" style="height:52px;width:auto;display:none;" /><div class="hero-logo" id="heroBrandName">HAMOSAD</div></div>
     <div id="heroBrandAddr" style="color:#E8DFC8;font-size:0.85rem;font-weight:600;margin-top:4px;">אבן גבירול 67, תל אביב</div>
     <div class="hero-sub">WORK SCHEDULES</div>

@@ -6,7 +6,7 @@
   <title>HAMOSAD | סידור עבודה וזמינות צוות</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=Rubik:wght@400;500;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Anka";
@@ -155,7 +155,7 @@
     label.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
     label.check-field { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; background: var(--cream-soft); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 13px; }
 
-    select, input[type="text"], input[type="number"], input[type="tel"], input[type="password"], textarea {
+    select, input[type="text"], input[type="number"], input[type="tel"], input[type="password"], input[type="email"], textarea {
       font-family: "Anka", "Rubik", sans-serif;
       font-size: 0.94rem;
       padding: 10px 13px;
@@ -250,22 +250,66 @@
     body.a11y-gray { filter: grayscale(1); }
     body.a11y-links a, body.a11y-links button { text-decoration: underline !important; }
     .shift-time { direction: ltr; unicode-bidi: isolate; }
+
+    /* ===== Ashmora design system v3: international manager app ===== */
+    :root{
+      --cream:#F4F6F3; --cream-soft:#FAFBF9; --card:#FFFFFF; --dark:#12211B; --dark-soft:#1B2E26;
+      --orange:#D96048; --orange-hover:#C24E38; --mustard:#A8C3A0; --mustard-soft:#E4EFE0;
+      --border:#E1E7E0; --ink:#16241D; --muted:#63736A;
+      --shadow-sm:0 1px 3px rgba(18,33,27,.06); --shadow-md:0 10px 30px rgba(18,33,27,.08);
+      --radius:16px;
+    }
+    body{font-family:"Rubik",system-ui,sans-serif;background:var(--cream);}
+    header.site-header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);position:sticky;top:0;}
+    .hero-banner{background:linear-gradient(135deg,#12211B 0%,#1E3A2E 70%,#26503C 100%);border-bottom:none;padding:30px 16px 34px;}
+    .hero-logo{background:none;-webkit-text-fill-color:#F7F0E0;color:#F7F0E0;letter-spacing:1px;}
+    .hero-sub{color:#A8C3A0;letter-spacing:4px;font-size:.78rem;}
+    .hero-desc{color:#C9D6CC;}
+    .card{border:1px solid var(--border);box-shadow:var(--shadow-sm);}
+    .section-heading,.card-title{font-family:"Rubik",sans-serif;color:var(--ink);letter-spacing:-.2px;}
+    .section-heading{color:#265C48;}
+    .btn{border-radius:10px;box-shadow:none;font-weight:600;}
+    .btn-orange{background:#265C48;border-color:#265C48;}
+    .btn-orange:hover{background:#1E4A3A;}
+    .btn-mustard{background:#D96048;border-color:#D96048;color:#fff;}
+    .tab-btn{border-radius:999px;}
+    .tab-btn.active{background:#12211B;border-color:#12211B;color:#fff;}
+    select,input[type="text"],input[type="number"],input[type="tel"],input[type="password"],input[type="email"],input[type="month"],input[type="date"],input[type="file"],textarea{background:#fff;border-radius:10px;}
+    select:focus,input:focus,textarea:focus{border-color:#265C48;}
+    .day-card{background:#fff;}
+    .sync-pill{background:rgba(255,255,255,.12);color:#E4EFE0;border:1px solid rgba(255,255,255,.18);}
+    table th{font-size:.78rem;color:var(--muted);text-transform:none;letter-spacing:.2px;}
+    @media (max-width:640px){ .hero-banner{padding:22px 14px 26px;} .card{padding:16px;} }
+
+    /* Typography v3.1: editorial Hebrew serif + clean grotesque, tabular numbers */
+    body{font-family:"Heebo",system-ui,sans-serif;letter-spacing:-.1px;}
+    .hero-logo,.section-heading,.card-title,.day-name{font-family:"Frank Ruhl Libre",serif;font-weight:700;letter-spacing:0;}
+    .hero-logo{font-size:2.6rem;}
+    .card-title{font-size:1.45rem;}
+    .section-heading{font-size:1.7rem;}
+    table,.sync-pill,.btn,input,select,textarea{font-variant-numeric:tabular-nums;}
+    table td,table th{font-family:"Heebo",sans-serif;}
+    .btn{font-family:"Heebo",sans-serif;}
+
+    /* Typography v3.2: one professional family, weight hierarchy only */
+    body{font-family:"Assistant","Heebo",system-ui,sans-serif;letter-spacing:0;}
+    .hero-logo,.section-heading,.card-title,.day-name,.brand-name{
+      font-family:"Assistant","Heebo",sans-serif;font-weight:800;letter-spacing:-.3px;}
+    .hero-logo{font-size:2.2rem;}
+    .card-title{font-size:1.25rem;}
+    .section-heading{font-size:1.4rem;}
+    .card-sub{font-size:.9rem;line-height:1.55;}
+    .btn{font-family:"Assistant","Heebo",sans-serif;font-weight:700;}
+    table td,table th{font-family:"Assistant","Heebo",sans-serif;}
+    label.field{font-weight:600;}
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-link">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 16c0-6 5.4-10 12-10s12 4 12 10H6z"/>
-            <line x1="5" y1="20" x2="31" y2="20"/>
-            <path d="M6 24h24v2c0 2.5-2 4-4.5 4h-15C8 30 6 28.5 6 26v-2z"/>
-          </svg>
-        </div>
         <div class="brand-text">
-          <span class="brand-name" id="headerBrandName">HAMOSAD</span>
-          <span class="brand-addr" id="headerBrandAddr">אבן גבירול 67, תל אביב</span>
+          <img src="data:image/png;base64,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" alt="אשמורה" style="height:20px;width:auto;display:block;" />
         </div>
       </div>
 
@@ -277,7 +321,8 @@
   </header>
 
   <section class="hero-banner">
-    <div class="hero-logo" id="heroBrandName">HAMOSAD</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;"><img id="heroBizLogo" alt="" style="height:52px;width:auto;display:none;" /><div class="hero-logo" id="heroBrandName">HAMOSAD</div></div>
+    <div id="heroBrandAddr" style="color:#E8DFC8;font-size:0.85rem;font-weight:600;margin-top:4px;">אבן גבירול 67, תל אביב</div>
     <div class="hero-sub">WORK SCHEDULES</div>
     <p class="hero-desc">טופס זמינות ואילוצים שבועי לצוות</p>
     <div class="hero-sync-wrap">
@@ -298,10 +343,16 @@
         </div>
 
         <div class="form-grid">
-          <label class="field">
-            שם העובד/ת
-            <select id="empNameSelect"></select>
-          </label>
+          <div class="field" style="grid-column:1/-1;">
+            <span style="font-weight:600;font-size:0.86rem;">שם העובד/ת</span>
+            <select id="empNameSelect" style="display:none;"></select>
+            <div style="position:relative;margin-top:6px;">
+              <button type="button" id="empDropBtn" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font:inherit;font-weight:700;font-size:0.95rem;color:var(--ink);cursor:pointer;">
+                <span id="empDropLabel">— בחר/י שם —</span><span style="color:var(--muted);font-size:0.8rem;">▾</span>
+              </button>
+              <div id="empDropMenu" class="hidden" style="position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(18,33,27,.16);padding:6px;z-index:60;max-height:320px;overflow-y:auto;"></div>
+            </div>
+          </div>
           <label class="field">
             שבוע (ראשון עד שבת)
             <div class="week-nav">
@@ -330,11 +381,16 @@
     <section id="managerLockView" class="hidden">
       <div class="card" style="max-width:400px; margin:30px auto; text-align:center;">
         <h2 class="section-heading" style="margin-bottom:6px;">כניסת מנהל</h2>
-        <p class="card-sub">הזן קוד מנהל לצפייה בלוח המשמרות, הדירוגים, ההגדרות ועלויות השכר.</p>
-        <input type="password" id="managerPinInput" inputmode="numeric" placeholder="קוד מנהל" style="text-align:center; font-size:1.15rem; margin-bottom:14px;" />
+        <p class="card-sub">התחבר עם אימייל וסיסמה לצפייה בלוח המשמרות, הדירוגים, ההגדרות ועלויות השכר. פעם ראשונה? צור חשבון מנהל.</p>
+        <input type="email" id="managerEmailInput" placeholder="אימייל" autocomplete="email" style="text-align:center; margin-bottom:10px; width:100%;" />
+        <div style="position:relative;margin-bottom:14px;">
+          <input type="password" id="managerPinInput" placeholder="סיסמה (לפחות 6 תווים)" autocomplete="current-password" style="text-align:center; width:100%;" />
+          <button type="button" id="btnShowPassword" aria-label="הצג סיסמה" style="position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;">👁️</button>
+        </div>
         <div style="display:flex; gap:8px; justify-content:center;">
           <button class="btn btn-orange" id="btnUnlockManager" type="button">כניסה</button>
-          <button class="btn btn-soft" id="btnCancelLock" type="button">חזור</button>
+          <button class="btn btn-soft" id="btnSignupManager" type="button">צור חשבון מנהל</button>
+          <button class="btn btn-soft" id="btnResetPassword" type="button">שכחתי סיסמה</button>
         </div>
       </div>
     </section>
@@ -344,9 +400,12 @@
       <div class="mgr-toolbar-panel">
         <div class="mgr-toolbar-row">
           <div class="mgr-tab-group">
-            <button class="btn btn-sm tab-btn active" data-tab="schedule" type="button">📅 סידור ומשמרות</button>
+            <button class="btn btn-sm tab-btn active" data-tab="dashboard" type="button">🏠 דשבורד</button>
+            <button class="btn btn-sm tab-btn" data-tab="schedule" type="button">📅 סידור ומשמרות</button>
             <button class="btn btn-sm tab-btn" data-tab="roster" type="button">👥 צוות ושכר</button>
             <button class="btn btn-sm tab-btn" data-tab="analytics" type="button">📊 זמינות והגשות</button>
+            <button class="btn btn-sm tab-btn" data-tab="payroll" type="button">💰 שכר חודשי</button>
+            <button class="btn btn-sm tab-btn" data-tab="pos" type="button">🧾 תובנות קופה</button>
             <button class="btn btn-sm tab-btn" data-tab="settings" type="button">⚙️ הגדרות עסק</button>
           </div>
           <div class="week-nav" style="max-width:240px;">
@@ -357,8 +416,17 @@
         </div>
       </div>
 
+
+      <!-- TAB: DASHBOARD -->
+      <div id="tab-dashboard" class="card">
+        <h2 class="card-title">🏠 דשבורד מנהל</h2>
+        <p class="card-sub" id="dashWeekLabel"></p>
+        <div id="dashKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;"></div>
+        <div id="dashAlerts" style="margin-top:16px;"></div>
+      </div>
+
       <!-- TAB: SCHEDULE -->
-      <div id="tab-schedule" class="card">
+      <div id="tab-schedule" class="card hidden">
         <h2 class="card-title" id="schedCardTitle">סידור עבודה שבועי</h2>
         <p class="card-sub">ניתן לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה (+ משמרת). התראות שכר, שעות נוספות ומנוחה מתעדכנות בזמן אמת.</p>
 
@@ -452,6 +520,34 @@
         <div id="analyticsList"></div>
       </div>
 
+
+      <!-- TAB: PAYROLL -->
+      <div id="tab-payroll" class="card hidden">
+        <h2 class="card-title">💰 סיכום שכר חודשי</h2>
+        <p class="card-sub">מחושב אוטומטית מהסידורים ששובצו: שעות רגילות, שעות נוספות, שבת וחג לפי האחוזים בהגדרות. זה סיכום עזר למנהל ולרואה החשבון, לא תלוש רשמי.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <input type="month" id="payrollMonth" style="max-width:180px;" />
+          <button class="btn btn-sm btn-orange" id="btnPayrollCsv" type="button">⬇️ ייצוא CSV לרואה חשבון</button>
+        </div>
+        <div style="overflow-x:auto;"><table class="roster-table" id="payrollTable"></table></div>
+        <p class="card-sub" style="margin-top:10px;">שבת: כל יום שבת + ערבי שישי. חג: לפי רשימת החגים בהגדרות. שעות נוספות: מעבר לשעות הרגילות ביום, שעתיים ראשונות באחוז הראשון והשאר בשני. נסיעות וצבירת חופשה לפי תנאי העובד, אם מולאו.</p>
+      </div>
+
+
+      <!-- TAB: POS INSIGHTS -->
+      <div id="tab-pos" class="card hidden">
+        <h2 class="card-title">🧾 תובנות קופה</h2>
+        <p class="card-sub">מחבר בין הקופה לסידור: מכירות מול עלות עבודה, החזרות, הנחות וביקורות שליליות לפי יום וצוות. כרגע בייבוא דוח מהקופה; חיבור ישיר לקופה יתווסף בהמשך.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <label class="btn btn-sm btn-orange" style="cursor:pointer;">⬆️ ייבוא דוח קופה (CSV)<input type="file" id="posCsvInput" accept=".csv,text/csv" style="display:none;" /></label>
+          <button class="btn btn-sm btn-soft" id="btnPosTemplate" type="button">⬇️ תבנית CSV לדוגמה</button>
+          <button class="btn btn-sm btn-danger" id="btnPosClear" type="button">נקה נתוני קופה</button>
+        </div>
+        <p class="card-sub">הקובץ צריך עמודת תאריך, ואפשר גם: מכירות, הנחות, החזרות מנות, ביקורות שליליות, סועדים. שמות העמודות בעברית או באנגלית — המערכת מזהה לבד.</p>
+        <div id="posSummary"></div>
+        <div style="overflow-x:auto;"><table class="roster-table" id="posTable"></table></div>
+      </div>
+
       <!-- TAB: SETTINGS (NEW MULTI-TENANT & RULES PANEL) -->
       <div id="tab-settings" class="card hidden">
         <h2 class="card-title">⚙️ הגדרות עסק וחוקי שיבוץ</h2>
@@ -463,12 +559,25 @@
             <input type="text" id="setBizName" />
           </label>
           <label class="field">
+            לוגו העסק (יופיע ליד שם העסק)
+            <input type="file" id="setBizLogo" accept="image/*" />
+          </label>
+          <label class="field">אחוז שבת (%)<input type="number" id="setShabbatPct" min="100" step="5" /></label>
+          <label class="field">אחוז חג (%)<input type="number" id="setHolidayPct" min="100" step="5" /></label>
+          <label class="field">שעות נוספות 1 (%)<input type="number" id="setOt1Pct" min="100" step="5" /></label>
+          <label class="field">שעות נוספות 2 (%)<input type="number" id="setOt2Pct" min="100" step="5" /></label>
+          <label class="field">שעות רגילות ביום<input type="number" id="setDailyReg" min="1" step="0.5" /></label>
+          <label class="field">נסיעות ליום עבודה (₪, ברירת מחדל)<input type="number" id="setTravel" min="0" step="0.5" /></label>
+          <label class="field" style="grid-column:1/-1;">חגים וימים מיוחדים (שורה לכל יום: תאריך, שם, אחוז — למשל 2027-04-21, יום העצמאות, 150)
+            <textarea id="setHolidays" rows="4" placeholder="2027-04-21, יום העצמאות, 150"></textarea>
+          </label>
+          <label class="field">
             כתובת / תת-כותרת
             <input type="text" id="setBizAddr" />
           </label>
           <label class="field">
             קוד מנהל (PIN)
-            <input type="text" id="setPin" inputmode="numeric" />
+            <input type="password" id="setPin" inputmode="numeric" />
           </label>
           <label class="field">
             תקציב שכר שבועי (יעד ב־₪, 0 = ללא הגבלה)
@@ -599,19 +708,39 @@
       window.scrollTo(0, 0);
 
       /* ===== Multi-Tenant Business ID (?biz=hamosad) ===== */
+      const safeStore = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return this._m?.[k] ?? null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { (this._m ||= {})[k] = v; } }
+      };
       const urlParams = new URLSearchParams(window.location.search);
       const rawBiz = (urlParams.get("biz") || "hamosad").toLowerCase().replace(/[^a-z0-9_-]/g, "");
       const BIZ_ID = rawBiz || "hamosad";
 
       /* ===== Firebase Firestore REST Config ===== */
-      const PROJECT_ID = "client-manager-9c408";
+      const PROJECT_ID = "ashmora-997e0";
       const CONFIG_COL = "settings";
       const SHIFTS_DOC_ID = BIZ_ID === "hamosad" ? "shifts_state" : ("shifts_state_" + BIZ_ID);
-      const API_KEY = "";
+      const API_KEY = "AIzaSyBEbeuSnuMbyuewwjroOylwxlEf4hncyCU";
       const POLL_MS = 15000;
       const FS_ROOT = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents";
       const SHIFTS_DOC_URL = FS_ROOT + "/" + CONFIG_COL + "/" + SHIFTS_DOC_ID;
 
+
+      /* ===== Firebase Auth (manager email/password) ===== */
+      async function firebaseAuth(mode, email, password) {
+        const endpoint = mode === "signup" ? "signUp" : "signInWithPassword";
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${endpoint}?key=${API_KEY}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error?.message || "AUTH_FAILED");
+        safeStore.set("ashmora_id_token", data.idToken);
+        safeStore.set("ashmora_refresh_token", data.refreshToken);
+        safeStore.set("ashmora_manager_email", data.email || email);
+        return data;
+      }
+      function managerIdToken() { return safeStore.get("ashmora_id_token") || ""; }
       function apiUrl(url) {
         return API_KEY ? (url + (url.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(API_KEY)) : url;
       }
@@ -634,7 +763,10 @@
         enforceRest: true,
         enforceBalance: true,
         autoLock: true,
-        waTemplate: "היי {name}, נשלח אילוצים לשבוע {week} בלינק:\n{link}"
+        waTemplate: "היי {name}, נשלח אילוצים לשבוע {week} בלינק:\n{link}",
+        shabbatPct: 150, holidayPct: 150, ot1Pct: 125, ot2Pct: 150,
+        dailyRegularHours: 8, weeklyRegularHours: 42, travelPerDay: 0,
+        holidays: []
       };
 
       const DEFAULT_ROSTER = BIZ_ID === "hamosad" ? [
@@ -771,9 +903,10 @@
 
       function applyBranding() {
         const s = state.settings;
-        document.getElementById("headerBrandName").textContent = s.bizName || "HAMOSAD";
-        document.getElementById("heroBrandName").textContent = s.bizName || "HAMOSAD";
-        document.getElementById("headerBrandAddr").textContent = s.bizAddr || "";
+                document.getElementById("heroBrandName").textContent = s.bizName || "HAMOSAD";
+        const _bl = document.getElementById("heroBizLogo");
+        if (s.bizLogo) { _bl.src = s.bizLogo; _bl.style.display = "block"; } else { _bl.removeAttribute("src"); _bl.style.display = "none"; }
+        document.getElementById("heroBrandAddr").textContent = s.bizAddr || "";
         document.getElementById("schedCardTitle").textContent = `סידור עבודה שבועי — ${s.bizName || "העסק"}`;
         document.getElementById("bizBadgePill").textContent = `עסק: ${BIZ_ID}`;
         document.getElementById("settingsBizId").textContent = BIZ_ID;
@@ -783,6 +916,11 @@
       function populateSettingsForm() {
         const s = state.settings;
         document.getElementById("setBizName").value = s.bizName || "";
+        const _sv=(id,v)=>{const e=document.getElementById(id); if(e) e.value=v;};
+        _sv("setShabbatPct", s.shabbatPct ?? 150); _sv("setHolidayPct", s.holidayPct ?? 150);
+        _sv("setOt1Pct", s.ot1Pct ?? 125); _sv("setOt2Pct", s.ot2Pct ?? 150);
+        _sv("setDailyReg", s.dailyRegularHours ?? 8); _sv("setTravel", s.travelPerDay ?? 0);
+        _sv("setHolidays", (s.holidays||[]).map(h=>`${h.date}, ${h.name}, ${h.pct}`).join("\n"));
         document.getElementById("setBizAddr").value = s.bizAddr || "";
         document.getElementById("setPin").value = s.pin || "2030";
         document.getElementById("setWeeklyBudget").value = s.weeklyBudget || 0;
@@ -847,12 +985,12 @@
       }
 
       function saveLocalOnly() {
-        localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(state.settings));
-        localStorage.setItem(LS_ROSTER_KEY, JSON.stringify(state.roster));
-        localStorage.setItem(LS_AVAIL_KEY, JSON.stringify(state.availByWeek));
-        localStorage.setItem(LS_SCHED_KEY, JSON.stringify(state.schedByWeek));
-        localStorage.setItem(LS_SLOTS_KEY, JSON.stringify(state.slotsByWeek));
-        localStorage.setItem(LS_NOTICE_KEY, JSON.stringify(state.noticeByWeek));
+        safeStore.set(LS_SETTINGS_KEY, JSON.stringify(state.settings));
+        safeStore.set(LS_ROSTER_KEY, JSON.stringify(state.roster));
+        safeStore.set(LS_AVAIL_KEY, JSON.stringify(state.availByWeek));
+        safeStore.set(LS_SCHED_KEY, JSON.stringify(state.schedByWeek));
+        safeStore.set(LS_SLOTS_KEY, JSON.stringify(state.slotsByWeek));
+        safeStore.set(LS_NOTICE_KEY, JSON.stringify(state.noticeByWeek));
       }
 
       function saveToCloud() {
@@ -906,7 +1044,7 @@
             saveLocalOnly();
             applyBranding();
             setSyncStatus("ok", "מסונכרן בענן ✓");
-            renderWeeklyNotice();
+      
             renderEmployeeSelect(true);
 
             if (state.managerUnlocked) {
@@ -914,12 +1052,17 @@
               renderManagerSchedule();
               renderRoster();
               renderAnalytics();
+              try { renderDashboard(); } catch (e) {}
             }
             if (showMsg) showToast("הנתונים עודכנו מהענן ✓");
           })
           .catch(() => setSyncStatus("err", "אין חיבור לענן"));
       }
 
+
+      function escapeHtml(v) {
+        return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      }
       function showToast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
@@ -993,6 +1136,25 @@
         sel.innerHTML = `<option value="">— בחר/י שם —</option>` +
           state.roster.map(e => `<option value="${e.id}">${e.name}</option>`).join("");
         sel.value = (current && state.roster.some(e => e.id === current)) ? current : "";
+        const menu = document.getElementById("empDropMenu");
+        const label = document.getElementById("empDropLabel");
+        const chosen = state.roster.find(e => e.id === sel.value);
+        if (label) label.textContent = chosen ? chosen.name : "— בחר/י שם —";
+        if (menu) {
+          menu.innerHTML = state.roster.map(e => {
+            const active = sel.value === e.id;
+            const initial = escapeHtml((e.name || "?").trim().charAt(0));
+            return `<button type="button" data-emp-opt="${e.id}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 12px;border:none;border-radius:10px;background:${active ? "#E4EFE0" : "transparent"};font:inherit;font-weight:${active ? "800" : "600"};font-size:0.95rem;color:var(--ink);cursor:pointer;">
+              <span style="width:30px;height:30px;border-radius:50%;background:${active ? "#265C48" : "#E4EFE0"};color:${active ? "#fff" : "#265C48"};display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:800;flex-shrink:0;">${initial}</span>
+              <span style="flex:1;">${escapeHtml(e.name)}</span>${active ? '<span style="color:#265C48;">✓</span>' : ""}</button>`;
+          }).join("");
+          menu.querySelectorAll("[data-emp-opt]").forEach(btn => btn.addEventListener("click", () => {
+            sel.value = btn.dataset.empOpt;
+            menu.classList.add("hidden");
+            sel.dispatchEvent(new Event("change"));
+            renderEmployeeSelect(true);
+          }));
+        }
         if (!keepDraft) {
           initDraftForEmployee(sel.value);
           renderEmployeeDays();
@@ -1130,7 +1292,7 @@
             const opts = `<option value="">— בחר —</option>` + state.roster.map(emp => {
               const st = avail[emp.id]?.days?.[d.key]?.[s.period] || "";
               const tag = st === "no" ? " (לא יכול)" : st === "ok" ? " ✓" : " (טרם מילא)";
-              return `<option value="${emp.id}" ${assigned === emp.id ? "selected" : ""}>${emp.name} [${emp.rating}]${tag}</option>`;
+              return `<option value="${emp.id}" ${assigned === emp.id ? "selected" : ""}>${escapeHtml(emp.name)} [${emp.rating}]${tag}</option>`;
             }).join("");
             return `
               <div class="slot-box ${assigned ? s.type : 'unassigned'}">
@@ -1183,61 +1345,389 @@
         });
       }
 
-      function autoScheduleWeek() {
-        const weekTpl = getWeekTemplate();
-        const avail = getWeekAvail();
-        const newSched = {};
-        const counts = {};
-        const hoursByEmp = {};
-        const maxHrs = Number(state.settings.maxWeeklyHours || 43);
-        state.roster.forEach(e => { counts[e.id] = 0; hoursByEmp[e.id] = 0; });
+      /* ===== Ashmora scheduling engine v2.1 (Muse + Gemini) ===== */
+      // Ashmora scheduler v2 — whole-week scoring with local search.
+      // Hard constraints filter candidates; soft goals are scored; then we
+      // hill-climb by swapping/reassigning single slots while score improves.
 
-        weekTpl.forEach((d, dIdx) => {
-          const usedToday = new Set();
-          d.slots.forEach(s => {
-            const isMorningOpen = s.period === "morning";
-            const hrs = parseShiftHours(s.time);
-            const candidates = state.roster.filter(emp => {
-              if (usedToday.has(emp.id)) return false;
-              const st = avail[emp.id]?.days?.[d.key]?.[s.period] || "";
-              if (st !== "ok") return false;
-              if (state.settings.enforceRest && isMorningOpen && workedPreviousEvening(emp.id, dIdx, weekTpl, newSched)) return false;
-              if (isMorningOpen && emp.rating <= 2) return false;
-              if (s.role === "a" && emp.rating <= 2) return false;
-              return true;
-            });
-
-            candidates.sort((a, b) => {
-              const aOver = (hoursByEmp[a.id] + hrs) > maxHrs ? 1 : 0;
-              const bOver = (hoursByEmp[b.id] + hrs) > maxHrs ? 1 : 0;
-              if (aOver !== bOver) return aOver - bOver;
-              if (isMorningOpen && (a.rating === 5 || b.rating === 5) && a.rating !== b.rating) return b.rating - a.rating;
-              if (s.role === "a" && (a.rating >= 4) !== (b.rating >= 4)) return b.rating - a.rating;
-              return counts[a.id] - counts[b.id];
-            });
-
-            if (candidates.length > 0) {
-              const pick = candidates[0];
-              newSched[s.id] = pick.id;
-              usedToday.add(pick.id);
-              counts[pick.id] += 1;
-              hoursByEmp[pick.id] += hrs;
-            }
-          });
-        });
-
-        state.schedByWeek[currentWeekKey()] = newSched;
-        saveAll();
-        renderManagerSchedule();
-        showToast("השיבוץ האוטומטי החכם הושלם ✓");
+      function engineParseHours(time) {
+        const m = String(time || "").match(/(\d{1,2})(?::(\d{2}))?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?/);
+        if (m) {
+          let s = +m[1] + (+(m[2] || 0)) / 60, e = +m[3] + (+(m[4] || 0)) / 60;
+          if (e <= s) e += 24;
+          return Math.max(1, Math.min(16, e - s));
+        }
+        const m2 = String(time || "").match(/(\d{1,2})(?::(\d{2}))?/);
+        if (m2 && String(time).includes("סגירה")) {
+          const s = +m2[1] + (+(m2[2] || 0)) / 60;
+          return Math.max(4, Math.min(10, 24.5 - s));
+        }
+        return 6;
       }
 
+      function scheduleWeek({ roster, avail, days, settings = {} }) {
+        const S = Object.assign({
+          maxWeeklyHours: 43, weeklyBudget: 0, enforceRest: true,
+          enforceBalance: true, weights: {}
+        }, settings);
+        const W = Object.assign({
+          unfilled: 1000, balance: 60, fairness: 25, weekendFairness: 20,
+          cost: 0.02, overHours: 40, consecutive: 8, strongMorning: 4
+        }, S.weights);
+
+        const byId = Object.fromEntries(roster.map(e => [e.id, e]));
+        const slots = [];
+        days.forEach((d, di) => d.slots.forEach(s => slots.push({ ...s, dayKey: d.key, dayIndex: di, hours: engineParseHours(s.time) })));
+
+        const available = (empId, slot) => avail?.[empId]?.days?.[slot.dayKey]?.[slot.period] === "ok";
+
+        function hardOk(emp, slot, assign) {
+          if (!available(emp.id, slot)) return "לא זמין";
+          for (const s2 of slots)
+            if (s2.dayIndex === slot.dayIndex && s2.id !== slot.id && assign[s2.id] === emp.id)
+              return "כבר משובץ באותו יום";
+          if (S.enforceRest && slot.period === "morning")
+            for (const s2 of slots)
+              if (s2.dayIndex === slot.dayIndex - 1 && s2.period === "evening" && assign[s2.id] === emp.id)
+                return "אין 8 שעות מנוחה";
+          if (slot.period === "morning" && emp.rating <= 2) return "דירוג נמוך לפתיחה";
+          if (slot.role === "a" && emp.rating <= 2) return "דירוג נמוך לאחמ״ש";
+          return null;
+        }
+
+        function score(assign) {
+          let pen = 0; const why = [];
+          const hours = {}, shifts = {}, weekend = {}, daysWorked = {};
+          roster.forEach(e => { hours[e.id] = 0; shifts[e.id] = 0; weekend[e.id] = 0; daysWorked[e.id] = new Set(); });
+          let cost = 0;
+          for (const s of slots) {
+            const id = assign[s.id];
+            if (!id) { pen += W.unfilled; continue; }
+            const e = byId[id];
+            hours[id] += s.hours; shifts[id]++; cost += s.hours * (e.wage || 40);
+            daysWorked[id].add(s.dayIndex);
+            if (s.dayIndex >= 5) weekend[id]++;
+            if (s.period === "morning" && e.rating === 5) pen -= W.strongMorning;
+          }
+          // evening balance per day
+          if (S.enforceBalance) for (let di = 0; di < days.length; di++) {
+            const eve = slots.filter(s => s.dayIndex === di && s.period === "evening" && assign[s.id]);
+            if (!eve.length) continue;
+            const ratings = eve.map(s => byId[assign[s.id]].rating);
+            if (!ratings.some(r => r >= 4)) { pen += W.balance; why.push(`יום ${di + 1}: אין מדורג 4–5 בערב`); }
+            if (ratings.every(r => r >= 4)) pen += W.balance * 0.4; // wasting strong staff together
+          }
+          // fairness: variance of shifts among employees who were available at all
+          const active = roster.filter(e => slots.some(s => available(e.id, s)));
+          const mean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+          const variance = a => mean(a.map(x => (x - mean(a)) ** 2));
+          pen += W.fairness * variance(active.map(e => shifts[e.id]));
+          pen += W.weekendFairness * variance(active.map(e => weekend[e.id]));
+          for (const e of roster) {
+            if (hours[e.id] > S.maxWeeklyHours) pen += W.overHours * (hours[e.id] - S.maxWeeklyHours);
+            const dw = [...daysWorked[e.id]].sort((a, b) => a - b);
+            let run = 1;
+            for (let i = 1; i < dw.length; i++) {
+              run = dw[i] === dw[i - 1] + 1 ? run + 1 : 1;
+              if (run > 5) pen += W.consecutive * (run - 5);
+            }
+          }
+          pen += W.cost * cost;
+          if (S.weeklyBudget > 0 && cost > S.weeklyBudget) pen += (cost - S.weeklyBudget) * 0.5;
+          return { pen, cost, hours, shifts, why };
+        }
+
+        // seed: hardest slots first (fewest candidates), best marginal score
+        const assign = {};
+        const ordered = [...slots].sort((a, b) =>
+          roster.filter(e => available(e.id, a)).length - roster.filter(e => available(e.id, b)).length);
+        for (const slot of ordered) {
+          let best = null, bestPen = Infinity;
+          for (const e of roster) {
+            if (hardOk(e, slot, assign)) continue;
+            assign[slot.id] = e.id;
+            const p = score(assign).pen;
+            if (p < bestPen) { bestPen = p; best = e.id; }
+            delete assign[slot.id];
+          }
+          if (best) assign[slot.id] = best;
+        }
+
+        // local search: reassign / fill / swap until no improvement
+        let cur = score(assign).pen, improved = true, guard = 0;
+        while (improved && guard++ < 40) {
+          improved = false;
+          for (const slot of slots) {
+            const orig = assign[slot.id];
+            for (const e of roster) {
+              if (e.id === orig) continue;
+              const trial = { ...assign, [slot.id]: e.id };
+              // hard-check the changed slot against the rest
+              const rest = { ...trial }; delete rest[slot.id];
+              if (hardOk(e, slot, rest)) continue;
+              const p = score(trial).pen;
+              if (p < cur - 1e-9) { assign[slot.id] = e.id; cur = p; improved = true; }
+            }
+            if (assign[slot.id] !== orig) improved = true;
+          }
+          // swaps between two slots
+          for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) {
+            const a = slots[i], b = slots[j];
+            if (!assign[a.id] || !assign[b.id] || assign[a.id] === assign[b.id]) continue;
+            const trial = { ...assign, [a.id]: assign[b.id], [b.id]: assign[a.id] };
+            const restA = { ...trial }; delete restA[a.id];
+            const restB = { ...trial }; delete restB[b.id];
+            if (hardOk(byId[trial[a.id]], a, restA) || hardOk(byId[trial[b.id]], b, restB)) continue;
+            const p = score(trial).pen;
+            if (p < cur - 1e-9) { Object.assign(assign, trial); cur = p; improved = true; }
+          }
+        }
+
+        // Gemini's suggestion, made deterministic: seeded annealing restarts
+        // to escape local minima, always keeping the best solution found.
+        let rngState = 1234567;
+        const rnd = () => { rngState = (rngState * 1103515245 + 12345) % 2147483648; return rngState / 2147483648; };
+        let bestAssign = { ...assign }, bestPen = cur;
+        for (let restart = 0; restart < 300; restart++) {
+          const trial = { ...bestAssign };
+          // perturb: randomly reassign 1-3 slots to a hard-valid employee
+          const kicks = 1 + Math.floor(rnd() * 3);
+          for (let k = 0; k < kicks; k++) {
+            const slot = slots[Math.floor(rnd() * slots.length)];
+            const cands = roster.filter(e => e.id !== trial[slot.id]);
+            if (!cands.length) continue;
+            const e = cands[Math.floor(rnd() * cands.length)];
+            const rest = { ...trial }; delete rest[slot.id];
+            if (!hardOk(e, slot, rest)) trial[slot.id] = e.id;
+          }
+          // hill-climb from the perturbed point (single reassignments)
+          let tPen = score(trial).pen, moved = true, g2 = 0;
+          while (moved && g2++ < 20) {
+            moved = false;
+            for (const slot of slots) {
+              for (const e of roster) {
+                if (e.id === trial[slot.id]) continue;
+                const rest = { ...trial }; delete rest[slot.id];
+                if (hardOk(e, slot, rest)) continue;
+                const prev = trial[slot.id]; trial[slot.id] = e.id;
+                const p = score(trial).pen;
+                if (p < tPen - 1e-9) { tPen = p; moved = true; } else trial[slot.id] = prev;
+              }
+            }
+          }
+          if (tPen < bestPen - 1e-9) { bestPen = tPen; bestAssign = { ...trial }; }
+        }
+        Object.keys(assign).forEach(k => delete assign[k]);
+        Object.assign(assign, bestAssign);
+        cur = bestPen;
+
+        const final = score(assign);
+        const unfilled = slots.filter(s => !assign[s.id]).map(s => ({
+          slotId: s.id, day: s.dayKey, time: s.time,
+          reasons: roster.map(e => ({ name: e.name, reason: hardOk(e, s, assign) })).filter(r => r.reason)
+        }));
+        const explanations = final.why.concat(
+          unfilled.map(u => `${u.day} ${u.time}: לא שובץ — ` +
+            [...new Set(u.reasons.map(r => r.reason))].join(", ")));
+        return { assignments: assign, score: Math.round(final.pen),
+                 cost: Math.round(final.cost), hours: final.hours,
+                 shifts: final.shifts, unfilled, explanations };
+      }
+
+      function autoScheduleWeek() {
+        const weekTpl = getWeekTemplate();
+        const result = scheduleWeek({
+          roster: state.roster,
+          avail: getWeekAvail(),
+          days: weekTpl,
+          settings: {
+            maxWeeklyHours: Number(state.settings.maxWeeklyHours || 43),
+            weeklyBudget: Number(state.settings.weeklyBudget || 0),
+            enforceRest: state.settings.enforceRest !== false,
+            enforceBalance: state.settings.enforceBalance !== false
+          }
+        });
+        state.schedByWeek[currentWeekKey()] = result.assignments;
+        saveAll();
+        renderManagerSchedule();
+        const total = weekTpl.reduce((a, d) => a + d.slots.length, 0);
+        const filled = Object.keys(result.assignments).length;
+        if (result.unfilled.length) {
+          alert("שובצו " + filled + "/" + total + " משמרות.\n\n" + result.explanations.join("\n"));
+        } else {
+          showToast("שובצו " + filled + "/" + total + " משמרות · עלות משוערת " + result.cost.toLocaleString() + " ₪ ✓");
+        }
+      }
+
+
+      function computePayroll(monthStr) {
+        const s = state.settings;
+        const holidays = {}; (s.holidays || []).forEach(h => holidays[h.date] = h);
+        const rows = {};
+        state.roster.forEach(e => rows[e.id] = { emp:e, shifts:0, reg:0, ot1:0, ot2:0, shabbat:0, holiday:0, days:new Set(), pay:0 });
+        Object.keys(state.schedByWeek).forEach(wk => {
+          const sunday = new Date(wk + "T00:00:00"); if (isNaN(sunday)) return;
+          const sched = state.schedByWeek[wk] || {};
+          const slotsMap = state.slotsByWeek[wk] || {};
+          BASE_DAYS.forEach(day => {
+            const date = addDays(sunday, day.offset);
+            const iso = getWeekKey(date);
+            if (!iso.startsWith(monthStr)) return;
+            const hol = holidays[iso];
+            const isShabbatDay = day.offset === 6;
+            const byEmp = {};
+            (slotsMap[day.key] || day.slots).forEach(slot => {
+              const empId = sched[slot.id]; if (!empId || !rows[empId]) return;
+              const hrs = parseShiftHours(slot.time);
+              const r = rows[empId];
+              r.shifts++; r.days.add(iso);
+              const wage = r.emp.wage || s.defaultWage || 40;
+              const friEvening = day.offset === 5 && slot.period === "evening";
+              if (hol) { r.holiday += hrs; r.pay += hrs * wage * (hol.pct || s.holidayPct || 150) / 100; }
+              else if (isShabbatDay || friEvening) { r.shabbat += hrs; r.pay += hrs * wage * (s.shabbatPct || 150) / 100; }
+              else { byEmp[empId] = (byEmp[empId] || 0) + hrs; }
+            });
+            Object.entries(byEmp).forEach(([empId, hrs]) => {
+              const r = rows[empId]; const wage = r.emp.wage || s.defaultWage || 40;
+              const reg = Math.min(hrs, s.dailyRegularHours || 8);
+              const ot = Math.max(0, hrs - reg);
+              const ot1 = Math.min(ot, 2), ot2 = Math.max(0, ot - 2);
+              r.reg += reg; r.ot1 += ot1; r.ot2 += ot2;
+              r.pay += reg * wage + ot1 * wage * (s.ot1Pct || 125) / 100 + ot2 * wage * (s.ot2Pct || 150) / 100;
+            });
+          });
+        });
+        return Object.values(rows).map(r => {
+          const travelDay = r.emp.travelDay ?? s.travelPerDay ?? 0;
+          const travel = travelDay * r.days.size;
+          const vacAccrual = r.emp.vacationDays ? (r.emp.vacationDays / 12) : null;
+          return { ...r, workDays: r.days.size, travel, gross: r.pay + travel, vacAccrual };
+        });
+      }
+      function renderPayroll() {
+        const inp = document.getElementById("payrollMonth");
+        if (!inp.value) { const d = new Date(); inp.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; }
+        const rows = computePayroll(inp.value);
+        const f = n => (Math.round(n * 10) / 10).toLocaleString();
+        const money = n => "₪" + Math.round(n).toLocaleString();
+        document.getElementById("payrollTable").innerHTML =
+          `<thead><tr><th>עובד</th><th>משמרות</th><th>ימי עבודה</th><th>רגילות</th><th>נוספות 125%</th><th>נוספות 150%</th><th>שבת</th><th>חג</th><th>נסיעות</th><th>צבירת חופשה (ימים)</th><th>ברוטו משוער</th></tr></thead><tbody>` +
+          rows.map(r => `<tr><td style="font-weight:800;">${escapeHtml(r.emp.name)}</td><td>${r.shifts}</td><td>${r.workDays}</td><td>${f(r.reg)}</td><td>${f(r.ot1)}</td><td>${f(r.ot2)}</td><td>${f(r.shabbat)}</td><td>${f(r.holiday)}</td><td>${money(r.travel)}</td><td>${r.vacAccrual == null ? "—" : f(r.vacAccrual)}</td><td style="font-weight:800;">${money(r.gross)}</td></tr>`).join("") +
+          `</tbody>`;
+      }
+
+      function posData() { return state.settings.posData || []; }
+      function laborCostForDate(iso) {
+        // find week containing iso
+        for (const wk of Object.keys(state.schedByWeek)) {
+          const sunday = new Date(wk + "T00:00:00"); if (isNaN(sunday)) continue;
+          for (const day of BASE_DAYS) {
+            if (getWeekKey(addDays(sunday, day.offset)) !== iso) continue;
+            const sched = state.schedByWeek[wk] || {};
+            const slots = (state.slotsByWeek[wk] || {})[day.key] || day.slots;
+            let cost = 0, staff = [];
+            slots.forEach(slot => {
+              const emp = state.roster.find(e => e.id === sched[slot.id]); if (!emp) return;
+              cost += parseShiftHours(slot.time) * (emp.wage || state.settings.defaultWage || 40);
+              staff.push(emp);
+            });
+            const avgRating = staff.length ? staff.reduce((a,e)=>a+(e.rating||3),0)/staff.length : null;
+            return { cost, staff: staff.map(e=>e.name), avgRating };
+          }
+        }
+        return null;
+      }
+      function renderPos() {
+        const data = [...posData()].sort((a,b)=>a.date.localeCompare(b.date));
+        const sum = k => data.reduce((a,r)=>a+(Number(r[k])||0),0);
+        const money = n => "₪" + Math.round(n).toLocaleString();
+        document.getElementById("posSummary").innerHTML = data.length ?
+          `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="sync-pill">מכירות: ${money(sum("sales"))}</span>
+            <span class="sync-pill">הנחות: ${money(sum("discounts"))}</span>
+            <span class="sync-pill">החזרות מנות: ${sum("returns")}</span>
+            <span class="sync-pill">ביקורות שליליות: ${sum("negReviews")}</span>
+            <span class="sync-pill">סועדים: ${sum("covers")}</span>
+          </div>` : `<p class="card-sub">עוד לא יובאו נתוני קופה. ייבא דוח CSV כדי לראות תובנות.</p>`;
+        document.getElementById("posTable").innerHTML = data.length ?
+          `<thead><tr><th>תאריך</th><th>מכירות</th><th>עלות עבודה</th><th>עבודה % ממכירות</th><th>הנחות</th><th>החזרות</th><th>ביקורות שליליות</th><th>דירוג צוות ממוצע</th><th>צוות</th></tr></thead><tbody>` +
+          data.map(r => {
+            const lab = laborCostForDate(r.date);
+            const pct = lab && r.sales ? (lab.cost / r.sales * 100).toFixed(1) + "%" : "—";
+            return `<tr><td>${r.date}</td><td>${money(r.sales||0)}</td><td>${lab?money(lab.cost):"—"}</td><td style="font-weight:800;">${pct}</td><td>${money(r.discounts||0)}</td><td>${r.returns||0}</td><td>${r.negReviews||0}</td><td>${lab&&lab.avgRating?lab.avgRating.toFixed(1):"—"}</td><td style="font-size:0.82rem;">${lab?escapeHtml(lab.staff.join(", ")):""}</td></tr>`;
+          }).join("") + `</tbody>` : "";
+      }
+      function parsePosCsv(text) {
+        const lines = text.replace(/^\ufeff/,"").split(/\r?\n/).filter(l=>l.trim());
+        if (lines.length < 2) return [];
+        const split = l => l.split(/[,;\t]/).map(x=>x.trim().replace(/^"|"$/g,""));
+        const head = split(lines[0]).map(h=>h.toLowerCase());
+        const find = keys => head.findIndex(h => keys.some(k => h.includes(k)));
+        const idx = {
+          date: find(["תאריך","date","יום"]),
+          sales: find(["מכירות","sales","מחזור","סהכ","סה\"כ","total"]),
+          discounts: find(["הנח","discount"]),
+          returns: find(["החזר","returns","ביטול","void"]),
+          negReviews: find(["ביקורת","reviews","שלילי"]),
+          covers: find(["סועד","covers","אורח","לקוח"])
+        };
+        if (idx.date < 0) return [];
+        const num = v => Number(String(v||"").replace(/[^0-9.\-]/g,"")) || 0;
+        return lines.slice(1).map(l => {
+          const c = split(l);
+          let d = c[idx.date] || "";
+          const m = d.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+          if (m) d = `${m[3].length===2?"20"+m[3]:m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+          return { date:d, sales:num(c[idx.sales]), discounts:num(c[idx.discounts]), returns:num(c[idx.returns]), negReviews:num(c[idx.negReviews]), covers:num(c[idx.covers]) };
+        }).filter(Boolean);
+      }
+
+      function renderDashboard() {
+        const weekTpl = getWeekTemplate();
+        const sched = getWeekSched();
+        const total = weekTpl.reduce((a,d)=>a+d.slots.length,0);
+        const filled = weekTpl.reduce((a,d)=>a+d.slots.filter(s=>sched[s.id]).length,0);
+        let cost = 0, hours = 0;
+        weekTpl.forEach(d => d.slots.forEach(slot => {
+          const emp = state.roster.find(e=>e.id===sched[slot.id]); if (!emp) return;
+          const h = parseShiftHours(slot.time); hours += h;
+          cost += h * (emp.wage || state.settings.defaultWage || 40);
+        }));
+        const avail = getWeekAvail();
+        const submitted = state.roster.filter(e => avail[e.id] && avail[e.id].submittedAt).length;
+        const pos = posData();
+        const sales = pos.reduce((a,r)=>a+(Number(r.sales)||0),0);
+        const month = new Date(); const monthStr = `${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,"0")}`;
+        const payrollGross = computePayroll(monthStr).reduce((a,r)=>a+r.gross,0);
+        const money = n => "₪" + Math.round(n).toLocaleString();
+        document.getElementById("dashWeekLabel").textContent = "שבוע " + currentWeekRangeText();
+        const kpi = (label, value, sub, accent) => `
+          <div style="background:var(--cream-soft);border:1px solid var(--border);border-radius:16px;padding:16px;">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">${label}</div>
+            <div style="font-size:1.7rem;font-weight:800;color:${accent||"var(--ink)"};line-height:1.15;margin:4px 0;">${value}</div>
+            <div style="font-size:0.82rem;color:var(--muted);">${sub}</div>
+          </div>`;
+        document.getElementById("dashKpis").innerHTML =
+          kpi("עלות עבודה השבוע", money(cost), Math.round(hours) + " שעות משובצות") +
+          kpi("משמרות שובצו", filled + "/" + total, total-filled ? (total-filled) + " משמרות פתוחות" : "השבוע מלא ✓", total-filled ? "#D96048" : "#265C48") +
+          kpi("הגישו אילוצים", submitted + "/" + state.roster.length, "עובדים לשבוע הקרוב") +
+          kpi("ברוטו החודש", money(payrollGross), "סיכום שכר משוער") +
+          (sales ? kpi("מכירות מהקופה", money(sales), "לפי נתונים שיובאו") : kpi("מכירות מהקופה", "—", "ייבא דוח בלשונית תובנות קופה"));
+        const alerts = [];
+        if (total - filled > 0) alerts.push(`⚠️ יש ${total-filled} משמרות פתוחות השבוע.`);
+        const notSubmitted = state.roster.filter(e => !(avail[e.id] && avail[e.id].submittedAt)).map(e=>e.name);
+        if (notSubmitted.length) alerts.push(`📩 טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
+        if (!alerts.length) alerts.push("✅ הכול מסודר השבוע.");
+        document.getElementById("dashAlerts").innerHTML = alerts.map(a =>
+          `<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:600;">${a}</div>`).join("");
+      }
       function renderRoster() {
         const tbody = document.getElementById("rosterTableBody");
         tbody.innerHTML = state.roster.map(emp => `
           <tr>
-            <td style="font-weight:800;">${emp.name}</td>
-            <td><input type="tel" value="${emp.phone || ""}" data-phone-id="${emp.id}" placeholder="050..." style="max-width:130px; padding:6px 8px; font-size:0.84rem;" /></td>
+            <td style="font-weight:800;">${escapeHtml(emp.name)}</td>
+            <td><input type="tel" value="${escapeHtml(emp.phone || "")}" data-phone-id="${emp.id}" placeholder="050..." style="max-width:130px; padding:6px 8px; font-size:0.84rem;" /></td>
             <td><input type="number" min="0" step="0.5" value="${emp.wage || state.settings.defaultWage || 40}" data-wage-id="${emp.id}" style="max-width:85px; padding:6px 8px; font-size:0.84rem;" /></td>
             <td>
               <div class="rating-pills">
@@ -1248,8 +1738,18 @@
               <button type="button" class="btn btn-xs btn-ok" data-wa-id="${emp.id}" title="שלח קישור לאילוצים בוואטסאפ">💬 וואטסאפ</button>
               <button type="button" class="btn btn-xs btn-soft" data-rename-id="${emp.id}">✎</button>
               <button type="button" class="btn btn-xs btn-danger" data-del-id="${emp.id}">הסר</button>
+              <button type="button" class="btn btn-xs btn-soft" data-terms-id="${emp.id}">תנאי שכר</button>
             </td>
-          </tr>`).join("");
+          </tr>
+          <tr class="terms-row hidden" data-terms-row="${emp.id}"><td colspan="5" style="background:var(--cream-soft);">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+              <label class="field" style="min-width:120px;">נסיעות ליום (₪)<input type="number" min="0" step="0.5" value="${emp.travelDay ?? ""}" data-term="travelDay" data-emp="${emp.id}" placeholder="ברירת מחדל" /></label>
+              <label class="field" style="min-width:120px;">פנסיה עובד (%)<input type="number" min="0" step="0.5" value="${emp.pensionPct ?? ""}" data-term="pensionPct" data-emp="${emp.id}" placeholder="6" /></label>
+              <label class="field" style="min-width:120px;">ימי חופשה בשנה<input type="number" min="0" step="1" value="${emp.vacationDays ?? ""}" data-term="vacationDays" data-emp="${emp.id}" placeholder="12" /></label>
+              <label class="field" style="min-width:140px;">תאריך תחילת עבודה<input type="date" value="${emp.startDate || ""}" data-term="startDate" data-emp="${emp.id}" /></label>
+              <span style="font-size:0.8rem;color:var(--muted);">אופציונלי — אפשר להשאיר ריק ולהסתפק בשכר שעתי ודירוג.</span>
+            </div>
+          </td></tr>`).join("");
 
         tbody.querySelectorAll("[data-phone-id]").forEach(inp => {
           inp.addEventListener("change", () => {
@@ -1269,6 +1769,15 @@
             if (emp) { emp.rating = Number(btn.dataset.rateVal); saveAll(); renderRoster(); renderManagerSchedule(); }
           });
         });
+        tbody.querySelectorAll("[data-terms-id]").forEach(btn => btn.addEventListener("click", () => {
+          tbody.querySelector(`[data-terms-row="${btn.dataset.termsId}"]`)?.classList.toggle("hidden");
+        }));
+        tbody.querySelectorAll("[data-term]").forEach(inp => inp.addEventListener("change", () => {
+          const emp = state.roster.find(e => e.id === inp.dataset.emp); if (!emp) return;
+          const k = inp.dataset.term;
+          emp[k] = inp.value === "" ? undefined : (k === "startDate" ? inp.value : Number(inp.value));
+          saveAll(); showToast("תנאי שכר נשמרו ✓");
+        }));
         tbody.querySelectorAll("[data-wa-id]").forEach(btn => {
           btn.addEventListener("click", () => {
             const emp = state.roster.find(e => e.id === btn.dataset.waId);
@@ -1365,14 +1874,14 @@
             const badge = (v) => v === "ok" ? `<span style="color:var(--ok-text);font-weight:700;">יכול ✓</span>` : v === "no" ? `<span style="color:var(--bad-text);font-weight:700;">לא יכול ✗</span>` : `<span style="color:var(--muted);">—</span>`;
             return `<div style="display:flex; justify-content:space-between; padding:4px 8px; border-bottom:1px dashed var(--border); font-size:0.84rem;"><span style="font-weight:700;">${d.label} (${d.date})</span><span>בוקר: ${badge(m)} &nbsp;|&nbsp; ערב: ${badge(e)}</span></div>`;
           }).join("") : `<div style="font-size:0.85rem; color:var(--muted); padding:6px;">טרם שלח אילוצים.</div>`;
-          const noteHtml = rec?.note ? `<div style="margin-top:8px; padding:6px 10px; background:var(--mustard-soft); border-radius:8px; font-size:0.84rem;"><strong>הערה:</strong> ${rec.note}</div>` : "";
+          const noteHtml = rec?.note ? `<div style="margin-top:8px; padding:6px 10px; background:var(--mustard-soft); border-radius:8px; font-size:0.84rem;"><strong>הערה:</strong> ${escapeHtml(rec.note)}</div>` : "";
           const actionBtns = rec
             ? `<button type="button" class="btn btn-xs btn-mustard" data-edit-avail="${emp.id}">✎ ערוך</button><button type="button" class="btn btn-xs btn-danger" data-reset-avail="${emp.id}">מחק</button>`
             : `<button type="button" class="btn btn-xs btn-soft" data-edit-avail="${emp.id}">+ מלא</button>`;
           return `
             <div style="border-bottom:1px solid var(--border); padding:10px 0;">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                <div style="font-weight:800; min-width:75px;">${emp.name}</div>
+                <div style="font-weight:800; min-width:75px;">${escapeHtml(emp.name)}</div>
                 <div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:${pct}%;"></div></div>
                 <div style="font-weight:700; min-width:72px; text-align:left; font-size:0.84rem;">${rec ? availDays + "/7 ימים" : "טרם הגיש"}</div>
                 <div style="display:flex; gap:4px; flex-wrap:wrap;">${actionBtns}<button type="button" class="btn btn-xs btn-soft" data-toggle-detail="${emp.id}">פירוט ▼</button></div>
@@ -1492,6 +2001,8 @@
       document.getElementById("btnNextWeekEmp").addEventListener("click", () => shiftWeek(7));
       document.getElementById("btnPrevWeekMgr").addEventListener("click", () => shiftWeek(-7));
       document.getElementById("btnNextWeekMgr").addEventListener("click", () => shiftWeek(7));
+      document.getElementById("empDropBtn")?.addEventListener("click", (ev) => { ev.stopPropagation(); document.getElementById("empDropMenu")?.classList.toggle("hidden"); });
+      document.addEventListener("click", (ev) => { const m = document.getElementById("empDropMenu"); if (m && !m.contains(ev.target)) m.classList.add("hidden"); });
       document.getElementById("empNameSelect").addEventListener("change", (e) => { initDraftForEmployee(e.target.value); renderEmployeeDays(); });
 
       document.getElementById("btnSubmitAvail").addEventListener("click", () => {
@@ -1543,6 +2054,14 @@
       document.getElementById("btnSaveSettings").addEventListener("click", () => {
         state.settings = {
           bizName: document.getElementById("setBizName").value.trim() || "HAMOSAD",
+          bizLogo: state.settings.bizLogo || "",
+          shabbatPct: Number(document.getElementById("setShabbatPct")?.value) || 150,
+          holidayPct: Number(document.getElementById("setHolidayPct")?.value) || 150,
+          ot1Pct: Number(document.getElementById("setOt1Pct")?.value) || 125,
+          ot2Pct: Number(document.getElementById("setOt2Pct")?.value) || 150,
+          dailyRegularHours: Number(document.getElementById("setDailyReg")?.value) || 8,
+          travelPerDay: Number(document.getElementById("setTravel")?.value) || 0,
+          holidays: (document.getElementById("setHolidays")?.value || "").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(",").map(x=>x.trim());return {date:p[0],name:p[1]||"חג",pct:Number(p[2])||150};}).filter(h=>/^\d{4}-\d{2}-\d{2}$/.test(h.date)),
           bizAddr: document.getElementById("setBizAddr").value.trim(),
           pin: document.getElementById("setPin").value.trim() || "2030",
           weeklyBudget: Number(document.getElementById("setWeeklyBudget").value) || 0,
@@ -1594,21 +2113,82 @@
       const empView = document.getElementById("employeeView"), lockView = document.getElementById("managerLockView"), mgrView = document.getElementById("managerView");
       const btnEmp = document.getElementById("btnEmployeeMode"), btnMgr = document.getElementById("btnManagerMode");
       btnEmp.addEventListener("click", () => { empView.classList.remove("hidden"); lockView.classList.add("hidden"); mgrView.classList.add("hidden"); btnEmp.classList.add("btn-orange"); btnEmp.classList.remove("btn-soft"); btnMgr.classList.add("btn-soft"); btnMgr.classList.remove("btn-orange"); renderWeeklyNotice(); });
-      btnMgr.addEventListener("click", () => { empView.classList.add("hidden"); btnMgr.classList.add("btn-orange"); btnMgr.classList.remove("btn-soft"); btnEmp.classList.add("btn-soft"); btnEmp.classList.remove("btn-orange"); if (state.managerUnlocked) { mgrView.classList.remove("hidden"); lockView.classList.add("hidden"); populateSettingsForm(); renderManagerSchedule(); renderRoster(); renderAnalytics(); syncFromCloud(false); } else { lockView.classList.remove("hidden"); mgrView.classList.add("hidden"); } });
-      document.getElementById("btnUnlockManager").addEventListener("click", () => {
-        if (document.getElementById("managerPinInput").value.trim() === String(state.settings.pin || "2030")) {
+      btnMgr.addEventListener("click", () => { empView.classList.add("hidden"); btnMgr.classList.add("btn-orange"); btnMgr.classList.remove("btn-soft"); btnEmp.classList.add("btn-soft"); btnEmp.classList.remove("btn-orange"); if (state.managerUnlocked) { mgrView.classList.remove("hidden"); lockView.classList.add("hidden"); populateSettingsForm(); renderManagerSchedule(); renderRoster(); renderAnalytics(); try{renderDashboard();}catch(e){} syncFromCloud(false); } else { lockView.classList.remove("hidden"); mgrView.classList.add("hidden"); } });
+      async function unlockManager(mode) {
+        const email = document.getElementById("managerEmailInput").value.trim();
+        const password = document.getElementById("managerPinInput").value;
+        if (!email || !password) { showToast("הזן אימייל וסיסמה"); return; }
+        try {
+          try { await firebaseAuth(mode, email, password); }
+          catch (e1) {
+            if (mode === "signin" && String(e1.message).includes("INVALID_LOGIN")) {
+              await firebaseAuth("signup", email, password); mode = "signup";
+            } else throw e1;
+          }
           state.managerUnlocked = true; lockView.classList.add("hidden"); mgrView.classList.remove("hidden");
-          populateSettingsForm(); renderWeeklyNotice(); renderManagerSchedule(); renderRoster(); renderAnalytics(); syncFromCloud(false);
-        } else showToast("קוד שגוי");
+          populateSettingsForm(); renderWeeklyNotice(); renderManagerSchedule(); renderRoster(); renderAnalytics(); try{renderDashboard();}catch(e){} syncFromCloud(false);
+          showToast(mode === "signup" ? "חשבון מנהל נוצר ✓" : "ברוך הבא ✓");
+        } catch (err) {
+          const msg = String(err.message || "");
+          showToast(msg.includes("WEAK_PASSWORD") ? "סיסמה קצרה מדי — לפחות 6 תווים" :
+                    msg.includes("EMAIL_EXISTS") ? "האימייל כבר רשום — לחץ כניסה" :
+                    msg.includes("EMAIL_NOT_FOUND") || msg.includes("INVALID_LOGIN") ? "אין חשבון עדיין — לחץ צור חשבון מנהל" :
+                    msg.includes("TOO_MANY") ? "יותר מדי ניסיונות — חכה כמה דקות" :
+                    msg.includes("INVALID") || msg.includes("PASSWORD") ? "אימייל או סיסמה שגויים" : "ההתחברות נכשלה: " + msg);
+        }
+      }
+      document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
+      document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
+      document.getElementById("btnShowPassword")?.addEventListener("click", () => { const i = document.getElementById("managerPinInput"); i.type = i.type === "password" ? "text" : "password"; });
+      document.getElementById("btnResetPassword")?.addEventListener("click", async () => {
+        const email = document.getElementById("managerEmailInput").value.trim();
+        if (!email) { showToast("הזן אימייל קודם"); return; }
+        try {
+          const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${API_KEY}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
+          });
+          if (!res.ok) throw new Error("RESET_FAILED");
+          showToast("נשלח מייל לאיפוס סיסמה ✓");
+        } catch (e) { showToast("שליחת מייל האיפוס נכשלה"); }
       });
       document.getElementById("btnCancelLock").addEventListener("click", () => btnEmp.click());
 
+            document.getElementById("posCsvInput")?.addEventListener("change", ev => {
+        const file = ev.target.files && ev.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rows = parsePosCsv(String(reader.result || ""));
+          if (!rows.length) { showToast("לא זוהו שורות בקובץ — בדוק שיש עמודת תאריך"); return; }
+          const byDate = {}; posData().forEach(r => byDate[r.date] = r);
+          rows.forEach(r => byDate[r.date] = r);
+          state.settings.posData = Object.values(byDate);
+          saveAll(); renderPos();
+          showToast(`יובאו ${rows.length} ימים מהקופה ✓`);
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById("btnPosTemplate")?.addEventListener("click", () => {
+        const csv = "\ufeffתאריך,מכירות,הנחות,החזרות מנות,ביקורות שליליות,סועדים\n2026-12-28,12400,620,3,1,210\n2026-12-29,15800,410,1,0,265\n";
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = "pos-template.csv"; a.click();
+      });
+      document.getElementById("btnPosClear")?.addEventListener("click", () => { state.settings.posData = []; saveAll(); renderPos(); showToast("נתוני הקופה נוקו"); });
+      document.getElementById("payrollMonth")?.addEventListener("change", renderPayroll);
+      document.getElementById("btnPayrollCsv")?.addEventListener("click", () => {
+        const month = document.getElementById("payrollMonth").value;
+        const rows = computePayroll(month);
+        const head = "עובד,שכר שעתי,משמרות,ימי עבודה,שעות רגילות,נוספות 125,נוספות 150,שעות שבת,שעות חג,נסיעות,צבירת חופשה ימים,ברוטו משוער";
+        const lines = rows.map(r => [r.emp.name, r.emp.wage||"", r.shifts, r.workDays, r.reg.toFixed(1), r.ot1.toFixed(1), r.ot2.toFixed(1), r.shabbat.toFixed(1), r.holiday.toFixed(1), Math.round(r.travel), r.vacAccrual==null?"":r.vacAccrual.toFixed(1), Math.round(r.gross)].join(","));
+        const blob = new Blob(["\ufeff" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `payroll-${month}.csv`; a.click();
+      });
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const t = btn.dataset.tab;
-          ["schedule", "roster", "analytics", "settings"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== t));
+          ["dashboard", "schedule", "roster", "analytics", "payroll", "pos", "settings"].forEach(id => document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== t));
+          try { if (t === "payroll") renderPayroll(); if (t === "pos") renderPos(); if (t === "dashboard") renderDashboard(); } catch (err) { console.error(err); }
         });
       });
 
@@ -1626,10 +2206,104 @@
       window.addEventListener("online", () => syncFromCloud(false));
       setInterval(() => { if (!document.hidden) syncFromCloud(false); }, POLL_MS);
 
+      /* ===== i18n: he / en / ru / ar / es ===== */
+      const I18N = {
+        "מסך עובד": {en:"Employee",ru:"Сотрудник",ar:"الموظف",es:"Empleado"},
+        "מנהל": {en:"Manager",ru:"Менеджер",ar:"المدير",es:"Gerente"},
+        "טופס זמינות ואילוצים שבועי לצוות": {en:"Weekly availability & constraints form",ru:"Форма доступности на неделю",ar:"نموذج التوفر الأسبوعي",es:"Formulario semanal de disponibilidad"},
+        "זמינות לשבוע הקרוב": {en:"Availability for next week",ru:"Доступность на следующую неделю",ar:"التوفر للأسبوع القادم",es:"Disponibilidad de la próxima semana"},
+        "בחר את שמך": {en:"Select your name",ru:"Выберите имя",ar:"اختر اسمك",es:"Selecciona tu nombre"},
+        "יכול": {en:"Available",ru:"Могу",ar:"متاح",es:"Disponible"},
+        "לא יכול": {en:"Unavailable",ru:"Не могу",ar:"غير متاح",es:"No disponible"},
+        "כל היום ✓": {en:"All day ✓",ru:"Весь день ✓",ar:"طوال اليوم ✓",es:"Todo el día ✓"},
+        "לא זמין ✗": {en:"Unavailable ✗",ru:"Недоступен ✗",ar:"غير متاح ✗",es:"No disponible ✗"},
+        "בוקר": {en:"Morning",ru:"Утро",ar:"صباح",es:"Mañana"},
+        "ערב": {en:"Evening",ru:"Вечер",ar:"مساء",es:"Tarde"},
+        "שלח אילוצים": {en:"Submit availability",ru:"Отправить",ar:"إرسال التوفر",es:"Enviar disponibilidad"},
+        "כניסת מנהל": {en:"Manager login",ru:"Вход менеджера",ar:"دخول المدير",es:"Acceso gerente"},
+        "כניסה": {en:"Enter",ru:"Войти",ar:"دخول",es:"Entrar"},
+        "ביטול": {en:"Cancel",ru:"Отмена",ar:"إلغاء",es:"Cancelar"},
+        "חזור": {en:"Back",ru:"Назад",ar:"رجوع",es:"Volver"},
+        "📅 סידור ומשמרות": {en:"📅 Schedule",ru:"📅 График",ar:"📅 الجدول",es:"📅 Horario"},
+        "👥 צוות ושכר": {en:"👥 Team & pay",ru:"👥 Команда и оплата",ar:"👥 الفريق والأجر",es:"👥 Equipo y salario"},
+        "📊 זמינות והגשות": {en:"📊 Availability",ru:"📊 Доступность",ar:"📊 التوفر",es:"📊 Disponibilidad"},
+        "💰 שכר חודשי": {en:"💰 Monthly payroll",ru:"💰 Зарплата за месяц",ar:"💰 الراتب الشهري",es:"💰 Nómina mensual"},
+        "🧾 תובנות קופה": {en:"🧾 POS insights",ru:"🧾 Данные кассы",ar:"🧾 رؤى نقطة البيع",es:"🧾 Datos de caja"},
+        "⚙️ הגדרות עסק": {en:"⚙️ Settings",ru:"⚙️ Настройки",ar:"⚙️ الإعدادات",es:"⚙️ Ajustes"},
+        "סיכום שכר חודשי": {en:"Monthly payroll summary",ru:"Сводка зарплаты за месяц",ar:"ملخص الراتب الشهري",es:"Resumen de nómina mensual"},
+        "תובנות קופה": {en:"POS insights",ru:"Данные кассы",ar:"رؤى نقطة البيع",es:"Datos de caja"},
+        "הגדרות עסק וחוקי שיבוץ": {en:"Business & scheduling settings",ru:"Настройки бизнеса и графика",ar:"إعدادات العمل والجدولة",es:"Ajustes del negocio y horarios"},
+        "שם העסק (מוצג בכותרת ובדוחות)": {en:"Business name (shown in title & reports)",ru:"Название бизнеса",ar:"اسم العمل",es:"Nombre del negocio"},
+        "כתובת / תת-כותרת": {en:"Address / subtitle",ru:"Адрес / подзаголовок",ar:"العنوان",es:"Dirección / subtítulo"},
+        "קוד מנהל (PIN)": {en:"Manager PIN",ru:"PIN менеджера",ar:"رمز المدير",es:"PIN del gerente"},
+        "שמור הגדרות": {en:"Save settings",ru:"Сохранить",ar:"حفظ الإعدادات",es:"Guardar ajustes"},
+        "הוסף עובד +": {en:"Add employee +",ru:"Добавить сотрудника +",ar:"إضافة موظف +",es:"Añadir empleado +"},
+        "הסר": {en:"Remove",ru:"Удалить",ar:"إزالة",es:"Eliminar"},
+        "תנאי שכר": {en:"Pay terms",ru:"Условия оплаты",ar:"شروط الأجر",es:"Condiciones salariales"},
+        "טלפון": {en:"Phone",ru:"Телефон",ar:"الهاتف",es:"Teléfono"},
+        "שכר שעתי": {en:"Hourly wage",ru:"Почасовая ставка",ar:"الأجر بالساعة",es:"Salario por hora"},
+        "דירוג (1–5)": {en:"Rating (1–5)",ru:"Рейтинг (1–5)",ar:"التقييم (1–5)",es:"Valoración (1–5)"},
+        "עובד": {en:"Employee",ru:"Сотрудник",ar:"الموظف",es:"Empleado"},
+        "משמרות": {en:"Shifts",ru:"Смены",ar:"الورديات",es:"Turnos"},
+        "ימי עבודה": {en:"Work days",ru:"Рабочие дни",ar:"أيام العمل",es:"Días trabajados"},
+        "רגילות": {en:"Regular",ru:"Обычные",ar:"عادية",es:"Regulares"},
+        "שבת": {en:"Saturday",ru:"Суббота",ar:"السبت",es:"Sábado"},
+        "חג": {en:"Holiday",ru:"Праздник",ar:"عطلة",es:"Festivo"},
+        "נסיעות": {en:"Travel",ru:"Проезд",ar:"المواصلات",es:"Transporte"},
+        "ברוטו משוער": {en:"Est. gross",ru:"Брутто (оценка)",ar:"الإجمالي التقديري",es:"Bruto estimado"},
+        "מכירות": {en:"Sales",ru:"Продажи",ar:"المبيعات",es:"Ventas"},
+        "הנחות": {en:"Discounts",ru:"Скидки",ar:"الخصومات",es:"Descuentos"},
+        "החזרות": {en:"Returns",ru:"Возвраты",ar:"المرتجعات",es:"Devoluciones"},
+        "ביקורות שליליות": {en:"Negative reviews",ru:"Негативные отзывы",ar:"تقييمات سلبية",es:"Reseñas negativas"},
+        "תאריך": {en:"Date",ru:"Дата",ar:"التاريخ",es:"Fecha"},
+        "אחוז שבת (%)": {en:"Saturday rate (%)",ru:"Ставка субботы (%)",ar:"نسبة السبت (%)",es:"Tarifa sábado (%)"},
+        "אחוז חג (%)": {en:"Holiday rate (%)",ru:"Ставка праздника (%)",ar:"نسبة العطلة (%)",es:"Tarifa festivo (%)"},
+        "ימי חופשה בשנה": {en:"Vacation days / year",ru:"Дни отпуска в год",ar:"أيام الإجازة سنويًا",es:"Días de vacaciones / año"},
+        "הערה:": {en:"Note:",ru:"Примечание:",ar:"ملاحظة:",es:"Nota:"},
+        "חסר": {en:"Missing",ru:"Не хватает",ar:"ناقص",es:"Falta"},
+        "מחק": {en:"Delete",ru:"Удалить",ar:"حذف",es:"Borrar"},
+        "הגדל טקסט": {en:"Larger text",ru:"Крупнее текст",ar:"تكبير النص",es:"Texto más grande"},
+        "גווני אפור": {en:"Grayscale",ru:"Оттенки серого",ar:"تدرج رمادي",es:"Escala de grises"},
+        "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
+      };
+      let currentLang = safeStore.get("ashmora_lang") || "he";
+      function applyLang(lang) {
+        currentLang = lang;
+        safeStore.set("ashmora_lang", lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
+        
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(n => {
+          if (!n.__orig) n.__orig = n.textContent;
+          const key = n.__orig.trim();
+          const entry = I18N[key];
+          if (entry && lang !== "he" && entry[lang]) n.textContent = n.__orig.replace(key, entry[lang]);
+          else n.textContent = n.__orig;
+        });
+      }
+      document.getElementById("langFab")?.addEventListener("click", () => document.getElementById("langMenu")?.classList.toggle("hidden"));
+      document.querySelectorAll(".lang-opt").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); document.getElementById("langMenu")?.classList.add("hidden"); }));
+      new MutationObserver(() => { if (currentLang !== "he") applyLang(currentLang); })
+        .observe(document.body, { childList: true, subtree: true });
       renderWeeklyNotice();
       renderEmployeeSelect();
+      try { renderDashboard(); } catch (err) { console.error(err); }
+      applyLang(currentLang);
       syncFromCloud(false);
     })();
   </script>
+
+  <div id="langFabWrap" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:90;">
+    <div id="langMenu" class="hidden" style="background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(18,33,27,.16);padding:6px;margin-bottom:8px;min-width:150px;">
+      <button type="button" class="lang-opt" data-lang="he" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">עברית</button>
+      <button type="button" class="lang-opt" data-lang="en" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">English</button>
+      <button type="button" class="lang-opt" data-lang="ru" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Русский</button>
+      <button type="button" class="lang-opt" data-lang="ar" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">العربية</button>
+      <button type="button" class="lang-opt" data-lang="es" style="display:block;width:100%;text-align:start;background:none;border:none;padding:9px 12px;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;">Español</button>
+    </div>
+    <button type="button" id="langFab" aria-label="Language" style="width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:#12211B;color:#F7F0E0;font-size:19px;cursor:pointer;box-shadow:0 8px 22px rgba(18,33,27,.25);">🌐</button>
+  </div>
 </body>
 </html>

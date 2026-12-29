@@ -315,7 +315,8 @@
     .btn{transition:transform .15s ease, box-shadow .15s ease;}
     .btn:active{transform:scale(.97);}
     #dashAlerts>div{border-inline-start:4px solid #D96048;}
-  </style>
+  .tab-ico{width:15px;height:15px;vertical-align:-2px;margin-inline-end:5px;stroke:currentColor;fill:none;stroke-width:1.8}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -418,13 +419,13 @@
       <div class="mgr-toolbar-panel">
         <div class="mgr-toolbar-row">
           <div class="mgr-tab-group">
-            <button class="btn btn-sm tab-btn active" data-tab="dashboard" type="button">🏠 דשבורד</button>
-            <button class="btn btn-sm tab-btn" data-tab="schedule" type="button">📅 סידור ומשמרות</button>
-            <button class="btn btn-sm tab-btn" data-tab="roster" type="button">👥 צוות ושכר</button>
-            <button class="btn btn-sm tab-btn" data-tab="analytics" type="button">📊 זמינות והגשות</button>
-            <button class="btn btn-sm tab-btn" data-tab="payroll" type="button">💰 שכר חודשי</button>
-            <button class="btn btn-sm tab-btn" data-tab="pos" type="button">🧾 תובנות קופה</button>
-            <button class="btn btn-sm tab-btn" data-tab="settings" type="button">⚙️ הגדרות עסק</button>
+            <button class="btn btn-sm tab-btn active" data-tab="dashboard" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></svg> דשבורד</button>
+            <button class="btn btn-sm tab-btn" data-tab="schedule" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> סידור ומשמרות</button>
+            <button class="btn btn-sm tab-btn" data-tab="roster" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 5a3.5 3.5 0 010 7"/></svg> צוות ושכר</button>
+            <button class="btn btn-sm tab-btn" data-tab="analytics" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> זמינות והגשות</button>
+            <button class="btn btn-sm tab-btn" data-tab="payroll" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.2 1-3.2 2.3 0 3.4 6.8 1.6 6.8 4.4 0 1.3-1.4 2.3-3.6 2.3-1.6 0-3-.6-3.7-1.7"/></svg> שכר חודשי</button>
+            <button class="btn btn-sm tab-btn" data-tab="pos" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/></svg> תובנות קופה</button>
+            <button class="btn btn-sm tab-btn" data-tab="settings" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> הגדרות עסק</button>
           </div>
           <div class="week-nav" style="max-width:240px;">
             <button class="btn btn-sm btn-soft" id="btnPrevWeekMgr" type="button">◀</button>
@@ -437,7 +438,7 @@
 
       <!-- TAB: DASHBOARD -->
       <div id="tab-dashboard" class="card">
-        <h2 class="card-title">🏠 דשבורד מנהל</h2>
+        <h2 class="card-title"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3z"/></svg> דשבורד מנהל</h2>
         <p class="card-sub" id="dashWeekLabel"></p>
         <div id="dashKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;"></div>
         <div id="dashAlerts" style="margin-top:16px;"></div>
@@ -541,7 +542,7 @@
 
       <!-- TAB: PAYROLL -->
       <div id="tab-payroll" class="card hidden">
-        <h2 class="card-title">💰 סיכום שכר חודשי</h2>
+        <h2 class="card-title"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.2 1-3.2 2.3 0 3.4 6.8 1.6 6.8 4.4 0 1.3-1.4 2.3-3.6 2.3-1.6 0-3-.6-3.7-1.7"/></svg> סיכום שכר חודשי</h2>
         <p class="card-sub">מחושב אוטומטית מהסידורים ששובצו: שעות רגילות, שעות נוספות, שבת וחג לפי האחוזים בהגדרות. זה סיכום עזר למנהל ולרואה החשבון, לא תלוש רשמי.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
@@ -560,7 +561,7 @@
 
       <!-- TAB: POS INSIGHTS -->
       <div id="tab-pos" class="card hidden">
-        <h2 class="card-title">🧾 תובנות קופה</h2>
+        <h2 class="card-title"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/></svg> תובנות קופה</h2>
         <p class="card-sub">מחבר בין הקופה לסידור: מכירות מול עלות עבודה, החזרות, הנחות וביקורות שליליות לפי יום וצוות. כרגע בייבוא דוח מהקופה; חיבור ישיר לקופה יתווסף בהמשך.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
           <label class="btn btn-sm btn-orange" style="cursor:pointer;">⬆️ ייבוא דוח קופה (CSV)<input type="file" id="posCsvInput" accept=".csv,text/csv" style="display:none;" /></label>
@@ -574,7 +575,7 @@
 
       <!-- TAB: SETTINGS (NEW MULTI-TENANT & RULES PANEL) -->
       <div id="tab-settings" class="card hidden">
-        <h2 class="card-title">⚙️ הגדרות עסק וחוקי שיבוץ</h2>
+        <h2 class="card-title"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> הגדרות עסק וחוקי שיבוץ</h2>
         <p class="card-sub">כל השינויים כאן נשמרים בענן תחת מזהה העסק הנוכחי (<strong id="settingsBizId">hamosad</strong>) בלי לגעת בקוד.</p>
 
         <div class="form-grid">
@@ -2463,12 +2464,12 @@
         "כניסה": {en:"Enter",ru:"Войти",ar:"دخول",es:"Entrar"},
         "ביטול": {en:"Cancel",ru:"Отмена",ar:"إلغاء",es:"Cancelar"},
         "חזור": {en:"Back",ru:"Назад",ar:"رجوع",es:"Volver"},
-        "📅 סידור ומשמרות": {en:"📅 Schedule",ru:"📅 График",ar:"📅 الجدول",es:"📅 Horario"},
-        "👥 צוות ושכר": {en:"👥 Team & pay",ru:"👥 Команда и оплата",ar:"👥 الفريق والأجر",es:"👥 Equipo y salario"},
-        "📊 זמינות והגשות": {en:"📊 Availability",ru:"📊 Доступность",ar:"📊 التوفر",es:"📊 Disponibilidad"},
-        "💰 שכר חודשי": {en:"💰 Monthly payroll",ru:"💰 Зарплата за месяц",ar:"💰 الراتب الشهري",es:"💰 Nómina mensual"},
-        "🧾 תובנות קופה": {en:"🧾 POS insights",ru:"🧾 Данные кассы",ar:"🧾 رؤى نقطة البيع",es:"🧾 Datos de caja"},
-        "⚙️ הגדרות עסק": {en:"⚙️ Settings",ru:"⚙️ Настройки",ar:"⚙️ الإعدادات",es:"⚙️ Ajustes"},
+        "סידור ומשמרות": {en:"Schedule",ru:"График",ar:"الجدول",es:"Horario"},
+        "צוות ושכר": {en:"Team & pay",ru:"Команда и оплата",ar:"الفريق والأجر",es:"Equipo y salario"},
+        "זמינות והגשות": {en:"Availability",ru:"Доступность",ar:"التوفر",es:"Disponibilidad"},
+        "שכר חודשי": {en:"Monthly payroll",ru:"Зарплата за месяц",ar:"الراتب الشهري",es:"Nómina mensual"},
+        "תובנות קופה": {en:"POS insights",ru:"Данные кассы",ar:"رؤى نقطة البيع",es:"Datos de caja"},
+        "הגדרות עסק": {en:"Settings",ru:"Настройки",ar:"الإعدادات",es:"Ajustes"},
         "סיכום שכר חודשי": {en:"Monthly payroll summary",ru:"Сводка зарплаты за месяц",ar:"ملخص الراتب الشهري",es:"Resumen de nómina mensual"},
         "תובנות קופה": {en:"POS insights",ru:"Данные кассы",ar:"رؤى نقطة البيع",es:"Datos de caja"},
         "הגדרות עסק וחוקי שיבוץ": {en:"Business & scheduling settings",ru:"Настройки бизнеса и графика",ar:"إعدادات العمل والجدولة",es:"Ajustes del negocio y horarios"},

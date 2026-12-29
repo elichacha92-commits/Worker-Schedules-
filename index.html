@@ -2543,6 +2543,11 @@
         "עיצוב": {en:"Design",ru:"Дизайн",ar:"التصميم",es:"Diseño"},
         "בהיר": {en:"Light",ru:"Светлая",ar:"فاتح",es:"Claro"},
         "כהה": {en:"Dark",ru:"Тёмная",ar:"داكن",es:"Oscuro"},
+        "התחבר עם אימייל וסיסמה לצפייה בלוח המשמרות, הדירוגים, ההגדרות ועלויות השכר. פעם ראשונה? צור חשבון מנהל.": {en:"Sign in with email and password to view shifts, ratings, settings and labor costs. First time? Create a manager account.",ru:"Войдите с email и паролем. Впервые? Создайте аккаунт менеджера.",ar:"سجل الدخول بالبريد وكلمة المرور. أول مرة؟ أنشئ حساب مدير.",es:"Inicia sesión con email y contraseña. ¿Primera vez? Crea una cuenta."},
+        "צור חשבון מנהל": {en:"Create manager account",ru:"Создать аккаунт",ar:"إنشاء حساب مدير",es:"Crear cuenta"},
+        "שכחתי סיסמה": {en:"Forgot password",ru:"Забыли пароль",ar:"نسيت كلمة المرور",es:"Olvidé mi contraseña"},
+        "אימייל": {en:"Email",ru:"Email",ar:"البريد الإلكتروني",es:"Email"},
+        "סיסמה (לפחות 6 תווים)": {en:"Password (6+ characters)",ru:"Пароль (6+ символов)",ar:"كلمة المرور (6+ أحرف)",es:"Contraseña (6+ caracteres)"},
         "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
       };
       let currentLang = safeStore.get("ashmora_lang") || "he";
@@ -2552,6 +2557,7 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
         const bizWord = {he:"עסק",en:"Business",ru:"Бизнес",ar:"العمل",es:"Negocio"}[lang] || "עסק";
+        document.querySelectorAll("[placeholder]").forEach(el=>{ if(!el.dataset.phOrig) el.dataset.phOrig=el.placeholder; const t=I18N[el.dataset.phOrig]; el.placeholder = lang==="he" ? el.dataset.phOrig : (t&&t[lang]||el.dataset.phOrig); });
         const pill = document.getElementById("bizBadgePill");
         if (pill) pill.textContent = bizWord + ": " + BIZ_ID;
         

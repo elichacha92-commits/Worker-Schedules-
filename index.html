@@ -320,6 +320,8 @@
     .hero-banner{position:relative;overflow:hidden}
     .hero-plan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:150px;height:150px;opacity:.22;pointer-events:none}
     .hero-banner>*:not(.hero-plan){position:relative;z-index:1}
+
+    .kpi-sub,.dash-sub{font-size:13px!important;font-weight:500!important;color:#7a8a80!important;letter-spacing:.2px;line-height:1.5}
 </style>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEt0lEQVR4nO3dPY7jVhREYY7hDXkhkzv3ugxM2LmXMAvwhiZwQIAgZP1QKvLdqvvOFxp2WywdvddozKC/ff38sQCf+q36BSAbAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQEye/VL8DFH39/vfXv//vXnxe9kizzBvRuMc//82l7misgMZqDX3mqmKYI6Lpunv/vZiipc0CDu3nyAhqX1DOg8nRurK+nZUatAnLr5kbLA6nPz4HM69kLeqkvdTiBEt+PNpdadkCJ6ew1yCj4CkuvZxP9IJEnUPTid+UeRXknUL96NomPFhZQ4sRviXvAmCssbtmPZV1nGSfQPPVsUh45IKCUKU8X8eDuAUWMeB3/x7cOyH++AcxH8A3IfLiRnKcwDch5shK2gzgGZDtWLc9Z7ALynMmE4Th2ASGLV0CGnzA3bhMZBeQ2jS2roVwCshrFn89cLgEhlEVAPp+nICaj1QdkMkQih+nqA0K04oAcPkMDfP911VcuH5AT6HJrPdc1VKsyoPJPzwD7bi5qqHbGsoBmq+fRPzlF4ZhcYVd51Mr3X62uMwK6xMtE2jRUE1Dv++tgHOc2VDUpJ9DJjmfxT8zfyXumIKDGx09tPSXDcgKdZrazZ0VA55iznmV8QC3vL596xs/LCaTyqacEAUkmr2cZHFDL++uIkfUMHpkT6HMHj5+uZ8+KgD5EPSsC+gT1bMYF1OYbIP96Rk7NCfQe/3oGI6A3UM//EdBRbf4Ez7kI6BB+YPjIoICiv4NOrGfY4JxALyTWMxIBPUM9LxHQQ9RzBAHdRz0HEdAd1HMcAd1xMAvqWQjokZdxUM+KGe54eYVRz4YT6G3Us0dAkBAQJAQECQFBQkCQEBAkgwJK+S3obQwbnBMIEgKChIAgISBIxgXE99HDjJyaEwgSAoKEgCAZGhDfBg0weGROIEgICJLRAXGLXWr8vJxAkBAQJAUBcYtdpGRYTiBIagLiEDpd1aScQJAQECRlAXGLnahwzMoTiIZOUTsjVxgkxQFxCInKB+QEgqQ+oPLPUC6H6eoDWjyGiGMymkVAyOUSkMnnKYXPXC4BLU6jmLMayiigxWwaT24TeQWEOHYBuX3CrBiOYxfQYjmTA89ZHANaXMcqZDuIaUCL8WTjOU/hG9DiPdww5iNYB7TYz3c1/8d3D2hJGPEiEQ8eENASMuW5Uh455lcXrYNG//75g1LSWWWcQJuscT8Q94Dfvn7+qH4Nb+t6DsXVswRdYXv9rrPEdFZhV9he7ug3oh8k8gTapB9F0emssgNaJWbUIJ1V8BV2I+gtCXqpL3U4gTbbG+N5GnXqZtMqoI3bpdYynVXPgFblB1LjbjadA9oMLmmGbjZTBLTZv7XnxjRVNHtzBbR385a/29O0xdyYN6AbBPGZPj8HQgkCgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAiS/wB6tkHZ5isK4gAAAABJRU5ErkJggg=="><meta name="theme-color" content="#265C48"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="אשמורה">
 </head>
@@ -611,7 +613,7 @@
             </select>
           </label>
           <label class="field">צבע ראשי חופשי (אופציונלי)
-            <input type="color" id="setThemeAccent" value="#D96048" style="height:42px;padding:4px;" /><span id="themeContrastWarn" style="display:none;color:#B3261E;font-size:0.8rem;font-weight:700;">⚠️ הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה</span>
+            <input type="color" id="setThemeAccent" value="#D96048" style="height:42px;padding:4px;" /><span id="themeContrastWarn" style="display:none;color:#B3261E;font-size:0.8rem;font-weight:700;"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה</span>
           </label>
           <label class="field">אחוז שבת (%)<input type="number" id="setShabbatPct" min="100" step="5" /></label>
           <label class="field">אחוז חג (%)<input type="number" id="setHolidayPct" min="100" step="5" /></label>
@@ -1416,10 +1418,10 @@
             const warns = [];
             if (assigned) {
               if (state.settings.enforceRest && s.period === "morning" && workedPreviousEvening(assigned, dIdx, weekTpl, sched)) {
-                warns.push("⚠ אין 8 ש׳ מנוחה");
+                warns.push("<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>אין 8 ש׳ מנוחה");
               }
               if ((stats.hoursByEmp[assigned] || 0) > maxHrs) {
-                warns.push(`⚠ מעל ${maxHrs} ש׳`);
+                warns.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>מעל ${maxHrs} ש׳`);
               }
             }
             const opts = `<option value="">— בחר —</option>` + state.roster.map(emp => {
@@ -1916,9 +1918,9 @@
         document.getElementById("dashWeekLabel").textContent = "שבוע " + currentWeekRangeText();
         const kpi = (label, value, sub, accent, hero) => `
           <div style="background:${hero?"linear-gradient(135deg,#1E4636,#265C48)":"#fff"};border:1px solid ${hero?"transparent":"var(--border)"};border-radius:20px;padding:20px;${hero?"grid-column:span 2;":""}box-shadow:0 1px 2px rgba(18,33,27,.04);">
-            <div style="font-size:0.78rem;font-weight:700;letter-spacing:.04em;color:${hero?"#A8C3A0":"var(--muted)"};">${label}</div>
+            <div style="font-size:0.78rem;font-weight:600;letter-spacing:.05em;color:${hero?"#A8C3A0":"var(--muted)"};">${label}</div>
             <div style="font-size:${hero?"2.4rem":"1.9rem"};font-weight:800;color:${accent||(hero?"#F7EEDC":"var(--ink)")};line-height:1.1;margin:6px 0;font-variant-numeric:tabular-nums;">${value}</div>
-            <div style="font-size:0.84rem;color:${hero?"#D8E4D2":"var(--muted)"};">${sub}</div>
+            <div style="font-size:0.82rem;font-weight:500;letter-spacing:.015em;line-height:1.55;color:${hero?"#C9DCC2":"#7A8A80"};">${sub}</div>
           </div>`;
         document.getElementById("dashKpis").innerHTML =
           kpi("עלות עבודה השבוע", money(cost), Math.round(hours) + " שעות משובצות", null, true) +
@@ -1928,7 +1930,7 @@
           (sales ? kpi("מכירות מהקופה", money(sales), "לפי נתונים שיובאו") : kpi("מכירות מהקופה", "—", "ייבא דוח בלשונית תובנות קופה"));
         const alerts = [];
         if (state.settings.weeklyBudget && cost > state.settings.weeklyBudget)
-          alerts.push(`🔴 חריגת תקציב: עלות משובצת ${money(cost)} מול תקציב ${money(state.settings.weeklyBudget)} — לפני פרסום, שקול לצמצם.`);
+          alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>חריגת תקציב: עלות משובצת ${money(cost)} מול תקציב ${money(state.settings.weeklyBudget)} — לפני פרסום, שקול לצמצם.`);
         // legal brakes + fairness
         const daysCount = {}, weekendCount = {};
         getWeekTemplate().forEach((d, di) => d.slots.forEach(slot => {
@@ -1937,16 +1939,16 @@
           if (di >= 5) weekendCount[id] = (weekendCount[id] || 0) + 1;
         }));
         Object.entries(daysCount).forEach(([id, set]) => {
-          if (set.size >= 7) alerts.push(`⚖️ בלם חוקי: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 7 ימים — אין מנוחה שבועית.`);
-          else if (set.size === 6) alerts.push(`⚖️ שים לב: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 6 ימים השבוע.`);
+          if (set.size >= 7) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></svg>בלם חוקי: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 7 ימים — אין מנוחה שבועית.`);
+          else if (set.size === 6) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></svg>שים לב: ${escapeHtml(state.roster.find(e=>e.id===id)?.name||"")} משובץ 6 ימים השבוע.`);
         });
         const wkVals = state.roster.map(e => weekendCount[e.id] || 0);
         if (wkVals.length && Math.max(...wkVals) - Math.min(...wkVals) >= 2)
-          alerts.push(`⚖️ הוגנות סופ״ש: פער של ${Math.max(...wkVals)-Math.min(...wkVals)} משמרות סופ״ש בין עובדים.`);
-        if (total - filled > 0) alerts.push(`⚠️ יש ${total-filled} משמרות פתוחות השבוע.`);
+          alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></svg>הוגנות סופ״ש: פער של ${Math.max(...wkVals)-Math.min(...wkVals)} משמרות סופ״ש בין עובדים.`);
+        if (total - filled > 0) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>יש ${total-filled} משמרות פתוחות השבוע.`);
         const notSubmitted = state.roster.filter(e => !(avail[e.id] && avail[e.id].submittedAt)).map(e=>e.name);
-        if (notSubmitted.length) alerts.push(`📩 טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
-        if (!alerts.length) alerts.push("✅ הכול מסודר השבוע.");
+        if (notSubmitted.length) alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>טרם הגישו אילוצים: ${escapeHtml(notSubmitted.join(", "))}`);
+        if (!alerts.length) alerts.push("<svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>הכול מסודר השבוע.");
         const pendingSwaps = (state.swaps || []).filter(s => s.status === "pending");
         pendingSwaps.forEach(s => {
           const from = state.roster.find(e=>e.id===s.fromId)?.name || "?";
@@ -2638,7 +2640,7 @@
         "מחק הגשה ופתח למילוי מחדש": {en:"Delete submission & reopen",ru:"Удалить и открыть снова",ar:"حذف وإعادة فتح",es:"Borrar y reabrir"},
         "פירוט ▼": {en:"Details ▼",ru:"Подробно ▼",ar:"تفاصيل ▼",es:"Detalles ▼"},
         "אופציונלי — אפשר להשאיר ריק ולהסתפק בשכר שעתי ודירוג.": {en:"Optional — wage and rating are enough.",ru:"Необязательно.",ar:"اختياري.",es:"Opcional."},
-        "⚠️ הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"⚠️ Color too light — text will be hard to read",ru:"⚠️ Цвет слишком светлый",ar:"⚠️ اللون فاتح جدًا",es:"⚠️ Color demasiado claro"},
+        "<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Color too light — text will be hard to read",ru:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Цвет слишком светлый",ar:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>اللون فاتح جدًا",es:"<svg class="tab-ico" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 10v5M12 18v.1"/></svg>Color demasiado claro"},
         "לדוגמה: מבחן בראשון בבוקר / לא יכול להגיע לפני 18:00...": {en:"e.g. exam Sunday morning / can't arrive before 18:00...",ru:"Например: экзамен в воскресенье...",ar:"مثال: امتحان الأحد...",es:"Ej.: examen el domingo..."},
         "למשל: אירוע בחמישי בערב, צריך תגבור...": {en:"e.g. Thursday event, need backup...",ru:"Например: событие в четверг...",ar:"مثال: حدث الخميس...",es:"Ej.: evento el jueves..."},
         "שם העובד/ת": {en:"Employee name",ru:"Имя сотрудника",ar:"اسم الموظف",es:"Nombre del empleado"},

@@ -2522,6 +2522,8 @@
         "יום ה'": {en:"Thursday",ru:"Четверг",ar:"الخميس",es:"Jueves"},
         "יום ו'": {en:"Friday",ru:"Пятница",ar:"الجمعة",es:"Viernes"},
         "יום ש'": {en:"Saturday",ru:"Суббота",ar:"السبت",es:"Sábado"},
+        "אבן גבירול 67, תל אביב": {en:"67 Ibn Gabirol St, Tel Aviv",ru:"Ибн-Гвироль 67, Тель-Авив",ar:"ابن جبيرول 67، تل أبيب",es:"Ibn Gabirol 67, Tel Aviv"},
+        "הבית של צוות המסעדה: משמרות, שכר ותובנות": {en:"The restaurant team home: shifts, pay & insights",ru:"Дом команды ресторана: смены, зарплата и аналитика",ar:"بيت فريق المطعم: ورديات وأجور ورؤى",es:"El hogar del equipo: turnos, sueldo e ideas"},
         "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
       };
       let currentLang = safeStore.get("ashmora_lang") || "he";
@@ -2530,6 +2532,9 @@
         safeStore.set("ashmora_lang", lang);
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
+        const bizWord = {he:"עסק",en:"Business",ru:"Бизнес",ar:"العمل",es:"Negocio"}[lang] || "עסק";
+        const pill = document.getElementById("bizBadgePill");
+        if (pill) pill.textContent = bizWord + ": " + BIZ_ID;
         
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);

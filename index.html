@@ -572,6 +572,20 @@
             לוגו העסק (יופיע ליד שם העסק)
             <input type="file" id="setBizLogo" accept="image/*" />
           </label>
+          <label class="field">מצב תצוגה
+            <select id="setThemeMode"><option value="light">בהיר</option><option value="dark">כהה</option></select>
+          </label>
+          <label class="field">פלטת צבעים
+            <select id="setThemePalette">
+              <option value="ashmora">אשמורה — ירוק וטרקוטה</option>
+              <option value="bistro">ביסטרו — חום ושמנת</option>
+              <option value="sea">ים — תכלת וחול</option>
+              <option value="mono">מונוכרום — אפור ושחור</option>
+            </select>
+          </label>
+          <label class="field">צבע ראשי חופשי (אופציונלי)
+            <input type="color" id="setThemeAccent" value="#D96048" style="height:42px;padding:4px;" />
+          </label>
           <label class="field">אחוז שבת (%)<input type="number" id="setShabbatPct" min="100" step="5" /></label>
           <label class="field">אחוז חג (%)<input type="number" id="setHolidayPct" min="100" step="5" /></label>
           <label class="field">שעות נוספות 1 (%)<input type="number" id="setOt1Pct" min="100" step="5" /></label>
@@ -913,7 +927,36 @@
         editingEmpAvailDraft: {}
       };
 
+      const THEME_PALETTES = {
+        ashmora:{cream:"#F4F6F3",card:"#FFFFFF",dark:"#12211B",accent:"#D96048",soft:"#A8C3A0",border:"#E1E7E0",ink:"#16241D",muted:"#63736A",hero:"linear-gradient(135deg,#12211B 0%,#1E3A2E 70%,#26503C 100%)"},
+        bistro:{cream:"#F6EFE2",card:"#FFFDF8",dark:"#1E1916",accent:"#CF5F27",soft:"#E3A528",border:"#E5D9C3",ink:"#231D19",muted:"#6E6258",hero:"linear-gradient(135deg,#1E1916 0%,#3A2A1E 70%,#5A3A22 100%)"},
+        sea:{cream:"#EEF4F6",card:"#FFFFFF",dark:"#0E2430",accent:"#1E88A8",soft:"#9CC8D8",border:"#D8E6EC",ink:"#12262F",muted:"#5E7480",hero:"linear-gradient(135deg,#0E2430 0%,#16404F 70%,#1E5A6E 100%)"},
+        mono:{cream:"#F2F2F2",card:"#FFFFFF",dark:"#111111",accent:"#111111",soft:"#BDBDBD",border:"#DDDDDD",ink:"#161616",muted:"#6B6B6B",hero:"linear-gradient(135deg,#111111 0%,#2B2B2B 70%,#3D3D3D 100%)"}
+      };
+      function applyTheme() {
+        const s = state.settings;
+        const pal = THEME_PALETTES[s.themePalette] || THEME_PALETTES.ashmora;
+        const dark = s.themeMode === "dark";
+        const r = document.documentElement.style;
+        r.setProperty("--cream", dark ? "#101613" : pal.cream);
+        r.setProperty("--cream-soft", dark ? "#171E1A" : pal.card);
+        r.setProperty("--card", dark ? "#1C2420" : pal.card);
+        r.setProperty("--dark", pal.dark);
+        r.setProperty("--orange", s.themeAccent || pal.accent);
+        r.setProperty("--orange-hover", s.themeAccent || pal.accent);
+        r.setProperty("--mustard", pal.soft);
+        r.setProperty("--border", dark ? "#2E3A34" : pal.border);
+        r.setProperty("--ink", dark ? "#EDF2EE" : pal.ink);
+        r.setProperty("--muted", dark ? "#9DB0A5" : pal.muted);
+        document.body.style.background = dark ? "#101613" : pal.cream;
+        document.body.style.color = dark ? "#EDF2EE" : pal.ink;
+        const hero = document.querySelector(".hero-banner");
+        if (hero) hero.style.background = pal.hero;
+        const header = document.querySelector("header.site-header");
+        if (header) header.style.background = dark ? "rgba(16,22,19,.95)" : "rgba(255,255,255,.92)";
+      }
       function applyBranding() {
+        applyTheme();
         const s = state.settings;
                 document.getElementById("heroBrandName").textContent = s.bizName || "HAMOSAD";
         const _bl = document.getElementById("heroBizLogo");
@@ -929,6 +972,7 @@
         const s = state.settings;
         document.getElementById("setBizName").value = s.bizName || "";
         const _sv=(id,v)=>{const e=document.getElementById(id); if(e) e.value=v;};
+        _sv("setThemeMode", s.themeMode || "light"); _sv("setThemePalette", s.themePalette || "ashmora"); if(s.themeAccent) _sv("setThemeAccent", s.themeAccent);
         _sv("setShabbatPct", s.shabbatPct ?? 150); _sv("setHolidayPct", s.holidayPct ?? 150);
         _sv("setOt1Pct", s.ot1Pct ?? 125); _sv("setOt2Pct", s.ot2Pct ?? 150);
         _sv("setDailyReg", s.dailyRegularHours ?? 8); _sv("setTravel", s.travelPerDay ?? 0);
@@ -2146,6 +2190,9 @@
         state.settings = {
           bizName: document.getElementById("setBizName").value.trim() || "HAMOSAD",
           bizLogo: state.settings.bizLogo || "",
+          themeMode: document.getElementById("setThemeMode")?.value || "light",
+          themePalette: document.getElementById("setThemePalette")?.value || "ashmora",
+          themeAccent: document.getElementById("setThemeAccent")?.value || "",
           shabbatPct: Number(document.getElementById("setShabbatPct")?.value) || 150,
           holidayPct: Number(document.getElementById("setHolidayPct")?.value) || 150,
           ot1Pct: Number(document.getElementById("setOt1Pct")?.value) || 125,
@@ -2230,6 +2277,12 @@
       }
       document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
+      ["setThemeMode","setThemePalette","setThemeAccent"].forEach(id => document.getElementById(id)?.addEventListener("change", () => {
+        state.settings.themeMode = document.getElementById("setThemeMode").value;
+        state.settings.themePalette = document.getElementById("setThemePalette").value;
+        state.settings.themeAccent = document.getElementById("setThemeAccent").value;
+        applyTheme();
+      }));
       document.getElementById("btnRequestSwap")?.addEventListener("click", requestSwap);
       document.getElementById("btnShowPassword")?.addEventListener("click", () => { const i = document.getElementById("managerPinInput"); i.type = i.type === "password" ? "text" : "password"; });
       document.getElementById("btnResetPassword")?.addEventListener("click", async () => {

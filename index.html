@@ -708,6 +708,10 @@
       window.scrollTo(0, 0);
 
       /* ===== Multi-Tenant Business ID (?biz=hamosad) ===== */
+      window.addEventListener("error", e => {
+        const el = document.getElementById("syncStatusPill");
+        if (el) el.textContent = "שגיאת JS: " + (e.message || "לא ידוע");
+      });
       const safeStore = {
         get(k) { try { return localStorage.getItem(k); } catch (e) { return this._m?.[k] ?? null; } },
         set(k, v) { try { localStorage.setItem(k, v); } catch (e) { (this._m ||= {})[k] = v; } }

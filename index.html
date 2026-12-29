@@ -2628,6 +2628,17 @@
         "פירוט ▼": {en:"Details ▼",ru:"Подробно ▼",ar:"تفاصيل ▼",es:"Detalles ▼"},
         "אופציונלי — אפשר להשאיר ריק ולהסתפק בשכר שעתי ודירוג.": {en:"Optional — wage and rating are enough.",ru:"Необязательно.",ar:"اختياري.",es:"Opcional."},
         "⚠️ הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"⚠️ Color too light — text will be hard to read",ru:"⚠️ Цвет слишком светлый",ar:"⚠️ اللون فاتح جدًا",es:"⚠️ Color demasiado claro"},
+        "לדוגמה: מבחן בראשון בבוקר / לא יכול להגיע לפני 18:00...": {en:"e.g. exam Sunday morning / can't arrive before 18:00...",ru:"Например: экзамен в воскресенье...",ar:"مثال: امتحان الأحد...",es:"Ej.: examen el domingo..."},
+        "למשל: אירוע בחמישי בערב, צריך תגבור...": {en:"e.g. Thursday event, need backup...",ru:"Например: событие в четверг...",ar:"مثال: حدث الخميس...",es:"Ej.: evento el jueves..."},
+        "שם העובד/ת": {en:"Employee name",ru:"Имя сотрудника",ar:"اسم الموظف",es:"Nombre del empleado"},
+        "טלפון (050...)": {en:"Phone (050...)",ru:"Телефон (050...)",ar:"هاتف (050...)",es:"Teléfono (050...)"},
+        "סך טיפים ליום (₪)": {en:"Daily tips total (₪)",ru:"Чаевые за день (₪)",ar:"إكراميات اليوم (₪)",es:"Propinas del día (₪)"},
+        "לדוגמה: 19:30–סגירה (תגבור)": {en:"e.g. 19:30–closing (backup)",ru:"Например: 19:30–закрытие",ar:"مثال: 19:30–إغلاق",es:"Ej.: 19:30–cierre"},
+        "יום א׳": {en:"Sunday",ru:"Воскресенье",ar:"الأحد",es:"Domingo"},
+        "יום ב׳": {en:"Monday",ru:"Понедельник",ar:"الاثنين",es:"Lunes"},
+        "יום ג׳": {en:"Tuesday",ru:"Вторник",ar:"الثلاثاء",es:"Martes"},
+        "יום ד׳": {en:"Wednesday",ru:"Среда",ar:"الأربعاء",es:"Miércoles"},
+        "יום ה׳": {en:"Thursday",ru:"Четверг",ar:"الخميس",es:"Jueves"},
         "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
       };
       let currentLang = safeStore.get("ashmora_lang") || "he";
@@ -2646,7 +2657,8 @@
         nodes.forEach(n => {
           if (!n.__orig) n.__orig = n.textContent;
           const key = n.__orig.trim();
-          const entry = I18N[key];
+          let entry = I18N[key];
+          if (!entry && lang !== "he") { const m = key.match(/^יום\s+([א-ש][׳'])?\s*(.*)$/); if (m) { const dn = I18N["יום " + m[1]] || I18N[m[1]]; if (dn) entry = {en: dn.en + " " + m[2], ru: dn.ru + " " + m[2], ar: dn.ar + " " + m[2], es: dn.es + " " + m[2]}; } }
           const next = (entry && lang !== "he" && entry[lang]) ? n.__orig.replace(key, entry[lang]) : n.__orig;
           if (n.textContent !== next) n.textContent = next;
         });

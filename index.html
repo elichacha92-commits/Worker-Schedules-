@@ -2285,11 +2285,11 @@
       document.querySelectorAll(".lang-opt").forEach(b => b.addEventListener("click", () => { applyLang(b.dataset.lang); document.getElementById("langMenu")?.classList.add("hidden"); }));
       new MutationObserver(() => { if (currentLang !== "he") applyLang(currentLang); })
         .observe(document.body, { childList: true, subtree: true });
-      renderWeeklyNotice();
-      renderEmployeeSelect();
-      try { renderDashboard(); } catch (err) { console.error(err); }
-      applyLang(currentLang);
       syncFromCloud(false);
+      try { renderWeeklyNotice(); } catch (e) { console.error(e); }
+      try { renderEmployeeSelect(); } catch (e) { console.error(e); }
+      try { renderDashboard(); } catch (err) { console.error(err); }
+      try { applyLang(currentLang); } catch (e) { console.error(e); }
     })();
   </script>
 

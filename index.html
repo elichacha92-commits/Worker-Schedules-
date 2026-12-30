@@ -1246,6 +1246,15 @@
       function escapeHtml(v) {
         return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
       }
+      function trText(txt) {
+        try {
+          if (typeof currentLang === "undefined" || currentLang === "he" || typeof I18N === "undefined") return txt;
+          let out = String(txt);
+          Object.keys(I18N).sort((a,b)=>b.length-a.length).forEach(k=>{ if(k.length>=3 && I18N[k][currentLang]) out=out.split(k).join(I18N[k][currentLang]); });
+          out=out.replace(/ש׳/g,{en:"h",ru:"ч",ar:"س",es:"h"}[currentLang]||"ש׳");
+          return out;
+        } catch(e) { return txt; }
+      }
       function showToast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
@@ -1736,7 +1745,7 @@
         const total = weekTpl.reduce((a, d) => a + d.slots.length, 0);
         const filled = Object.keys(result.assignments).length;
         if (result.unfilled.length) {
-          alert("שובצו " + filled + "/" + total + " משמרות.\n\n" + result.explanations.join("\n"));
+          alert(trText("שובצו " + filled + "/" + total + " משמרות.\n\n" + result.explanations.join("\n")));
         } else {
           showToast("שובצו " + filled + "/" + total + " משמרות · עלות משוערת " + result.cost.toLocaleString() + " ₪ ✓");
         }
@@ -1887,12 +1896,12 @@
         }));
         if (!mine.length) { showToast("אין לך משמרות משובצות השבוע"); return; }
         const list = mine.map((m,i)=> (i+1) + ". " + m.label).join("\n");
-        const pick = prompt("איזו משמרת להחליף?\n" + list);
+        const pick = prompt(trText("איזו משמרת להחליף?\n" + list));
         const idx = parseInt(pick, 10) - 1;
         if (!(idx >= 0 && idx < mine.length)) return;
         const others = state.roster.filter(e => e.id !== empId);
         const list2 = others.map((e,i)=> (i+1) + ". " + e.name).join("\n");
-        const pick2 = prompt("עם מי להחליף?\n" + list2);
+        const pick2 = prompt(trText("עם מי להחליף?\n" + list2));
         const idx2 = parseInt(pick2, 10) - 1;
         if (!(idx2 >= 0 && idx2 < others.length)) return;
         state.swaps = state.swaps || [];
@@ -1916,7 +1925,7 @@
         const sched = getWeekSched(); const mine = [];
         getWeekTemplate().forEach(d => d.slots.forEach(slot => { if (sched[slot.id] === empId) mine.push({slotId:slot.id,label:d.label+" "+slot.time}); }));
         if (!mine.length) { showToast("אין לך משמרות השבוע"); return; }
-        const pick = prompt("איזו משמרת לפרסם ללוח?\n" + mine.map((m,i)=>(i+1)+". "+m.label).join("\n"));
+        const pick = prompt(trText("איזו משמרת לפרסם ללוח?\n" + mine.map((m,i)=>(i+1)+". "+m.label).join("\n")));
         const idx = parseInt(pick,10)-1; if (!(idx>=0 && idx<mine.length)) return;
         state.swaps = state.swaps || [];
         state.swaps.push({id:"sw"+Date.now(),weekKey:currentWeekKey(),slotId:mine[idx].slotId,label:mine[idx].label,fromId:empId,toId:null,status:"open",createdAt:new Date().toISOString()});
@@ -1942,8 +1951,8 @@
         const now = new Date(); const monthStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
         const row = computePayroll(monthStr).find(r=>r.id===empId);
         const name = state.roster.find(e=>e.id===empId)?.name||"";
-        if (!row) { alert(name + ": אין משמרות החודש עדיין"); return; }
-        alert(`${name} — סיכום ${monthStr}\nמשמרות: ${row.shifts} · ימים: ${row.days}\nשעות רגילות: ${row.regular.toFixed(1)} · נוספות: ${(row.ot1+row.ot2).toFixed(1)} · שבת/חג: ${(row.shabbat+row.holiday).toFixed(1)}\nברוטו משוער: ₪${Math.round(row.gross).toLocaleString()}`);
+        if (!row) { alert(trText(name + ": אין משמרות החודש עדיין")); return; }
+        alert(trText(`${name} — סיכום ${monthStr}\nמשמרות: ${row.shifts} · ימים: ${row.days}\nשעות רגילות: ${row.regular.toFixed(1)} · נוספות: ${(row.ot1+row.ot2).toFixed(1)} · שבת/חג: ${(row.shabbat+row.holiday).toFixed(1)}\nברוטו משוער: ₪${Math.round(row.gross).toLocaleString()}`));
       }
       function renderDashboard() {
         const weekTpl = getWeekTemplate();
@@ -2086,7 +2095,7 @@
           btn.addEventListener("click", () => {
             const emp = state.roster.find(e => e.id === btn.dataset.renameId);
             if (!emp) return;
-            const nextName = prompt("ערוך שם עובד/ת:", emp.name);
+            const nextName = prompt(trText("ערוך שם עובד/ת:"), emp.name);
             if (nextName && nextName.trim()) {
               emp.name = nextName.trim();
               saveAll(); renderRoster(); renderEmployeeSelect(); renderManagerSchedule(); renderAnalytics();
@@ -2241,7 +2250,7 @@
 
       function deleteEmpAvailForWeek(empId) {
         const emp = state.roster.find(e => e.id === empId);
-        if (!confirm(`למחוק את ההגשה של ${emp?.name || "העובד"}?`)) return;
+        if (!confirm(trText(`למחוק את ההגשה של ${emp?.name || "העובד"}?`))) return;
         delete getWeekAvail()[empId];
         saveAll();
         document.getElementById("mgrAvailModal").classList.add("hidden");
@@ -2797,7 +2806,215 @@
         "יום ה׳": {en:"Thursday",ru:"Четверг",ar:"الخميس",es:"Jueves"},
         "משמרות · שכר · תובנות": {en:"Shifts · Pay · Insights",ru:"Смены · Оплата · Аналитика",ar:"ورديات · أجر · رؤى",es:"Turnos · Pago · Datos"},
         "הערכה בלבד — לא תלוש שכר. לאישור סופי מול רואה החשבון.": {en:"Estimate only — not a payslip. Confirm with your accountant.",ru:"Только оценка — не расчётный лист. Подтвердите у бухгалтера.",ar:"تقدير فقط — ليس كشف راتب. أكّد مع المحاسب.",es:"Solo estimación — no es nómina. Confirma con tu contable."},
-        "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"}
+        "איפוס הגדרות": {en:"Reset settings",ru:"Сбросить",ar:"إعادة تعيين",es:"Restablecer"},
+        "הערכה בלבד — לא תלוש שכר. לאישור סופי מול רואה החשבון. שים לב: מעל 6 שעות עבודה מגיעה הפסקה של 45 דקות לפחות.": {en:"Estimate only — not a payslip. Confirm with your accountant. Note: over 6 work hours requires a break of at least 45 minutes.",ru:"Только оценка — не расчётный лист. Подтвердите у бухгалтера. После 6 часов нужен перерыв не менее 45 минут.",ar:"تقدير فقط — ليس كشف راتب. أكّد مع المحاسب. بعد 6 ساعات عمل يلزم استراحة 45 دقيقة على الأقل.",es:"Solo estimación — no es nómina. Confirma con tu contable. Tras 6 horas corresponde un descanso de al menos 45 minutos."},
+        "מחושב אוטומטית מהסידורים ששובצו: שעות רגילות, שעות נוספות, שבת וחג לפי האחוזים בהגדרות. זה סיכום עזר למנהל ולרואה החשבון, לא תלוש רשמי.": {en:"Calculated automatically from assigned schedules: regular hours, overtime, Saturday and holidays per settings. A helper summary, not an official payslip.",ru:"Рассчитывается автоматически из графика: обычные часы, сверхурочные, суббота и праздники. Это вспомогательная сводка, не официальный расчёт.",ar:"يُحسب تلقائيًا من الجداول: ساعات عادية وإضافية وسبت وأعياد حسب الإعدادات. ملخص مساعد وليس كشفًا رسميًا.",es:"Calculado automáticamente desde los horarios: horas regulares, extras, sábado y festivos. Resumen de ayuda, no nómina oficial."},
+        "שבת: כל יום שבת + ערבי שישי. חג: לפי רשימת החגים בהגדרות. שעות נוספות: מעבר לשעות הרגילות ביום, שעתיים ראשונות באחוז הראשון והשאר בשני. נסיעות וצבירת חופשה לפי תנאי העובד, אם מולאו.": {en:"Saturday: all Saturday + Friday evenings. Holidays per settings. Overtime beyond daily regular hours: first 2h at first rate, rest at second. Travel/vacation per employee terms if filled.",ru:"Суббота: вся суббота и вечера пятницы. Праздники по настройкам. Сверхурочные: первые 2 часа по первой ставке, остальные по второй.",ar:"السبت: كل السبت ومساء الجمعة. الأعياد حسب الإعدادات. الإضافي: أول ساعتين بالنسبة الأولى والباقي بالثانية.",es:"Sábado: todo el sábado y viernes por la tarde. Festivos según ajustes. Extras: primeras 2 h a la primera tarifa y el resto a la segunda."},
+        "מחבר בין הקופה לסידור: מכירות מול עלות עבודה, החזרות, הנחות וביקורות שליליות לפי יום וצוות. כרגע בייבוא דוח מהקופה; חיבור ישיר לקופה יתווסף בהמשך.": {en:"Connects POS to scheduling: sales vs labor cost, returns, discounts and negative reviews by day and team. Currently via CSV import; direct POS connection later.",ru:"Связывает кассу с графиком: продажи и стоимость труда, возвраты, скидки и отзывы по дням и команде. Пока импорт CSV.",ar:"يربط الكاشير بالجدول: مبيعات مقابل تكلفة العمل وإرجاعات وخصومات وتقييمات حسب اليوم والفريق. حاليًا عبر CSV.",es:"Conecta caja y horarios: ventas frente a coste laboral, devoluciones, descuentos y reseñas. Por ahora vía CSV."},
+        "הקובץ צריך עמודת תאריך, ואפשר גם: מכירות, הנחות, החזרות מנות, ביקורות שליליות, סועדים. שמות העמודות בעברית או באנגלית — המערכת מזהה לבד.": {en:"File needs a date column; optional: sales, discounts, returns, negative reviews, covers. Hebrew or English headers are detected automatically.",ru:"Нужна колонка даты; можно также продажи, скидки, возвраты, отзывы, гости. Заголовки распознаются автоматически.",ar:"يلزم عمود تاريخ؛ ويمكن إضافة مبيعات وخصومات وإرجاعات وتقييمات وضيوف. تُكتشف العناوين تلقائيًا.",es:"El archivo necesita fecha; opcional: ventas, descuentos, devoluciones, reseñas, comensales."},
+        "ניתן לערוך שעות (✎), למחוק משמרת (✕) או להוסיף משמרת חדשה (+ משמרת). התראות שכר, שעות נוספות ומנוחה מתעדכנות בזמן אמת.": {en:"Edit hours (✎), delete a shift (✕) or add one (+ Shift). Pay, overtime and rest alerts update in real time.",ru:"Изменяйте часы (✎), удаляйте смену (✕) или добавляйте новую. Оповещения обновляются сразу.",ar:"عدّل الساعات (✎) أو احذف وردية (✕) أو أضف جديدة. تتحدث التنبيهات فورًا.",es:"Edita horas (✎), borra un turno (✕) o añade uno. Las alertas se actualizan al instante."},
+        "הזן שכר שעתי (₪) לחישוב עלות שכר חי בסידור, ומספר טלפון לשליחת קישור אישי ב־WhatsApp.": {en:"Enter hourly wage (₪) for live labor cost and phone for a personal WhatsApp link.",ru:"Введите ставку (₪) и телефон для личной ссылки WhatsApp.",ar:"أدخل الأجر بالساعة (₪) ورقم الهاتف لرابط واتساب شخصي.",es:"Ingresa salario por hora (₪) y teléfono para enlace personal de WhatsApp."},
+        "חגים וימים מיוחדים (שורה לכל יום: תאריך, שם, אחוז — למשל 2027-04-21, יום העצמאות, 150)": {en:"Holidays & special days (one per line: date, name, percent — e.g. 2027-04-21, Independence Day, 150)",ru:"Праздники (строка на день: дата, название, процент)",ar:"الأعياد والأيام الخاصة (سطر لكل يوم: تاريخ، اسم، نسبة)",es:"Festivos (una línea por día: fecha, nombre, porcentaje)"},
+        "אפשר לערוך אילוץ ידנית (": {en:"You can edit availability manually (",ru:"Можно изменить доступность вручную (",ar:"يمكن تعديل التوفر يدويًا (",es:"Puedes editar la disponibilidad manualmente ("},
+        "), או למחוק הגשה ולפתוח לעובד את הטופס מחדש.": {en:"), or delete a submission and reopen the form.",ru:") или удалить заявку и открыть форму снова.",ar:") أو حذف الإرسال وإعادة فتح النموذج.",es:") o borrar un envío y reabrir el formulario."},
+        ") בלי לגעת בקוד.": {en:") without touching code.",ru:") без изменения кода.",ar:") دون لمس الكود.",es:") sin tocar código."},
+        "כדי לפתוח עסק חדש במערכת, פשוט היכנס לכתובת עם": {en:"To open a new business, go to the address with",ru:"Чтобы открыть новый бизнес, перейдите по адресу с",ar:"لفتح عمل جديد ادخل العنوان مع",es:"Para abrir un negocio nuevo, entra a la dirección con"},
+        "כל השינויים כאן נשמרים בענן תחת מזהה העסק הנוכחי (": {en:"All changes are saved in the cloud under the current business ID (",ru:"Все изменения сохраняются в облаке под текущим ID бизнеса (",ar:"تُحفظ التغييرات في السحابة تحت معرف العمل الحالي (",es:"Los cambios se guardan en la nube con el ID actual ("},
+        "תבנית הודעת וואטסאפ אישית לעובד (משתנים זמינים:": {en:"Personal WhatsApp message template (variables:",ru:"Шаблон WhatsApp сотруднику (переменные:",ar:"قالب رسالة واتساب للموظف (متغيرات:",es:"Plantilla WhatsApp al empleado (variables:"},
+        "הצבע בהיר מדי — טקסט עליו יהיה קשה לקריאה": {en:"Color too light — text will be hard to read",ru:"Цвет слишком светлый — текст трудно читать",ar:"اللون فاتح جدًا — النص صعب القراءة",es:"Color demasiado claro"},
+        "שבץ שבוע אוטומטית": {en:"Auto-schedule week",ru:"Авто-расписание недели",ar:"جدولة الأسبوع تلقائيًا",es:"Programar semana"},
+        "הודעת מנהל:": {en:"Manager message:",ru:"Сообщение менеджера:",ar:"رسالة المدير:",es:"Mensaje del gerente:"},
+        "דירוג": {en:"Rating",ru:"Рейтинг",ar:"تقييم",es:"Valoración"},
+        "עברית": {en:"Hebrew",ru:"Иврит",ar:"العبرية",es:"Hebreo"},
+        "אשמורה": {en:"Ashmora",ru:"Ashmora",ar:"أشمورا",es:"Ashmora"},
+        "הצג סיסמה": {en:"Show password",ru:"Показать пароль",ar:"إظهار كلمة المرور",es:"Mostrar contraseña"},
+        "פתח תפריט נגישות": {en:"Open accessibility menu",ru:"Открыть меню доступности",ar:"فتح قائمة الوصول",es:"Abrir accesibilidad"},
+        "תפריט נגישות": {en:"Accessibility menu",ru:"Меню доступности",ar:"قائمة الوصول",es:"Accesibilidad"},
+        "נגישות": {en:"Accessibility",ru:"Доступность",ar:"الوصول",es:"Accesibilidad"},
+        "ערוך": {en:"Edit",ru:"Изменить",ar:"تعديل",es:"Editar"},
+        "שלח קישור לאילוצים בוואטסאפ": {en:"Send availability link on WhatsApp",ru:"Отправить ссылку WhatsApp",ar:"إرسال رابط التوفر واتساب",es:"Enviar enlace por WhatsApp"},
+        "2027-04-21, יום העצמאות, 150": {en:"2027-04-21, Independence Day, 150",ru:"2027-04-21, День независимости, 150",ar:"2027-04-21، يوم الاستقلال، 150",es:"2027-04-21, Día de la Independencia, 150"},
+        "אחר ₪": {en:"Other ₪",ru:"Прочее ₪",ar:"أخرى ₪",es:"Otros ₪"},
+        "חשמל ומים ₪": {en:"Utilities ₪",ru:"Коммунальные ₪",ar:"كهرباء وماء ₪",es:"Servicios ₪"},
+        "מחיר ליחידה ₪": {en:"Price per unit ₪",ru:"Цена за единицу ₪",ar:"سعر الوحدة ₪",es:"Precio por unidad ₪"},
+        "מחיר מכירה ₪": {en:"Sale price ₪",ru:"Цена продажи ₪",ar:"سعر البيع ₪",es:"Precio de venta ₪"},
+        "מסמך, למשל אישור רפואי": {en:"Document, e.g. medical certificate",ru:"Документ, напр. медсправка",ar:"مستند، مثل شهادة طبية",es:"Documento, ej. certificado médico"},
+        "מרכיב, למשל עגבניות": {en:"Ingredient, e.g. tomatoes",ru:"Ингредиент, напр. помидоры",ar:"مكون، مثل طماطم",es:"Ingrediente, ej. tomates"},
+        "משימה חדשה": {en:"New task",ru:"Новая задача",ar:"مهمة جديدة",es:"Nueva tarea"},
+        "סכום החודש ₪": {en:"Monthly amount ₪",ru:"Сумма за месяц ₪",ar:"مبلغ الشهر ₪",es:"Importe mensual ₪"},
+        "שכירות ₪": {en:"Rent ₪",ru:"Аренда ₪",ar:"إيجار ₪",es:"Alquiler ₪"},
+        "שם מנה": {en:"Dish name",ru:"Название блюда",ar:"اسم الطبق",es:"Nombre del plato"},
+        "שם סניף באנגלית": {en:"Branch name in English",ru:"Название филиала на английском",ar:"اسم الفرع بالإنجليزية",es:"Nombre de sucursal en inglés"},
+        "שם ספק": {en:"Supplier name",ru:"Имя поставщика",ar:"اسم المورد",es:"Nombre del proveedor"},
+        "כמות": {en:"Quantity",ru:"Количество",ar:"كمية",es:"Cantidad"},
+        "ברירת מחדל": {en:"Default",ru:"По умолчанию",ar:"افتراضي",es:"Por defecto"},
+        "עלות עבודה השבוע": {en:"Labor cost this week",ru:"Стоимость труда на неделе",ar:"تكلفة العمل هذا الأسبوع",es:"Coste laboral semanal"},
+        "שעות משובצות": {en:"assigned hours",ru:"назначенных часов",ar:"ساعات معينة",es:"horas asignadas"},
+        "משמרות שובצו": {en:"Shifts assigned",ru:"Смен назначено",ar:"ورديات معينة",es:"Turnos asignados"},
+        "משמרות פתוחות": {en:"open shifts",ru:"открытых смен",ar:"ورديات مفتوحة",es:"turnos abiertos"},
+        "השבוע מלא ✓": {en:"Week is full ✓",ru:"Неделя заполнена ✓",ar:"الأسبوع ممتلئ ✓",es:"Semana completa ✓"},
+        "הגישו אילוצים": {en:"Submitted availability",ru:"Отправили доступность",ar:"أرسلوا التوفر",es:"Enviaron disponibilidad"},
+        "עובדים לשבוע הקרוב": {en:"employees for next week",ru:"сотрудников на следующую неделю",ar:"موظفون للأسبوع القادم",es:"empleados próxima semana"},
+        "ברוטו החודש": {en:"Gross this month",ru:"Брутто за месяц",ar:"إجمالي الشهر",es:"Bruto del mes"},
+        "סיכום שכר משוער": {en:"Estimated payroll",ru:"Оценка зарплаты",ar:"ملخص أجر تقديري",es:"Nómina estimada"},
+        "מכירות מהקופה": {en:"POS sales",ru:"Продажи кассы",ar:"مبيعات الكاشير",es:"Ventas POS"},
+        "לפי נתונים שיובאו": {en:"from imported data",ru:"по импортированным данным",ar:"حسب البيانات المستوردة",es:"según datos importados"},
+        "ייבא דוח בלשונית תובנות קופה": {en:"Import a report in POS insights",ru:"Импортируйте отчёт в кассе",ar:"استورد تقريرًا في رؤى الكاشير",es:"Importa informe en POS"},
+        "חריגת תקציב: עלות משובצת": {en:"Budget overrun: assigned cost",ru:"Превышение бюджета: стоимость",ar:"تجاوز الميزانية: التكلفة",es:"Exceso de presupuesto: coste"},
+        "מול תקציב": {en:"vs budget",ru:"против бюджета",ar:"مقابل ميزانية",es:"frente a presupuesto"},
+        "לפני פרסום, שקול לצמצם.": {en:"before publishing, consider reducing.",ru:"перед публикацией подумайте о сокращении.",ar:"قبل النشر فكر في التقليل.",es:"antes de publicar, considera reducir."},
+        "בלם חוקי:": {en:"Legal brake:",ru:"Законный стоп:",ar:"فرامل قانونية:",es:"Freno legal:"},
+        "משובץ 7 ימים — אין מנוחה שבועית.": {en:"assigned 7 days — no weekly rest.",ru:"назначен 7 дней — нет недельного отдыха.",ar:"معين 7 أيام — لا راحة أسبوعية.",es:"asignado 7 días — sin descanso semanal."},
+        "שים לב:": {en:"Note:",ru:"Внимание:",ar:"انتبه:",es:"Atención:"},
+        "משובץ 6 ימים השבוע.": {en:"assigned 6 days this week.",ru:"назначен 6 дней на неделе.",ar:"معين 6 أيام هذا الأسبوع.",es:"asignado 6 días esta semana."},
+        "הוגנות סופ״ש: פער של": {en:"Weekend fairness: gap of",ru:"Справедливость выходных: разрыв",ar:"عدالة نهاية الأسبوع: فجوة",es:"Equidad fin de semana: diferencia de"},
+        "משמרות סופ״ש בין עובדים.": {en:"weekend shifts between employees.",ru:"смен выходных между сотрудниками.",ar:"ورديات نهاية أسبوع بين الموظفين.",es:"turnos de fin de semana entre empleados."},
+        "יש": {en:"There are",ru:"Есть",ar:"يوجد",es:"Hay"},
+        "משמרות פתוחות השבוע.": {en:"open shifts this week.",ru:"открытых смен на неделе.",ar:"ورديات مفتوحة هذا الأسبوع.",es:"turnos abiertos esta semana."},
+        "טרם הגישו אילוצים:": {en:"Not yet submitted:",ru:"Ещё не отправили:",ar:"لم يرسلوا بعد:",es:"Aún no enviaron:"},
+        "הכול מסודר השבוע.": {en:"Everything is set this week.",ru:"Всё готово на неделе.",ar:"كل شيء مرتب هذا الأسبوع.",es:"Todo listo esta semana."},
+        "בקשת החלפה:": {en:"Swap request:",ru:"Запрос обмена:",ar:"طلب تبديل:",es:"Solicitud de cambio:"},
+        "אין 8 ש׳ מנוחה": {en:"No 8h rest",ru:"Нет 8 ч отдыха",ar:"لا راحة 8 ساعات",es:"Sin descanso 8h"},
+        "מעל": {en:"Over",ru:"Более",ar:"أكثر من",es:"Más de"},
+        "ש׳": {en:"h",ru:"ч",ar:"س",es:"h"},
+        "ללא הגבלה": {en:"No limit",ru:"Без лимита",ar:"بلا حد",es:"Sin límite"},
+        "תקין": {en:"OK",ru:"Норма",ar:"سليم",es:"Correcto"},
+        "לא שובץ": {en:"Not assigned",ru:"Не назначено",ar:"غير معين",es:"Sin asignar"},
+        "תקין ✓": {en:"OK ✓",ru:"Норма ✓",ar:"سليم ✓",es:"Correcto ✓"},
+        "דירוג נמוך לבד!": {en:"Low rating alone!",ru:"Низкий рейтинг один!",ar:"تقييم منخفض وحده!",es:"¡Valoración baja solo!"},
+        "חסר מדורג 4–5!": {en:"Missing rated 4–5!",ru:"Нужен рейтинг 4–5!",ar:"ينقص تقييم 4–5!",es:"¡Falta valoración 4–5!"},
+        "חסר 4–5 לגיבוי": {en:"Missing 4–5 backup",ru:"Нужна поддержка 4–5",ar:"ينقص دعم 4–5",es:"Falta apoyo 4–5"},
+        "איזון תקין ✓": {en:"Balance OK ✓",ru:"Баланс в норме ✓",ar:"التوازن سليم ✓",es:"Equilibrio correcto ✓"},
+        "איזון לא תקין": {en:"Balance not OK",ru:"Баланс нарушен",ar:"التوازن غير سليم",es:"Equilibrio incorrecto"},
+        "טרם מילא": {en:"not filled yet",ru:"ещё не заполнил",ar:"لم يملأ بعد",es:"aún no completó"},
+        "סידור עבודה שבועי —": {en:"Weekly schedule —",ru:"График недели —",ar:"جدول الأسبوع —",es:"Horario semanal —"},
+        "העסק": {en:"the business",ru:"бизнес",ar:"العمل",es:"el negocio"},
+        "שבוע": {en:"Week",ru:"Неделя",ar:"أسبوع",es:"Semana"},
+        "פוד קוסט": {en:"Food cost",ru:"Food cost",ar:"تكلفة الطعام",es:"Coste comida"},
+        "לייבור קוסט": {en:"Labor cost",ru:"Labor cost",ar:"تكلفة العمل",es:"Coste laboral"},
+        "מהמכירות": {en:"of sales",ru:"от продаж",ar:"من المبيعات",es:"de ventas"},
+        "קניות": {en:"purchases",ru:"покупки",ar:"مشتريات",es:"compras"},
+        "יעד 55–60%": {en:"Target 55–60%",ru:"Цель 55–60%",ar:"هدف 55–60%",es:"Objetivo 55–60%"},
+        "נשאר אחרי שניהם": {en:"Left after both",ru:"Остаётся после обоих",ar:"المتبقي بعد الاثنين",es:"Queda tras ambos"},
+        "אין מכירות קופה לחודש הזה — ייבא דוח בלשונית תובנות קופה.": {en:"No POS sales this month — import a report in POS insights.",ru:"Нет продаж кассы за месяц — импортируйте отчёт.",ar:"لا مبيعات كاشير هذا الشهر — استورد تقريرًا.",es:"Sin ventas POS este mes — importa un informe."},
+        "בלי ספק": {en:"No supplier",ru:"Без поставщика",ar:"بدون مورد",es:"Sin proveedor"},
+        "הזמן בוואטסאפ": {en:"Order on WhatsApp",ru:"Заказать в WhatsApp",ar:"اطلب عبر واتساب",es:"Pedir por WhatsApp"},
+        "עוד אין ספקים.": {en:"No suppliers yet.",ru:"Пока нет поставщиков.",ar:"لا موردين بعد.",es:"Aún no hay proveedores."},
+        "עוד אין מרכיבים.": {en:"No ingredients yet.",ru:"Пока нет ингредиентов.",ar:"لا مكونات بعد.",es:"Aún no hay ingredientes."},
+        "עוד אין מנות.": {en:"No dishes yet.",ru:"Пока нет блюд.",ar:"لا أطباق بعد.",es:"Aún no hay platos."},
+        "אין קניות לחודש הזה.": {en:"No purchases this month.",ru:"Нет покупок за месяц.",ar:"لا مشتريات هذا الشهر.",es:"Sin compras este mes."},
+        "מכירה": {en:"Sale",ru:"Продажа",ar:"بيع",es:"Venta"},
+        "עלות": {en:"Cost",ru:"Себестоимость",ar:"تكلفة",es:"Coste"},
+        "רווח": {en:"Profit",ru:"Прибыль",ar:"ربح",es:"Beneficio"},
+        "מחק מנה": {en:"Delete dish",ru:"Удалить блюдо",ar:"حذف الطبق",es:"Borrar plato"},
+        "הוסף למנה": {en:"Add to dish",ru:"Добавить в блюдо",ar:"أضف للطبق",es:"Añadir al plato"},
+        "ספק": {en:"Supplier",ru:"Поставщик",ar:"مورد",es:"Proveedor"},
+        "אין החתמות היום.": {en:"No clock records today.",ru:"Сегодня нет отметок.",ar:"لا تسجيلات اليوم.",es:"Sin registros hoy."},
+        "אין מסמכים.": {en:"No documents.",ru:"Нет документов.",ar:"لا مستندات.",es:"Sin documentos."},
+        "אין משימות.": {en:"No tasks.",ru:"Нет задач.",ar:"لا مهام.",es:"Sin tareas."},
+        "מתקרב לפקיעה": {en:"expiring soon",ru:"скоро истекает",ar:"يقترب من الانتهاء",es:"vence pronto"},
+        "לייבור": {en:"Labor",ru:"Труд",ar:"العمل",es:"Laboral"},
+        "הוצאות קבועות": {en:"Fixed expenses",ru:"Постоянные расходы",ar:"مصروفات ثابتة",es:"Gastos fijos"},
+        "רווח נקי משוער": {en:"Estimated net profit",ru:"Чистая прибыль (оценка)",ar:"صافي ربح تقديري",es:"Beneficio neto estimado"},
+        "עוד לא יובאו נתוני קופה. ייבא דוח CSV כדי לראות תובנות.": {en:"No POS data imported yet. Import a CSV report.",ru:"Данные кассы ещё не импортированы. Импортируйте CSV.",ar:"لم تُستورد بيانات الكاشير بعد. استورد CSV.",es:"Aún no hay datos POS. Importa un CSV."},
+        "החזרות מנות:": {en:"Returns:",ru:"Возвраты:",ar:"إرجاعات:",es:"Devoluciones:"},
+        "סועדים:": {en:"Covers:",ru:"Гости:",ar:"ضيوف:",es:"Comensales:"},
+        "מכירות:": {en:"Sales:",ru:"Продажи:",ar:"مبيعات:",es:"Ventas:"},
+        "הנחות:": {en:"Discounts:",ru:"Скидки:",ar:"خصومات:",es:"Descuentos:"},
+        "ביקורות שליליות:": {en:"Negative reviews:",ru:"Негативные отзывы:",ar:"تقييمات سلبية:",es:"Reseñas negativas:"},
+        "הנתונים עודכנו מהענן ✓": {en:"Data updated from cloud ✓",ru:"Данные обновлены ✓",ar:"تم تحديث البيانات ✓",es:"Datos actualizados ✓"},
+        "המשמרת הוסרה": {en:"Shift removed",ru:"Смена удалена",ar:"أزيلت الوردية",es:"Turno eliminado"},
+        "שובצו": {en:"Assigned",ru:"Назначено",ar:"تم تعيين",es:"Asignados"},
+        "משמרות.": {en:"shifts.",ru:"смен.",ar:"ورديات.",es:"turnos."},
+        "משמרות · עלות משוערת": {en:"shifts · estimated cost",ru:"смен · оценка стоимости",ar:"ورديات · تكلفة تقديرية",es:"turnos · coste estimado"},
+        "לא שובץ —": {en:"not assigned —",ru:"не назначено —",ar:"غير معين —",es:"sin asignar —"},
+        "לא זמין": {en:"unavailable",ru:"недоступен",ar:"غير متاح",es:"no disponible"},
+        "כבר משובץ באותו יום": {en:"already assigned that day",ru:"уже назначен в этот день",ar:"معين في نفس اليوم",es:"ya asignado ese día"},
+        "אין 8 שעות מנוחה": {en:"no 8-hour rest",ru:"нет 8 часов отдыха",ar:"لا راحة 8 ساعات",es:"sin descanso de 8 horas"},
+        "ההחלפה אושרה ✓": {en:"Swap approved ✓",ru:"Обмен подтверждён ✓",ar:"تمت الموافقة على التبديل ✓",es:"Cambio aprobado ✓"},
+        "הבקשה נדחתה": {en:"Request rejected",ru:"Запрос отклонён",ar:"رُفض الطلب",es:"Solicitud rechazada"},
+        "בחר את שמך קודם": {en:"Select your name first",ru:"Сначала выберите имя",ar:"اختر اسمك أولًا",es:"Selecciona tu nombre primero"},
+        "אין לך משמרות משובצות השבוע": {en:"You have no assigned shifts this week",ru:"У вас нет смен на неделе",ar:"ليس لديك ورديات هذا الأسبوع",es:"No tienes turnos esta semana"},
+        "איזו משמרת להחליף?": {en:"Which shift to swap?",ru:"Какую смену обменять?",ar:"أي وردية للتبديل؟",es:"¿Qué turno cambiar?"},
+        "עם מי להחליף?": {en:"Swap with whom?",ru:"С кем обменять?",ar:"مع من التبديل؟",es:"¿Con quién cambiar?"},
+        "בקשת ההחלפה נשלחה למנהל ✓": {en:"Swap request sent to manager ✓",ru:"Запрос отправлен менеджеру ✓",ar:"أُرسل طلب التبديل للمدير ✓",es:"Solicitud enviada al gerente ✓"},
+        "בחר תאריך וסכום טיפים": {en:"Choose date and tips amount",ru:"Выберите дату и сумму чаевых",ar:"اختر التاريخ ومبلغ الإكراميات",es:"Elige fecha e importe de propinas"},
+        "נשמר ✓ החלוקה לפי שעות תופיע בסיכום החודשי": {en:"Saved ✓ Split by hours will appear in monthly summary",ru:"Сохранено ✓ Распределение появится в сводке",ar:"حُفظ ✓ سيظهر التقسيم في الملخص",es:"Guardado ✓ Aparecerá en el resumen"},
+        "טיפים נשמרו ✓": {en:"Tips saved ✓",ru:"Чаевые сохранены ✓",ar:"حُفظت الإكراميات ✓",es:"Propinas guardadas ✓"},
+        "אין לך משמרות השבוע": {en:"You have no shifts this week",ru:"У вас нет смен на неделе",ar:"ليس لديك ورديات هذا الأسبوع",es:"No tienes turnos esta semana"},
+        "איזו משמרת לפרסם ללוח?": {en:"Which shift to post?",ru:"Какую смену опубликовать?",ar:"أي وردية للنشر؟",es:"¿Qué turno publicar?"},
+        "פורסם ללוח ההחלפות ✓": {en:"Posted to swap board ✓",ru:"Опубликовано ✓",ar:"نُشر في لوحة التبديل ✓",es:"Publicado ✓"},
+        "נשלח לאישור מנהל ✓": {en:"Sent for manager approval ✓",ru:"Отправлено менеджеру ✓",ar:"أُرسل لموافقة المدير ✓",es:"Enviado al gerente ✓"},
+        "אין משמרות החודש עדיין": {en:"no shifts this month yet",ru:"пока нет смен в месяце",ar:"لا ورديات هذا الشهر بعد",es:"aún sin turnos este mes"},
+        "סיכום": {en:"Summary",ru:"Сводка",ar:"ملخص",es:"Resumen"},
+        "ימים:": {en:"Days:",ru:"Дни:",ar:"أيام:",es:"Días:"},
+        "שעות רגילות:": {en:"Regular hours:",ru:"Обычные часы:",ar:"ساعات عادية:",es:"Horas regulares:"},
+        "נוספות:": {en:"Overtime:",ru:"Сверхурочные:",ar:"إضافي:",es:"Extras:"},
+        "שבת/חג:": {en:"Saturday/holiday:",ru:"Суббота/праздник:",ar:"سبت/عيد:",es:"Sábado/festivo:"},
+        "ברוטו משוער:": {en:"Estimated gross:",ru:"Брутто оценка:",ar:"إجمالي تقديري:",es:"Bruto estimado:"},
+        "טלפון נשמר ✓": {en:"Phone saved ✓",ru:"Телефон сохранён ✓",ar:"حُفظ الهاتف ✓",es:"Teléfono guardado ✓"},
+        "שכר שעתי עודכן ✓": {en:"Hourly wage updated ✓",ru:"Ставка обновлена ✓",ar:"حُدث الأجر ✓",es:"Salario actualizado ✓"},
+        "תנאי שכר נשמרו ✓": {en:"Pay terms saved ✓",ru:"Условия сохранены ✓",ar:"حُفظت شروط الأجر ✓",es:"Condiciones guardadas ✓"},
+        "לא הוזן טלפון — ההודעה הועתקה ללוח ✓": {en:"No phone — message copied ✓",ru:"Нет телефона — сообщение скопировано ✓",ar:"لا هاتف — نُسخت الرسالة ✓",es:"Sin teléfono — mensaje copiado ✓"},
+        "ערוך שם עובד/ת:": {en:"Edit employee name:",ru:"Изменить имя сотрудника:",ar:"تعديل اسم الموظف:",es:"Editar nombre:"},
+        "השם עודכן ✓": {en:"Name updated ✓",ru:"Имя обновлено ✓",ar:"حُدث الاسم ✓",es:"Nombre actualizado ✓"},
+        "העובד הוסר": {en:"Employee removed",ru:"Сотрудник удалён",ar:"أزيل الموظف",es:"Empleado eliminado"},
+        "דוח שעות ושכר (CSV) ירד למחשב ✓": {en:"Hours & pay report downloaded ✓",ru:"Отчёт скачан ✓",ar:"نُزل التقرير ✓",es:"Informe descargado ✓"},
+        "עריכת משמרת —": {en:"Edit shift —",ru:"Изменить смену —",ar:"تعديل وردية —",es:"Editar turno —"},
+        "הוספת משמרת חדשה —": {en:"Add new shift —",ru:"Добавить смену —",ar:"إضافة وردية —",es:"Añadir turno —"},
+        "סגור ▲": {en:"Close ▲",ru:"Закрыть ▲",ar:"إغلاق ▲",es:"Cerrar ▲"},
+        "עריכת אילוצים —": {en:"Edit availability —",ru:"Изменить доступность —",ar:"تعديل التوفر —",es:"Editar disponibilidad —"},
+        "למחוק את ההגשה של": {en:"Delete submission of",ru:"Удалить заявку",ar:"حذف إرسال",es:"Borrar envío de"},
+        "ההגשה נמחקה ✓": {en:"Submission deleted ✓",ru:"Заявка удалена ✓",ar:"حُذف الإرسال ✓",es:"Envío borrado ✓"},
+        "נא לבחור את שמך מהרשימה": {en:"Please select your name",ru:"Выберите имя из списка",ar:"اختر اسمك من القائمة",es:"Selecciona tu nombre"},
+        "נא לסמן בכל הימים עם כוכבית *": {en:"Please mark all starred days *",ru:"Отметьте все дни со звёздочкой *",ar:"علّم كل الأيام مع نجمة *",es:"Marca todos los días con *"},
+        "האילוצים נשלחו ונשמרו ✓": {en:"Availability sent and saved ✓",ru:"Доступность отправлена ✓",ar:"أُرسل التوفر وحُفظ ✓",es:"Disponibilidad enviada ✓"},
+        "האילוצים נשלחו ונשמרו בהצלחה ✓": {en:"Availability sent successfully ✓",ru:"Доступность успешно отправлена ✓",ar:"أُرسل التوفر بنجاح ✓",es:"Disponibilidad enviada con éxito ✓"},
+        "האילוצים עודכנו ✓": {en:"Availability updated ✓",ru:"Доступность обновлена ✓",ar:"حُدث التوفر ✓",es:"Disponibilidad actualizada ✓"},
+        "ההודעה נשמרה ✓": {en:"Message saved ✓",ru:"Сообщение сохранено ✓",ar:"حُفظت الرسالة ✓",es:"Mensaje guardado ✓"},
+        "הועתק לוואטסאפ ✓": {en:"Copied for WhatsApp ✓",ru:"Скопировано для WhatsApp ✓",ar:"نُسخ لواتساب ✓",es:"Copiado para WhatsApp ✓"},
+        "יש להזין שעות": {en:"Enter hours",ru:"Введите часы",ar:"أدخل الساعات",es:"Ingresa horas"},
+        "נשמר ✓": {en:"Saved ✓",ru:"Сохранено ✓",ar:"حُفظ ✓",es:"Guardado ✓"},
+        "הגדרות העסק נשמרו בענן ✓": {en:"Business settings saved ✓",ru:"Настройки сохранены ✓",ar:"حُفظت الإعدادات ✓",es:"Ajustes guardados ✓"},
+        "אופס לברירת המחדל": {en:"Reset to default",ru:"Сброшено",ar:"أعيد للافتراضي",es:"Restablecido"},
+        "השיבוץ נוקה": {en:"Assignments cleared",ru:"Назначения очищены",ar:"مُسح التعيين",es:"Asignaciones borradas"},
+        "הסידור הועתק לוואטסאפ ✓": {en:"Schedule copied for WhatsApp ✓",ru:"График скопирован ✓",ar:"نُسخ الجدول لواتساب ✓",es:"Horario copiado ✓"},
+        "יש להזין שם עובד": {en:"Enter employee name",ru:"Введите имя сотрудника",ar:"أدخل اسم الموظف",es:"Ingresa nombre"},
+        "עובד חדש נוסף ✓": {en:"New employee added ✓",ru:"Сотрудник добавлен ✓",ar:"أُضيف موظف ✓",es:"Empleado añadido ✓"},
+        "הזן אימייל וסיסמה": {en:"Enter email and password",ru:"Введите email и пароль",ar:"أدخل البريد وكلمة المرور",es:"Ingresa email y contraseña"},
+        "חשבון מנהל נוצר ✓": {en:"Manager account created ✓",ru:"Аккаунт создан ✓",ar:"أُنشئ حساب المدير ✓",es:"Cuenta creada ✓"},
+        "ברוך הבא ✓": {en:"Welcome ✓",ru:"Добро пожаловать ✓",ar:"مرحبًا ✓",es:"Bienvenido ✓"},
+        "סיסמה קצרה מדי — לפחות 6 תווים": {en:"Password too short — at least 6 characters",ru:"Пароль короткий — минимум 6 символов",ar:"كلمة المرور قصيرة — 6 أحرف على الأقل",es:"Contraseña corta — mínimo 6"},
+        "הזן אימייל קודם": {en:"Enter email first",ru:"Сначала введите email",ar:"أدخل البريد أولًا",es:"Ingresa email primero"},
+        "נשלח מייל לאיפוס סיסמה ✓": {en:"Password reset email sent ✓",ru:"Письмо сброса отправлено ✓",ar:"أُرسل بريد إعادة التعيين ✓",es:"Correo de restablecimiento enviado ✓"},
+        "שליחת מייל האיפוס נכשלה": {en:"Reset email failed",ru:"Не удалось отправить письмо",ar:"فشل إرسال البريد",es:"Falló el correo"},
+        "לא זוהו שורות בקובץ — בדוק שיש עמודת תאריך": {en:"No rows found — check date column",ru:"Строки не найдены — проверьте дату",ar:"لا صفوف — تحقق من عمود التاريخ",es:"Sin filas — revisa la fecha"},
+        "יובאו": {en:"Imported",ru:"Импортировано",ar:"تم استيراد",es:"Importados"},
+        "ימים מהקופה ✓": {en:"POS days ✓",ru:"дней кассы ✓",ar:"أيام كاشير ✓",es:"días POS ✓"},
+        "נתוני הקופה נוקו": {en:"POS data cleared",ru:"Данные кассы очищены",ar:"مُسحت بيانات الكاشير",es:"Datos POS borrados"},
+        "בחר עובד קודם": {en:"Select employee first",ru:"Сначала выберите сотрудника",ar:"اختر موظفًا أولًا",es:"Selecciona empleado primero"},
+        "כניסה נרשמה ✓": {en:"Clock-in recorded ✓",ru:"Вход записан ✓",ar:"سُجل الدخول ✓",es:"Entrada registrada ✓"},
+        "יציאה נרשמה ✓": {en:"Clock-out recorded ✓",ru:"Выход записан ✓",ar:"سُجل الخروج ✓",es:"Salida registrada ✓"},
+        "הועתק ללוח ✓": {en:"Copied ✓",ru:"Скопировано ✓",ar:"نُسخ ✓",es:"Copiado ✓"},
+        "השתמש בהורדת PNG": {en:"Use PNG download",ru:"Используйте скачивание PNG",ar:"استخدم تنزيل PNG",es:"Usa descarga PNG"},
+        "שגיאת JS:": {en:"JS error:",ru:"Ошибка JS:",ar:"خطأ JS:",es:"Error JS:"},
+        "לא ידוע": {en:"unknown",ru:"неизвестно",ar:"غير معروف",es:"desconocido"},
+        "אין חיבור לענן": {en:"No cloud connection",ru:"Нет подключения к облаку",ar:"لا اتصال بالسحابة",es:"Sin conexión a la nube"},
+        "רשת": {en:"network",ru:"сеть",ar:"شبكة",es:"red"},
+        "ימים": {en:"days",ru:"дней",ar:"أيام",es:"días"},
+        "טרם הגיש": {en:"not submitted",ru:"не отправил",ar:"لم يرسل",es:"no envió"},
+        "בוקר:": {en:"Morning:",ru:"Утро:",ar:"صباح:",es:"Mañana:"},
+        "ערב:": {en:"Evening:",ru:"Вечер:",ar:"مساء:",es:"Tarde:"},
+        "סגירה": {en:"closing",ru:"закрытие",ar:"إغلاق",es:"cierre"} ,
+        "האימייל כבר רשום — לחץ כניסה": {en:"Email already registered — tap Enter",ru:"Email уже зарегистрирован — нажмите Войти",ar:"البريد مسجل — اضغط دخول",es:"Email ya registrado — pulsa Entrar"},
+        "אין חשבון עדיין — לחץ צור חשבון מנהל": {en:"No account yet — create manager account",ru:"Нет аккаунта — создайте аккаунт",ar:"لا حساب بعد — أنشئ حساب مدير",es:"Sin cuenta — crea cuenta de gerente"},
+        "סיסמה שגויה — נסה שוב או לחץ שכחתי סיסמה": {en:"Wrong password — retry or tap Forgot password",ru:"Неверный пароль — повторите или сбросьте",ar:"كلمة مرور خاطئة — حاول مجددًا",es:"Contraseña incorrecta — reintenta"},
+        "יותר מדי ניסיונות — חכה כמה דקות": {en:"Too many attempts — wait a few minutes",ru:"Слишком много попыток — подождите",ar:"محاولات كثيرة — انتظر دقائق",es:"Demasiados intentos — espera"},
+        "אימייל או סיסמה שגויים": {en:"Wrong email or password",ru:"Неверный email или пароль",ar:"بريد أو كلمة مرور خاطئة",es:"Email o contraseña incorrectos"},
+        "ההתחברות נכשלה:": {en:"Sign-in failed:",ru:"Вход не удался:",ar:"فشل الدخول:",es:"Falló el acceso:"},
+        "שם_העסק": {en:"business_name",ru:"business_name",ar:"business_name",es:"business_name"},
+        "סידור עבודה וזמינות צוות": {en:"Work schedule & team availability",ru:"График и доступность команды",ar:"جدول العمل وتوفر الفريق",es:"Horario y disponibilidad"},
+        "סידור עבודה": {en:"Work schedule",ru:"График работы",ar:"جدول العمل",es:"Horario laboral"}
       };
       let currentLang = safeStore.get("ashmora_lang") || "he";
       function applyLang(lang) {
@@ -2807,17 +3024,21 @@
         document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
         const bizWord = {he:"עסק",en:"Business",ru:"Бизнес",ar:"العمل",es:"Negocio"}[lang] || "עסק";
         document.querySelectorAll("[placeholder]").forEach(el=>{ if(!el.dataset.phOrig) el.dataset.phOrig=el.placeholder; const t=I18N[el.dataset.phOrig]; el.placeholder = lang==="he" ? el.dataset.phOrig : (t&&t[lang]||el.dataset.phOrig); });
+        ["aria-label","title","alt"].forEach(attr=>document.querySelectorAll("["+attr+"]").forEach(el=>{ const key="orig_"+attr.replace("-","_"); if(!el.dataset[key]) el.dataset[key]=el.getAttribute(attr); const orig=el.dataset[key]; const t=I18N[orig]; el.setAttribute(attr, lang==="he" ? orig : (t&&t[lang]||trText(orig))); }));
+        const titleSuffix={he:"סידור עבודה",en:"Work schedule",ru:"График работы",ar:"جدول العمل",es:"Horario laboral"}[lang]||"סידור עבודה";
+        document.title = ((state.settings&&state.settings.bizName)||"HAMOSAD") + " | " + titleSuffix;
         const pill = document.getElementById("bizBadgePill");
         if (pill) pill.textContent = bizWord + ": " + BIZ_ID;
         
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach(n => {
+          if (n.parentElement && ["SCRIPT","STYLE"].includes(n.parentElement.tagName)) return;
           if (!n.__orig) n.__orig = n.textContent;
           const key = n.__orig.trim();
           let entry = I18N[key];
           if (!entry && lang !== "he") { const m = key.match(/^יום\s+([א-ש][׳'])?\s*(.*)$/); if (m) { const dn = I18N["יום " + m[1]] || I18N[m[1]]; if (dn) entry = {en: dn.en + " " + m[2], ru: dn.ru + " " + m[2], ar: dn.ar + " " + m[2], es: dn.es + " " + m[2]}; } }
-          const next = (entry && lang !== "he" && entry[lang]) ? n.__orig.replace(key, entry[lang]) : n.__orig;
+          const next = lang === "he" ? n.__orig : ((entry && entry[lang]) ? n.__orig.replace(key, entry[lang]) : trText(n.__orig));
           if (n.textContent !== next) n.textContent = next;
         });
       }

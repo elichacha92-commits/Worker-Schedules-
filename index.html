@@ -288,6 +288,12 @@
     .card-title{font-size:1.45rem;}
     .section-heading{font-size:1.7rem;}
     table,.sync-pill,.btn,input,select,textarea{font-variant-numeric:tabular-nums;}
+    body.dark select,body.dark input,body.dark textarea{background:#232D28!important;color:#EDF2EE!important;border-color:#3A4740!important;color-scheme:dark;}
+    body.dark select:focus,body.dark input:focus,body.dark textarea:focus{background:#28332D!important;}
+    body.dark .day-card,body.dark .slot-select,body.dark #empDropBtn,body.dark #empDropMenu,body.dark #langMenu,body.dark .a11y-panel{background:#1C2420!important;color:#EDF2EE!important;}
+    body.dark table.sched-table th{background:#243129;color:#EDF2EE;}
+    body.dark ::placeholder{color:#8FA398!important;}
+
     table td,table th{font-family:"Heebo",sans-serif;}
     .btn{font-family:"Heebo",sans-serif;}
 
@@ -976,7 +982,7 @@
       function applyTheme() {
         const s = state.settings;
         const pal = THEME_PALETTES[s.themePalette] || THEME_PALETTES.ashmora;
-        const dark = s.themeMode === "dark";
+        const _localMode = safeStore.get("ashmora_theme_mode"); const dark = (_localMode || s.themeMode) === "dark"; document.body.classList.toggle("dark", dark);
         const r = document.documentElement.style;
         r.setProperty("--cream", dark ? "#101613" : pal.cream);
         r.setProperty("--cream-soft", dark ? "#171E1A" : pal.card);
@@ -1012,7 +1018,7 @@
         const s = state.settings;
         document.getElementById("setBizName").value = s.bizName || "";
         const _sv=(id,v)=>{const e=document.getElementById(id); if(e) e.value=v;};
-        _sv("setThemeMode", s.themeMode || "light"); _sv("setThemePalette", s.themePalette || "ashmora"); if(s.themeAccent) _sv("setThemeAccent", s.themeAccent);
+        _sv("setThemeMode", safeStore.get("ashmora_theme_mode") || s.themeMode || "light"); _sv("setThemePalette", s.themePalette || "ashmora"); if(s.themeAccent) _sv("setThemeAccent", s.themeAccent);
         _sv("setShabbatPct", s.shabbatPct ?? 150); _sv("setHolidayPct", s.holidayPct ?? 150);
         _sv("setOt1Pct", s.ot1Pct ?? 125); _sv("setOt2Pct", s.ot2Pct ?? 150);
         _sv("setDailyReg", s.dailyRegularHours ?? 8); _sv("setTravel", s.travelPerDay ?? 0);
@@ -1879,7 +1885,7 @@
         const open = (state.swaps||[]).filter(s=>s.status==="open");
         el.innerHTML = open.length ? "<div style='font-weight:800;margin-bottom:6px;'>לוח החלפות פתוח</div>" + open.map(s=>{
           const from = state.roster.find(e=>e.id===s.fromId)?.name||"?";
-          return `<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:6px;">${escapeHtml(from)} · ${escapeHtml(s.label||"")} <button type="button" class="btn btn-xs btn-ok" data-claim-swap="${s.id}">אני לוקח/ת</button></div>`;
+          return `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:6px;">${escapeHtml(from)} · ${escapeHtml(s.label||"")} <button type="button" class="btn btn-xs btn-ok" data-claim-swap="${s.id}">אני לוקח/ת</button></div>`;
         }).join("") : "";
         el.querySelectorAll("[data-claim-swap]").forEach(b=>b.addEventListener("click",()=>{
           const empId = document.getElementById("empNameSelect")?.value;
@@ -1956,7 +1962,7 @@
           alerts.push(`<svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg>בקשת החלפה: ${escapeHtml(from)} ← ${escapeHtml(to)} · ${escapeHtml(s.label || "")} <button type="button" class="btn btn-xs btn-ok" data-swap-approve="${s.id}">אשר</button> <button type="button" class="btn btn-xs btn-soft" data-swap-reject="${s.id}">דחה</button>`);
         });
         document.getElementById("dashAlerts").innerHTML = alerts.map(a =>
-          `<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:600;">${a}</div>`).join("");
+          `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-weight:600;">${a}</div>`).join("");
         document.querySelectorAll("[data-swap-approve]").forEach(b => b.addEventListener("click", () => decideSwap(b.dataset.swapApprove, true)));
         document.querySelectorAll("[data-swap-reject]").forEach(b => b.addEventListener("click", () => decideSwap(b.dataset.swapReject, false)));
       }
@@ -2378,7 +2384,7 @@
       try{const _me=safeStore.get("ashmora_manager_email"); if(_me) document.getElementById("managerEmailInput").value=_me;}catch(e){} document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
       ["setThemeMode","setThemePalette","setThemeAccent"].forEach(id => document.getElementById(id)?.addEventListener("change", () => {
-        state.settings.themeMode = document.getElementById("setThemeMode").value;
+        state.settings.themeMode = document.getElementById("setThemeMode").value; safeStore.set("ashmora_theme_mode", state.settings.themeMode);
         state.settings.themePalette = document.getElementById("setThemePalette").value;
         state.settings.themeAccent = document.getElementById("setThemeAccent").value;
         applyTheme();

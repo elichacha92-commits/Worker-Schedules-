@@ -445,6 +445,7 @@
             <button class="btn btn-sm tab-btn" data-tab="analytics" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> זמינות והגשות</button>
             <button class="btn btn-sm tab-btn" data-tab="payroll" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.2 1-3.2 2.3 0 3.4 6.8 1.6 6.8 4.4 0 1.3-1.4 2.3-3.6 2.3-1.6 0-3-.6-3.7-1.7"/></svg> שכר חודשי</button>
             <button class="btn btn-sm tab-btn" data-tab="pos" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/></svg> תובנות קופה</button>
+            <button class="btn btn-sm tab-btn" data-tab="costs" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg> עלויות</button>
             <button class="btn btn-sm tab-btn" data-tab="settings" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> הגדרות עסק</button>
           </div>
           <div class="week-nav" style="max-width:240px;">
@@ -591,6 +592,27 @@
         <p class="card-sub">הקובץ צריך עמודת תאריך, ואפשר גם: מכירות, הנחות, החזרות מנות, ביקורות שליליות, סועדים. שמות העמודות בעברית או באנגלית — המערכת מזהה לבד.</p>
         <div id="posSummary"></div>
         <div style="overflow-x:auto;"><table class="roster-table" id="posTable"></table></div>
+      </div>
+
+      <div id="tab-costs" class="card hidden">
+        <h2 class="card-title">פוד קוסט ולייבור קוסט</h2>
+        <p class="card-sub">ממלאים פעם אחת ספקים ומרכיבים, בונים מנות, ורואים כל חודש כמה נשאר אחרי חומרי גלם ועובדים.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;">
+          <label>חודש <input type="month" id="costsMonth" style="max-width:170px;" /></label>
+        </div>
+        <div id="costsSummary"></div>
+        <h3 style="margin:18px 0 8px;">ספקים</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="supName" placeholder="שם ספק" style="max-width:200px;" /><input type="tel" id="supPhone" placeholder="טלפון" style="max-width:160px;" /><button class="btn btn-sm btn-orange" id="btnAddSupplier" type="button">הוסף ספק</button></div>
+        <div id="suppliersList" style="margin-top:8px;"></div>
+        <h3 style="margin:18px 0 8px;">מרכיבים</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="ingName" placeholder="מרכיב, למשל עגבניות" style="max-width:200px;" /><select id="ingSupplier" style="max-width:180px;"></select><select id="ingUnit" style="max-width:110px;"><option>ק"ג</option><option>ליטר</option><option>יחידה</option></select><input type="number" id="ingPrice" placeholder="מחיר ליחידה ₪" min="0" step="0.1" style="max-width:150px;" /><button class="btn btn-sm btn-orange" id="btnAddIngredient" type="button">הוסף מרכיב</button></div>
+        <div id="ingredientsList" style="margin-top:8px;"></div>
+        <h3 style="margin:18px 0 8px;">מנות ועץ מוצר</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="dishName" placeholder="שם מנה" style="max-width:200px;" /><input type="number" id="dishPrice" placeholder="מחיר מכירה ₪" min="0" step="1" style="max-width:150px;" /><button class="btn btn-sm btn-orange" id="btnAddDish" type="button">הוסף מנה</button></div>
+        <div id="dishesList" style="margin-top:8px;"></div>
+        <h3 style="margin:18px 0 8px;">קניות חודשיות מספקים</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="purSupplier" style="max-width:180px;"></select><input type="number" id="purAmount" placeholder="סכום החודש ₪" min="0" step="10" style="max-width:170px;" /><button class="btn btn-sm btn-orange" id="btnAddPurchase" type="button">הוסף קנייה לחודש</button></div>
+        <div id="purchasesList" style="margin-top:8px;"></div>
       </div>
 
       <!-- TAB: SETTINGS (NEW MULTI-TENANT & RULES PANEL) -->
@@ -1129,7 +1151,7 @@
       function savePrivateToCloud() {
         const token = managerIdToken(); if (!token) return;
         const priv = {};
-        state.roster.forEach(e => { priv[e.id] = { wage: e.wage ?? null, phone: e.phone || "", payTerms: e.payTerms || null }; });
+        state.roster.forEach(e => { priv[e.id] = { wage: e.wage ?? null, phone: e.phone || "", payTerms: e.payTerms || null }; }); priv._costs = state.costs || null;
         fetch(PRIVATE_DOC_URL, { method: "PATCH",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
           body: JSON.stringify({ fields: { privateJson: { stringValue: JSON.stringify(priv) }, updatedAt: { stringValue: new Date().toISOString() } } })
@@ -1143,7 +1165,7 @@
           const doc = await res.json();
           const priv = JSON.parse(doc?.fields?.privateJson?.stringValue || "{}");
           state.roster.forEach(e => { const v = priv[e.id]; if (v) { if (v.wage != null) e.wage = v.wage; e.phone = v.phone || e.phone || ""; if (v.payTerms) e.payTerms = v.payTerms; } });
-          renderRoster(); try { renderDashboard(); } catch (e) {}
+          if (priv._costs) state.costs = priv._costs; renderRoster(); try { renderDashboard(); renderCosts(); } catch (e) {}
         } catch (e) {}
       }
       function saveAll() { saveLocalOnly(); saveToCloud(); }
@@ -2446,13 +2468,46 @@
         const blob = new Blob(["\ufeff" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `payroll-${month}.csv`; a.click();
       });
+
+      function costsData(){ if(!state.costs) state.costs={suppliers:[],ingredients:[],dishes:[],purchases:[]}; return state.costs; }
+      function dishCost(d){ const c=costsData(); return (d.items||[]).reduce((a,it)=>{ const ing=c.ingredients.find(x=>x.id===it.ingId); return a+(ing?ing.price*it.qty:0); },0); }
+      function renderCosts(){
+        const c=costsData(); const mEl=document.getElementById("costsMonth"); if(!mEl) return;
+        if(!mEl.value) mEl.value=new Date().toISOString().slice(0,7);
+        const month=mEl.value;
+        const sales=posData().filter(r=>String(r.date).startsWith(month)).reduce((a,r)=>a+(Number(r.sales)||0),0);
+        const labor=computePayroll(month).reduce((a,r)=>a+r.gross,0);
+        const food=c.purchases.filter(x=>x.month===month).reduce((a,x)=>a+x.amount,0);
+        const pct=n=>sales?Math.round(n/sales*100)+"%":"—";
+        const money=n=>"₪"+Math.round(n).toLocaleString();
+        const card=(t,v,sub)=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;"><div style="font-size:.8rem;color:var(--muted);font-weight:600;">${t}</div><div style="font-size:1.5rem;font-weight:800;">${v}</div><div style="font-size:.82rem;color:var(--muted);">${sub}</div></div>`;
+        document.getElementById("costsSummary").innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">${card("מכירות מהקופה",money(sales),month)}${card("פוד קוסט",money(food),pct(food)+" מהמכירות")}${card("לייבור קוסט",money(labor),pct(labor)+" מהמכירות")}${card("Prime Cost",pct(food+labor),"יעד 55–60%")}${card("נשאר אחרי שניהם",money(sales-food-labor),pct(sales-food-labor))}</div>`+(sales?"":'<p class="card-sub" style="margin-top:8px;">אין מכירות קופה לחודש הזה — ייבא דוח בלשונית תובנות קופה.</p>');
+        const supOpts=c.suppliers.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join("");
+        document.getElementById("ingSupplier").innerHTML=supOpts||'<option value="">בלי ספק</option>';
+        document.getElementById("purSupplier").innerHTML=supOpts||'<option value="">בלי ספק</option>';
+        document.getElementById("suppliersList").innerHTML=c.suppliers.map(x=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(x.name)}</strong> ${escapeHtml(x.phone||"")}</span><button class="btn btn-xs btn-danger" data-del-sup="${x.id}" type="button">מחק</button></div>`).join("")||'<p class="card-sub">עוד אין ספקים.</p>';
+        document.getElementById("ingredientsList").innerHTML=c.ingredients.map(x=>{const sup=c.suppliers.find(y=>y.id===x.supplierId);return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(x.name)}</strong> · ${escapeHtml(sup?sup.name:"")} · ₪${x.price} ל${escapeHtml(x.unit)}</span><button class="btn btn-xs btn-danger" data-del-ing="${x.id}" type="button">מחק</button></div>`;}).join("")||'<p class="card-sub">עוד אין מרכיבים.</p>';
+        document.getElementById("dishesList").innerHTML=c.dishes.map(d=>{const cost=dishCost(d);const fp=d.price?Math.round(cost/d.price*100):0;return `<div style="border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong>${escapeHtml(d.name)}</strong><span>מכירה ₪${d.price} · עלות ₪${cost.toFixed(1)} · פוד קוסט ${fp}% · רווח ₪${(d.price-cost).toFixed(1)}</span><button class="btn btn-xs btn-danger" data-del-dish="${d.id}" type="button">מחק מנה</button></div><div style="margin:8px 0;">${(d.items||[]).map((it,i)=>{const ing=c.ingredients.find(x=>x.id===it.ingId);return ing?`<span style="display:inline-block;margin:2px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;">${escapeHtml(ing.name)} ${it.qty} ${escapeHtml(ing.unit)} <button data-del-item="${d.id}:${i}" type="button" style="border:none;background:none;cursor:pointer;">✕</button></span>`:"";}).join("")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="dishIng-${d.id}" style="max-width:200px;">${c.ingredients.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join("")}</select><input type="number" id="dishQty-${d.id}" placeholder="כמות" min="0" step="0.01" style="max-width:110px;" /><button class="btn btn-sm btn-soft" data-add-item="${d.id}" type="button">הוסף למנה</button></div></div>`;}).join("")||'<p class="card-sub">עוד אין מנות.</p>';
+        document.getElementById("purchasesList").innerHTML=c.purchases.filter(x=>x.month===month).map(x=>{const sup=c.suppliers.find(y=>y.id===x.supplierId);return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span>${escapeHtml(sup?sup.name:"ספק")} · ₪${x.amount.toLocaleString()}</span><button class="btn btn-xs btn-danger" data-del-pur="${x.id}" type="button">מחק</button></div>`;}).join("")||'<p class="card-sub">אין קניות לחודש הזה.</p>';
+      }
+      document.getElementById("costsMonth")?.addEventListener("change", renderCosts);
+      document.getElementById("btnAddSupplier")?.addEventListener("click",()=>{const n=document.getElementById("supName").value.trim();if(!n)return;costsData().suppliers.push({id:"s"+Date.now(),name:n,phone:document.getElementById("supPhone").value.trim()});document.getElementById("supName").value="";document.getElementById("supPhone").value="";saveAll();renderCosts();});
+      document.getElementById("btnAddIngredient")?.addEventListener("click",()=>{const n=document.getElementById("ingName").value.trim();const pr=Number(document.getElementById("ingPrice").value);if(!n||!(pr>=0))return;costsData().ingredients.push({id:"i"+Date.now(),name:n,supplierId:document.getElementById("ingSupplier").value,unit:document.getElementById("ingUnit").value,price:pr});document.getElementById("ingName").value="";document.getElementById("ingPrice").value="";saveAll();renderCosts();});
+      document.getElementById("btnAddDish")?.addEventListener("click",()=>{const n=document.getElementById("dishName").value.trim();const pr=Number(document.getElementById("dishPrice").value);if(!n)return;costsData().dishes.push({id:"d"+Date.now(),name:n,price:pr||0,items:[]});document.getElementById("dishName").value="";document.getElementById("dishPrice").value="";saveAll();renderCosts();});
+      document.getElementById("btnAddPurchase")?.addEventListener("click",()=>{const amt=Number(document.getElementById("purAmount").value);if(!(amt>0))return;costsData().purchases.push({id:"p"+Date.now(),month:document.getElementById("costsMonth").value,supplierId:document.getElementById("purSupplier").value,amount:amt});document.getElementById("purAmount").value="";saveAll();renderCosts();});
+      document.getElementById("tab-costs")?.addEventListener("click",e=>{
+        const c=costsData(); const del=(attr,arr)=>{const id=e.target.dataset[attr]; if(id){c[arr]=c[arr].filter(x=>x.id!==id);saveAll();renderCosts();return true;} return false;};
+        if(del("delSup","suppliers")||del("delIng","ingredients")||del("delDish","dishes")||del("delPur","purchases"))return;
+        if(e.target.dataset.addItem){const d=c.dishes.find(x=>x.id===e.target.dataset.addItem);const ingId=document.getElementById("dishIng-"+d.id)?.value;const qty=Number(document.getElementById("dishQty-"+d.id)?.value);if(d&&ingId&&qty>0){d.items.push({ingId,qty});saveAll();renderCosts();}return;}
+        if(e.target.dataset.delItem){const [did,idx]=e.target.dataset.delItem.split(":");const d=c.dishes.find(x=>x.id===did);if(d){d.items.splice(Number(idx),1);saveAll();renderCosts();}}
+      });
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const t = btn.dataset.tab;
-          ["dashboard", "schedule", "roster", "analytics", "payroll", "pos", "settings"].forEach(id => document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== t));
-          try { if (t === "payroll") renderPayroll(); if (t === "pos") renderPos(); if (t === "dashboard") renderDashboard(); } catch (err) { console.error(err); }
+          ["dashboard", "schedule", "roster", "analytics", "payroll", "pos", "costs", "settings"].forEach(id => document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== t));
+          try { if (t === "payroll") renderPayroll(); if (t === "pos") renderPos(); if (t === "dashboard") renderDashboard(); if (t === "costs") renderCosts(); } catch (err) { console.error(err); }
         });
       });
 
@@ -2472,6 +2527,11 @@
 
       /* ===== i18n: he / en / ru / ar / es ===== */
       const I18N = {
+        "עלויות": {en:"Costs",ru:"Затраты",ar:"التكاليف",es:"Costos"},
+        "פוד קוסט ולייבור קוסט": {en:"Food & labor cost",ru:"Food и labor cost",ar:"تكلفة الطعام والعمل",es:"Costo de comida y mano de obra"},
+        "ספקים": {en:"Suppliers",ru:"Поставщики",ar:"الموردون",es:"Proveedores"},
+        "מרכיבים": {en:"Ingredients",ru:"Ингредиенты",ar:"المكونات",es:"Ingredientes"},
+        "מנות ועץ מוצר": {en:"Dishes & recipes",ru:"Блюда и рецепты",ar:"الأطباق والوصفات",es:"Platos y recetas"},
         "מסך עובד": {en:"Employee",ru:"Сотрудник",ar:"الموظف",es:"Empleado"},
         "מנהל": {en:"Manager",ru:"Менеджер",ar:"المدير",es:"Gerente"},
         "טופס זמינות ואילוצים שבועי לצוות": {en:"Weekly availability & constraints form",ru:"Форма доступности на неделю",ar:"نموذج التوفر الأسبوعي",es:"Formulario semanal de disponibilidad"},

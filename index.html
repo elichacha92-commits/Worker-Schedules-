@@ -975,8 +975,8 @@
 
       const THEME_PALETTES = {
         ashmora:{cream:"#F4F6F3",card:"#FFFFFF",dark:"#12211B",accent:"#D96048",soft:"#A8C3A0",border:"#E1E7E0",ink:"#16241D",muted:"#63736A",hero:"linear-gradient(135deg,#12211B 0%,#1E3A2E 70%,#26503C 100%)",dark:{bg:"#111813",card:"#1B261E",soft:"#16201A",border:"#324A3B",ink:"#F3F4F3",muted:"#A3B1A8",input:"#243328"}},
-        bistro:{cream:"#F6EFE2",card:"#FFFDF8",dark:"#1E1916",accent:"#CF5F27",soft:"#E3A528",border:"#E5D9C3",ink:"#231D19",muted:"#6E6258",hero:"linear-gradient(135deg,#1E1916 0%,#3A2A1E 70%,#5A3A22 100%)",dark:{bg:"#171210",card:"#241B16",soft:"#1E1713",border:"#453328",ink:"#F5EFE6",muted:"#B8A696",input:"#2E211A"}},
-        sea:{cream:"#EEF4F6",card:"#FFFFFF",dark:"#0E2430",accent:"#1E88A8",soft:"#9CC8D8",border:"#D8E6EC",ink:"#12262F",muted:"#5E7480",hero:"linear-gradient(135deg,#0E2430 0%,#16404F 70%,#1E5A6E 100%)",dark:{bg:"#0B1A22",card:"#122833",soft:"#0F212B",border:"#27485A",ink:"#EDF5F8",muted:"#9DB8C4",input:"#183240"}},
+        bistro:{cream:"#F3E7D3",card:"#FFFDF8",dark:"#1E1916",accent:"#CF5F27",soft:"#E3A528",border:"#E5D9C3",ink:"#231D19",muted:"#6E6258",hero:"linear-gradient(135deg,#1E1916 0%,#3A2A1E 70%,#5A3A22 100%)",dark:{bg:"#171210",card:"#241B16",soft:"#1E1713",border:"#453328",ink:"#F5EFE6",muted:"#B8A696",input:"#2E211A"}},
+        sea:{cream:"#E3EFF5",card:"#FFFFFF",dark:"#0E2430",accent:"#1E88A8",soft:"#9CC8D8",border:"#D8E6EC",ink:"#12262F",muted:"#5E7480",hero:"linear-gradient(135deg,#0E2430 0%,#16404F 70%,#1E5A6E 100%)",dark:{bg:"#0B1A22",card:"#122833",soft:"#0F212B",border:"#27485A",ink:"#EDF5F8",muted:"#9DB8C4",input:"#183240"}},
         mono:{cream:"#F2F2F2",card:"#FFFFFF",dark:"#111111",accent:"#111111",soft:"#BDBDBD",border:"#DDDDDD",ink:"#161616",muted:"#6B6B6B",hero:"linear-gradient(135deg,#111111 0%,#2B2B2B 70%,#3D3D3D 100%)",dark:{bg:"#111111",card:"#1D1D1D",soft:"#171717",border:"#383838",ink:"#F2F2F2",muted:"#AAAAAA",input:"#262626"}}
       };
       function applyTheme() {
@@ -2386,9 +2386,11 @@
       try{const _me=safeStore.get("ashmora_manager_email"); if(_me) document.getElementById("managerEmailInput").value=_me;}catch(e){} document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
       ["setThemeMode","setThemePalette","setThemeAccent"].forEach(id => document.getElementById(id)?.addEventListener("change", () => {
-        state.settings.themeMode = document.getElementById("setThemeMode").value; safeStore.set("ashmora_theme_mode", state.settings.themeMode); safeStore.set("ashmora_theme_palette", state.settings.themePalette); safeStore.set("ashmora_theme_accent", state.settings.themeAccent);
+        state.settings.themeMode = document.getElementById("setThemeMode").value;
         state.settings.themePalette = document.getElementById("setThemePalette").value;
+        if (id === "setThemePalette") document.getElementById("setThemeAccent").value = (THEME_PALETTES[state.settings.themePalette]||{}).accent || "#D96048";
         state.settings.themeAccent = document.getElementById("setThemeAccent").value;
+        safeStore.set("ashmora_theme_mode", state.settings.themeMode); safeStore.set("ashmora_theme_palette", state.settings.themePalette); safeStore.set("ashmora_theme_accent", state.settings.themeAccent);
         applyTheme();
         const hex = document.getElementById("setThemeAccent").value;
         const lum = c => { const v = parseInt(c,16)/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };

@@ -385,9 +385,9 @@
           <label class="field">
             שבוע (ראשון עד שבת)
             <div class="week-nav">
-              <button class="btn btn-sm btn-soft" id="btnPrevWeekEmp" type="button">◀</button>
+              <button class="btn btn-sm btn-soft" id="btnPrevWeekEmp" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
               <input type="text" id="empWeekInput" readonly />
-              <button class="btn btn-sm btn-soft" id="btnNextWeekEmp" type="button">▶</button>
+              <button class="btn btn-sm btn-soft" id="btnNextWeekEmp" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
             </div>
           </label>
         </div>
@@ -442,9 +442,9 @@
             <button class="btn btn-sm tab-btn" data-tab="settings" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> הגדרות עסק</button>
           </div>
           <div class="week-nav" style="max-width:240px;">
-            <button class="btn btn-sm btn-soft" id="btnPrevWeekMgr" type="button">◀</button>
+            <button class="btn btn-sm btn-soft" id="btnPrevWeekMgr" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
             <input type="text" id="mgrWeekInput" readonly />
-            <button class="btn btn-sm btn-soft" id="btnNextWeekMgr" type="button">▶</button>
+            <button class="btn btn-sm btn-soft" id="btnNextWeekMgr" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
           </div>
         </div>
       </div>
@@ -1036,7 +1036,7 @@
       }
 
       function currentWeekKey() { return getWeekKey(state.weekStart); }
-      function currentWeekRangeText() { return `${formatDM(state.weekStart)} – ${formatDM(addDays(state.weekStart, 6))}`; }
+      function currentWeekRangeText() { return `\u2066${formatDM(state.weekStart)} – ${formatDM(addDays(state.weekStart, 6))}\u2069`; }
 
       function getWeekSlotsMap() {
         const wk = currentWeekKey();

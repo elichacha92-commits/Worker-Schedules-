@@ -2375,7 +2375,7 @@
                     msg.includes("INVALID") || msg.includes("PASSWORD") ? "אימייל או סיסמה שגויים" : "ההתחברות נכשלה: " + msg);
         }
       }
-      document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
+      try{const _me=safeStore.get("ashmora_manager_email"); if(_me) document.getElementById("managerEmailInput").value=_me;}catch(e){} document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
       ["setThemeMode","setThemePalette","setThemeAccent"].forEach(id => document.getElementById(id)?.addEventListener("change", () => {
         state.settings.themeMode = document.getElementById("setThemeMode").value;

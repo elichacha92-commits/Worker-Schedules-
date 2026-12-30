@@ -288,11 +288,11 @@
     .card-title{font-size:1.45rem;}
     .section-heading{font-size:1.7rem;}
     table,.sync-pill,.btn,input,select,textarea{font-variant-numeric:tabular-nums;}
-    body.dark select,body.dark input,body.dark textarea{background:#232D28!important;color:#EDF2EE!important;border-color:#3A4740!important;color-scheme:dark;}
-    body.dark select:focus,body.dark input:focus,body.dark textarea:focus{background:#28332D!important;}
-    body.dark .day-card,body.dark .slot-select,body.dark #empDropBtn,body.dark #empDropMenu,body.dark #langMenu,body.dark .a11y-panel{background:#1C2420!important;color:#EDF2EE!important;}
-    body.dark table.sched-table th{background:#243129;color:#EDF2EE;}
-    body.dark ::placeholder{color:#8FA398!important;}
+    body.dark select,body.dark input,body.dark textarea{background:var(--input-bg)!important;color:var(--ink)!important;border-color:var(--border)!important;color-scheme:dark;}
+    body.dark select:focus,body.dark input:focus,body.dark textarea:focus{background:var(--input-bg)!important;}
+    body.dark .day-card,body.dark .slot-select,body.dark #empDropBtn,body.dark #empDropMenu,body.dark #langMenu,body.dark .a11y-panel{background:var(--card)!important;color:var(--ink)!important;}
+    body.dark table.sched-table th{background:var(--cream-soft);color:var(--ink);}
+    body.dark ::placeholder{color:var(--muted)!important;}
 
     table td,table th{font-family:"Heebo",sans-serif;}
     .btn{font-family:"Heebo",sans-serif;}
@@ -974,32 +974,34 @@
       };
 
       const THEME_PALETTES = {
-        ashmora:{cream:"#F4F6F3",card:"#FFFFFF",dark:"#12211B",accent:"#D96048",soft:"#A8C3A0",border:"#E1E7E0",ink:"#16241D",muted:"#63736A",hero:"linear-gradient(135deg,#12211B 0%,#1E3A2E 70%,#26503C 100%)"},
-        bistro:{cream:"#F6EFE2",card:"#FFFDF8",dark:"#1E1916",accent:"#CF5F27",soft:"#E3A528",border:"#E5D9C3",ink:"#231D19",muted:"#6E6258",hero:"linear-gradient(135deg,#1E1916 0%,#3A2A1E 70%,#5A3A22 100%)"},
-        sea:{cream:"#EEF4F6",card:"#FFFFFF",dark:"#0E2430",accent:"#1E88A8",soft:"#9CC8D8",border:"#D8E6EC",ink:"#12262F",muted:"#5E7480",hero:"linear-gradient(135deg,#0E2430 0%,#16404F 70%,#1E5A6E 100%)"},
-        mono:{cream:"#F2F2F2",card:"#FFFFFF",dark:"#111111",accent:"#111111",soft:"#BDBDBD",border:"#DDDDDD",ink:"#161616",muted:"#6B6B6B",hero:"linear-gradient(135deg,#111111 0%,#2B2B2B 70%,#3D3D3D 100%)"}
+        ashmora:{cream:"#F4F6F3",card:"#FFFFFF",dark:"#12211B",accent:"#D96048",soft:"#A8C3A0",border:"#E1E7E0",ink:"#16241D",muted:"#63736A",hero:"linear-gradient(135deg,#12211B 0%,#1E3A2E 70%,#26503C 100%)",dark:{bg:"#111813",card:"#1B261E",soft:"#16201A",border:"#324A3B",ink:"#F3F4F3",muted:"#A3B1A8",input:"#243328"}},
+        bistro:{cream:"#F6EFE2",card:"#FFFDF8",dark:"#1E1916",accent:"#CF5F27",soft:"#E3A528",border:"#E5D9C3",ink:"#231D19",muted:"#6E6258",hero:"linear-gradient(135deg,#1E1916 0%,#3A2A1E 70%,#5A3A22 100%)",dark:{bg:"#171210",card:"#241B16",soft:"#1E1713",border:"#453328",ink:"#F5EFE6",muted:"#B8A696",input:"#2E211A"}},
+        sea:{cream:"#EEF4F6",card:"#FFFFFF",dark:"#0E2430",accent:"#1E88A8",soft:"#9CC8D8",border:"#D8E6EC",ink:"#12262F",muted:"#5E7480",hero:"linear-gradient(135deg,#0E2430 0%,#16404F 70%,#1E5A6E 100%)",dark:{bg:"#0B1A22",card:"#122833",soft:"#0F212B",border:"#27485A",ink:"#EDF5F8",muted:"#9DB8C4",input:"#183240"}},
+        mono:{cream:"#F2F2F2",card:"#FFFFFF",dark:"#111111",accent:"#111111",soft:"#BDBDBD",border:"#DDDDDD",ink:"#161616",muted:"#6B6B6B",hero:"linear-gradient(135deg,#111111 0%,#2B2B2B 70%,#3D3D3D 100%)",dark:{bg:"#111111",card:"#1D1D1D",soft:"#171717",border:"#383838",ink:"#F2F2F2",muted:"#AAAAAA",input:"#262626"}}
       };
       function applyTheme() {
         const s = state.settings;
         const pal = THEME_PALETTES[s.themePalette] || THEME_PALETTES.ashmora;
         const _localMode = safeStore.get("ashmora_theme_mode"); const dark = (_localMode || s.themeMode) === "dark"; document.body.classList.toggle("dark", dark);
         const r = document.documentElement.style;
-        r.setProperty("--cream", dark ? "#101613" : pal.cream);
-        r.setProperty("--cream-soft", dark ? "#171E1A" : pal.card);
-        r.setProperty("--card", dark ? "#1C2420" : pal.card);
+        const dk = pal.dark || {};
+        r.setProperty("--cream", dark ? dk.bg : pal.cream);
+        r.setProperty("--cream-soft", dark ? dk.soft : pal.card);
+        r.setProperty("--card", dark ? dk.card : pal.card);
+        r.setProperty("--input-bg", dark ? dk.input : "#FFFFFF");
         r.setProperty("--dark", pal.dark);
         r.setProperty("--orange", s.themeAccent || pal.accent);
         r.setProperty("--orange-hover", s.themeAccent || pal.accent);
         r.setProperty("--mustard", pal.soft);
-        r.setProperty("--border", dark ? "#2E3A34" : pal.border);
-        r.setProperty("--ink", dark ? "#EDF2EE" : pal.ink);
-        r.setProperty("--muted", dark ? "#9DB0A5" : pal.muted);
-        document.body.style.background = dark ? "#101613" : pal.cream;
-        document.body.style.color = dark ? "#EDF2EE" : pal.ink;
+        r.setProperty("--border", dark ? dk.border : pal.border);
+        r.setProperty("--ink", dark ? dk.ink : pal.ink);
+        r.setProperty("--muted", dark ? dk.muted : pal.muted);
+        document.body.style.background = dark ? dk.bg : pal.cream;
+        document.body.style.color = dark ? dk.ink : pal.ink;
         const hero = document.querySelector(".hero-banner");
         if (hero) hero.style.background = pal.hero;
         const header = document.querySelector("header.site-header");
-        if (header) header.style.background = dark ? "rgba(16,22,19,.95)" : "rgba(255,255,255,.92)";
+        if (header) header.style.background = dark ? dk.bg : "rgba(255,255,255,.92)";
       }
       function applyBranding() {
         applyTheme();

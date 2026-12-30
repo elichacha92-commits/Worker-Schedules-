@@ -446,6 +446,7 @@
             <button class="btn btn-sm tab-btn" data-tab="payroll" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.2 1-3.2 2.3 0 3.4 6.8 1.6 6.8 4.4 0 1.3-1.4 2.3-3.6 2.3-1.6 0-3-.6-3.7-1.7"/></svg> שכר חודשי</button>
             <button class="btn btn-sm tab-btn" data-tab="pos" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/></svg> תובנות קופה</button>
             <button class="btn btn-sm tab-btn" data-tab="costs" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg> עלויות</button>
+            <button class="btn btn-sm tab-btn" data-tab="mgmt" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ניהול</button>
             <button class="btn btn-sm tab-btn" data-tab="settings" type="button"><svg class="tab-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> הגדרות עסק</button>
           </div>
           <div class="week-nav" style="max-width:240px;">
@@ -613,6 +614,23 @@
         <h3 style="margin:18px 0 8px;">קניות חודשיות מספקים</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="purSupplier" style="max-width:180px;"></select><input type="number" id="purAmount" placeholder="סכום החודש ₪" min="0" step="10" style="max-width:170px;" /><button class="btn btn-sm btn-orange" id="btnAddPurchase" type="button">הוסף קנייה לחודש</button></div>
         <div id="purchasesList" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="tab-mgmt" class="card hidden">
+        <h2 class="card-title">ניהול העסק</h2>
+        <h3 style="margin:14px 0 8px;">שעון נוכחות היום</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><select id="clockEmp" style="max-width:180px;"></select><button class="btn btn-sm btn-soft" id="btnClockIn" type="button">כניסה</button><button class="btn btn-sm btn-soft" id="btnClockOut" type="button">יציאה</button></div><div id="clockList"></div>
+        <h3 style="margin:18px 0 8px;">מסמכי עובדים ותוקף</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="docEmp" style="max-width:180px;"></select><input type="text" id="docName" placeholder="מסמך, למשל אישור רפואי" style="max-width:200px;" /><input type="date" id="docExpiry" style="max-width:170px;" /><button class="btn btn-sm btn-orange" id="btnAddDoc" type="button">הוסף מסמך</button></div>
+        <div id="docsList" style="margin-top:8px;"></div>
+        <h3 style="margin:18px 0 8px;">הוצאות חודשיות ורווח</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><label>חודש <input type="month" id="mgmtMonth" style="max-width:170px;" /></label><input type="number" id="expRent" placeholder="שכירות ₪" min="0" style="max-width:140px;" /><input type="number" id="expUtilities" placeholder="חשמל ומים ₪" min="0" style="max-width:150px;" /><input type="number" id="expOther" placeholder="אחר ₪" min="0" style="max-width:130px;" /><button class="btn btn-sm btn-orange" id="btnSaveExpenses" type="button">שמור הוצאות</button></div>
+        <div id="pnlSummary" style="margin-top:10px;"></div>
+        <h3 style="margin:18px 0 8px;">משימות צוות</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="taskText" placeholder="משימה חדשה" style="max-width:280px;" /><button class="btn btn-sm btn-orange" id="btnAddTask" type="button">הוסף משימה</button></div>
+        <div id="tasksList" style="margin-top:8px;"></div>
+        <h3 style="margin:18px 0 8px;">סניף נוסף</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="branchId" placeholder="שם סניף באנגלית" style="max-width:200px;" /><button class="btn btn-sm btn-soft" id="btnBranch" type="button">פתח סניף</button></div>
+        <p class="card-sub">כל סניף מקבל קישור ונתונים משלו.</p>
       </div>
 
       <!-- TAB: SETTINGS (NEW MULTI-TENANT & RULES PANEL) -->
@@ -1130,7 +1148,7 @@
             slotsJson: { stringValue: JSON.stringify(state.slotsByWeek) },
             noticeJson: { stringValue: JSON.stringify(state.noticeByWeek) },
             swapsJson: { stringValue: JSON.stringify(state.swaps || []) },
-            tipsJson: { stringValue: JSON.stringify(state.tipsByDate || {}) },
+            tipsJson: { stringValue: JSON.stringify(state.tipsByDate || {}) }, clockJson: { stringValue: JSON.stringify(state.clock || []) },
             updatedAt: { stringValue: new Date().toISOString() }
           }
         };
@@ -1151,7 +1169,7 @@
       function savePrivateToCloud() {
         const token = managerIdToken(); if (!token) return;
         const priv = {};
-        state.roster.forEach(e => { priv[e.id] = { wage: e.wage ?? null, phone: e.phone || "", payTerms: e.payTerms || null }; }); priv._costs = state.costs || null;
+        state.roster.forEach(e => { priv[e.id] = { wage: e.wage ?? null, phone: e.phone || "", payTerms: e.payTerms || null }; }); priv._costs = state.costs || null; priv._mgmt = state.mgmt || null;
         fetch(PRIVATE_DOC_URL, { method: "PATCH",
           headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
           body: JSON.stringify({ fields: { privateJson: { stringValue: JSON.stringify(priv) }, updatedAt: { stringValue: new Date().toISOString() } } })
@@ -1165,7 +1183,7 @@
           const doc = await res.json();
           const priv = JSON.parse(doc?.fields?.privateJson?.stringValue || "{}");
           state.roster.forEach(e => { const v = priv[e.id]; if (v) { if (v.wage != null) e.wage = v.wage; e.phone = v.phone || e.phone || ""; if (v.payTerms) e.payTerms = v.payTerms; } });
-          if (priv._costs) state.costs = priv._costs; renderRoster(); try { renderDashboard(); renderCosts(); } catch (e) {}
+          if (priv._costs) state.costs = priv._costs; if (priv._mgmt) state.mgmt = priv._mgmt; renderRoster(); try { renderDashboard(); renderCosts(); } catch (e) {}
         } catch (e) {}
       }
       function saveAll() { saveLocalOnly(); saveToCloud(); }
@@ -1203,7 +1221,7 @@
             if (f.slotsJson) state.slotsByWeek = safeParse(f.slotsJson, state.slotsByWeek);
             if (f.noticeJson) state.noticeByWeek = safeParse(f.noticeJson, state.noticeByWeek);
             if (f.swapsJson) state.swaps = safeParse(f.swapsJson, state.swaps || []);
-            if (f.tipsJson) state.tipsByDate = safeParse(f.tipsJson, state.tipsByDate || {});
+            if (f.tipsJson) state.tipsByDate = safeParse(f.tipsJson, state.tipsByDate || {}); if (f.clockJson) state.clock = safeParse(f.clockJson, state.clock || []);
 
             saveLocalOnly();
             applyBranding();
@@ -2485,7 +2503,7 @@
         const supOpts=c.suppliers.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join("");
         document.getElementById("ingSupplier").innerHTML=supOpts||'<option value="">בלי ספק</option>';
         document.getElementById("purSupplier").innerHTML=supOpts||'<option value="">בלי ספק</option>';
-        document.getElementById("suppliersList").innerHTML=c.suppliers.map(x=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(x.name)}</strong> ${escapeHtml(x.phone||"")}</span><button class="btn btn-xs btn-danger" data-del-sup="${x.id}" type="button">מחק</button></div>`).join("")||'<p class="card-sub">עוד אין ספקים.</p>';
+        document.getElementById("suppliersList").innerHTML=c.suppliers.map(x=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(x.name)}</strong> ${escapeHtml(x.phone||"")}</span><span><a class="btn btn-xs btn-soft" target="_blank" href="https://wa.me/${(x.phone||"").replace(/[^0-9]/g,"").replace(/^0/,"972")}?text=${encodeURIComponent("היי "+x.name+", הזמנה: "+c.ingredients.filter(i=>i.supplierId===x.id).map(i=>i.name).join(", "))}">הזמן בוואטסאפ</a> <button class="btn btn-xs btn-danger" data-del-sup="${x.id}" type="button">מחק</button></span></div>`).join("")||'<p class="card-sub">עוד אין ספקים.</p>';
         document.getElementById("ingredientsList").innerHTML=c.ingredients.map(x=>{const sup=c.suppliers.find(y=>y.id===x.supplierId);return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(x.name)}</strong> · ${escapeHtml(sup?sup.name:"")} · ₪${x.price} ל${escapeHtml(x.unit)}</span><button class="btn btn-xs btn-danger" data-del-ing="${x.id}" type="button">מחק</button></div>`;}).join("")||'<p class="card-sub">עוד אין מרכיבים.</p>';
         document.getElementById("dishesList").innerHTML=c.dishes.map(d=>{const cost=dishCost(d);const fp=d.price?Math.round(cost/d.price*100):0;return `<div style="border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong>${escapeHtml(d.name)}</strong><span>מכירה ₪${d.price} · עלות ₪${cost.toFixed(1)} · פוד קוסט <span style="color:${fp>35?"#D96048":"#265C48"};font-weight:800;">${fp}%</span> · רווח ₪${(d.price-cost).toFixed(1)}</span><button class="btn btn-xs btn-danger" data-del-dish="${d.id}" type="button">מחק מנה</button></div><div style="margin:8px 0;">${(d.items||[]).map((it,i)=>{const ing=c.ingredients.find(x=>x.id===it.ingId);return ing?`<span style="display:inline-block;margin:2px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;">${escapeHtml(ing.name)} ${it.qty} ${escapeHtml(ing.unit)} <button data-del-item="${d.id}:${i}" type="button" style="border:none;background:none;cursor:pointer;">✕</button></span>`:"";}).join("")}</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="dishIng-${d.id}" style="max-width:200px;">${c.ingredients.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join("")}</select><input type="number" id="dishQty-${d.id}" placeholder="כמות" min="0" step="0.01" style="max-width:110px;" /><button class="btn btn-sm btn-soft" data-add-item="${d.id}" type="button">הוסף למנה</button></div></div>`;}).join("")||'<p class="card-sub">עוד אין מנות.</p>';
         document.getElementById("purchasesList").innerHTML=c.purchases.filter(x=>x.month===month).map(x=>{const sup=c.suppliers.find(y=>y.id===x.supplierId);return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span>${escapeHtml(sup?sup.name:"ספק")} · ₪${x.amount.toLocaleString()}</span><button class="btn btn-xs btn-danger" data-del-pur="${x.id}" type="button">מחק</button></div>`;}).join("")||'<p class="card-sub">אין קניות לחודש הזה.</p>';
@@ -2502,13 +2520,41 @@
         if(e.target.dataset.addItem){const d=c.dishes.find(x=>x.id===e.target.dataset.addItem);const ingId=document.getElementById("dishIng-"+d.id)?.value;const qty=Number(document.getElementById("dishQty-"+d.id)?.value);if(d&&ingId&&qty>0){d.items.push({ingId,qty});saveAll();renderCosts();}return;}
         if(e.target.dataset.delItem){const [did,idx]=e.target.dataset.delItem.split(":");const d=c.dishes.find(x=>x.id===did);if(d){d.items.splice(Number(idx),1);saveAll();renderCosts();}}
       });
+
+      function mgmtData(){ if(!state.mgmt) state.mgmt={docs:[],expenses:{},tasks:[]}; return state.mgmt; }
+      function clockAction(type){ const empId=document.getElementById("clockEmp")?.value; if(!empId){showToast("בחר עובד קודם");return;} state.clock=state.clock||[]; state.clock.push({id:"c"+Date.now(),empId,type,at:new Date().toISOString()}); saveAll(); renderMgmt(); showToast(type==="in"?"כניסה נרשמה ✓":"יציאה נרשמה ✓"); }
+      document.getElementById("btnClockIn")?.addEventListener("click",()=>clockAction("in"));
+      document.getElementById("btnClockOut")?.addEventListener("click",()=>clockAction("out"));
+      function renderMgmt(){
+        const m=mgmtData(); const today=new Date().toISOString().slice(0,10);
+        const recs=(state.clock||[]).filter(r=>r.at.startsWith(today));
+        document.getElementById("clockList").innerHTML=recs.map(r=>{const e=state.roster.find(x=>x.id===r.empId);return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span><strong>${escapeHtml(e?e.name:"")}</strong> ${r.type==="in"?"כניסה":"יציאה"}</span><span>${r.at.slice(11,16)}</span></div>`;}).join("")||'<p class="card-sub">אין החתמות היום.</p>';
+        document.getElementById("docEmp").innerHTML=state.roster.map(e=>`<option value="${e.id}">${escapeHtml(e.name)}</option>`).join(""); document.getElementById("clockEmp").innerHTML=document.getElementById("docEmp").innerHTML;
+        const soon=Date.now()+30*864e5;
+        document.getElementById("docsList").innerHTML=m.docs.map(d=>{const e=state.roster.find(x=>x.id===d.empId);const warn=new Date(d.expiry).getTime()<soon;return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);color:${warn?"#D96048":"inherit"};"><span><strong>${escapeHtml(e?e.name:"")}</strong> · ${escapeHtml(d.name)} · עד ${d.expiry}${warn?" · מתקרב לפקיעה":""}</span><button class="btn btn-xs btn-danger" data-del-doc="${d.id}" type="button">מחק</button></div>`;}).join("")||'<p class="card-sub">אין מסמכים.</p>';
+        const mEl=document.getElementById("mgmtMonth"); if(!mEl.value)mEl.value=today.slice(0,7); const month=mEl.value; const exp=m.expenses[month]||{};
+        ["expRent","expUtilities","expOther"].forEach((id,i)=>{const el=document.getElementById(id); if(document.activeElement!==el) el.value=[exp.rent,exp.utilities,exp.other][i]||"";});
+        const sales=posData().filter(r=>String(r.date).startsWith(month)).reduce((a,r)=>a+(Number(r.sales)||0),0);
+        const labor=computePayroll(month).reduce((a,r)=>a+r.gross,0);
+        const c=costsData(); const purchases=c.purchases.filter(x=>x.month===month).reduce((a,x)=>a+x.amount,0); const inv=(c.inventory||{})[month]||{}; const food=Math.max(0,(inv.start||0)+purchases-(inv.end||0));
+        const fixed=(exp.rent||0)+(exp.utilities||0)+(exp.other||0); const net=sales-food-labor-fixed; const money=n=>"₪"+Math.round(n).toLocaleString();
+        document.getElementById("pnlSummary").innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">${[["מכירות",sales],["פוד קוסט",food],["לייבור",labor],["הוצאות קבועות",fixed],["רווח נקי משוער",net]].map(([t,v])=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;"><div style="font-size:.8rem;color:var(--muted);font-weight:600;">${t}</div><div style="font-size:1.4rem;font-weight:800;color:${t.includes("רווח")?(net>=0?"#265C48":"#D96048"):"inherit"};">${money(v)}</div></div>`).join("")}</div>`;
+        document.getElementById("tasksList").innerHTML=m.tasks.map(t=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><label><input type="checkbox" data-task-done="${t.id}" ${t.done?"checked":""} /> <span style="${t.done?"text-decoration:line-through;":""}">${escapeHtml(t.text)}</span></label><button class="btn btn-xs btn-danger" data-del-task="${t.id}" type="button">מחק</button></div>`).join("")||'<p class="card-sub">אין משימות.</p>';
+      }
+      document.getElementById("mgmtMonth")?.addEventListener("change",renderMgmt);
+      document.getElementById("btnAddDoc")?.addEventListener("click",()=>{const n=document.getElementById("docName").value.trim();const ex=document.getElementById("docExpiry").value;if(!n||!ex)return;mgmtData().docs.push({id:"doc"+Date.now(),empId:document.getElementById("docEmp").value,name:n,expiry:ex});saveAll();renderMgmt();});
+      document.getElementById("btnSaveExpenses")?.addEventListener("click",()=>{const m=mgmtData();m.expenses[document.getElementById("mgmtMonth").value]={rent:Number(document.getElementById("expRent").value)||0,utilities:Number(document.getElementById("expUtilities").value)||0,other:Number(document.getElementById("expOther").value)||0};saveAll();renderMgmt();});
+      document.getElementById("btnAddTask")?.addEventListener("click",()=>{const t=document.getElementById("taskText").value.trim();if(!t)return;mgmtData().tasks.push({id:"t"+Date.now(),text:t,done:false});document.getElementById("taskText").value="";saveAll();renderMgmt();});
+      document.getElementById("btnBranch")?.addEventListener("click",()=>{const b=document.getElementById("branchId").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");if(b)window.open(location.pathname+"?biz="+b,"_blank");});
+      document.getElementById("tab-mgmt")?.addEventListener("click",e=>{const m=mgmtData();if(e.target.dataset.delDoc){m.docs=m.docs.filter(x=>x.id!==e.target.dataset.delDoc);saveAll();renderMgmt();}if(e.target.dataset.delTask){m.tasks=m.tasks.filter(x=>x.id!==e.target.dataset.delTask);saveAll();renderMgmt();}});
+      document.getElementById("tab-mgmt")?.addEventListener("change",e=>{if(e.target.dataset.taskDone){const t=mgmtData().tasks.find(x=>x.id===e.target.dataset.taskDone);if(t){t.done=e.target.checked;saveAll();renderMgmt();}}});
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const t = btn.dataset.tab;
-          ["dashboard", "schedule", "roster", "analytics", "payroll", "pos", "costs", "settings"].forEach(id => document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== t));
-          try { if (t === "payroll") renderPayroll(); if (t === "pos") renderPos(); if (t === "dashboard") renderDashboard(); if (t === "costs") renderCosts(); } catch (err) { console.error(err); }
+          ["dashboard", "schedule", "roster", "analytics", "payroll", "pos", "costs", "mgmt", "settings"].forEach(id => document.getElementById("tab-" + id)?.classList.toggle("hidden", id !== t));
+          try { if (t === "payroll") renderPayroll(); if (t === "pos") renderPos(); if (t === "dashboard") renderDashboard(); if (t === "costs") renderCosts(); if (t === "mgmt") renderMgmt(); } catch (err) { console.error(err); }
         });
       });
 
@@ -2528,6 +2574,7 @@
 
       /* ===== i18n: he / en / ru / ar / es ===== */
       const I18N = {
+        "ניהול": {en:"Manage",ru:"Управление",ar:"الإدارة",es:"Gestión"},
         "עלויות": {en:"Costs",ru:"Затраты",ar:"التكاليف",es:"Costos"},
         "פוד קוסט ולייבור קוסט": {en:"Food & labor cost",ru:"Food и labor cost",ar:"تكلفة الطعام والعمل",es:"Costo de comida y mano de obra"},
         "ספקים": {en:"Suppliers",ru:"Поставщики",ar:"الموردون",es:"Proveedores"},

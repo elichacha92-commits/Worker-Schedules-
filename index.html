@@ -981,7 +981,7 @@
       };
       function applyTheme() {
         const s = state.settings;
-        const pal = THEME_PALETTES[s.themePalette] || THEME_PALETTES.ashmora;
+        const pal = THEME_PALETTES[safeStore.get("ashmora_theme_palette") || s.themePalette] || THEME_PALETTES.ashmora;
         const _localMode = safeStore.get("ashmora_theme_mode"); const dark = (_localMode || s.themeMode) === "dark"; document.body.classList.toggle("dark", dark);
         const r = document.documentElement.style;
         const dk = pal.dark || {};
@@ -990,8 +990,8 @@
         r.setProperty("--card", dark ? dk.card : pal.card);
         r.setProperty("--input-bg", dark ? dk.input : "#FFFFFF");
         r.setProperty("--dark", pal.dark);
-        r.setProperty("--orange", s.themeAccent || pal.accent);
-        r.setProperty("--orange-hover", s.themeAccent || pal.accent);
+        r.setProperty("--orange", safeStore.get("ashmora_theme_accent") || s.themeAccent || pal.accent);
+        r.setProperty("--orange-hover", safeStore.get("ashmora_theme_accent") || s.themeAccent || pal.accent);
         r.setProperty("--mustard", pal.soft);
         r.setProperty("--border", dark ? dk.border : pal.border);
         r.setProperty("--ink", dark ? dk.ink : pal.ink);
@@ -1020,7 +1020,7 @@
         const s = state.settings;
         document.getElementById("setBizName").value = s.bizName || "";
         const _sv=(id,v)=>{const e=document.getElementById(id); if(e) e.value=v;};
-        _sv("setThemeMode", safeStore.get("ashmora_theme_mode") || s.themeMode || "light"); _sv("setThemePalette", s.themePalette || "ashmora"); if(s.themeAccent) _sv("setThemeAccent", s.themeAccent);
+        _sv("setThemeMode", safeStore.get("ashmora_theme_mode") || s.themeMode || "light"); _sv("setThemePalette", safeStore.get("ashmora_theme_palette") || s.themePalette || "ashmora"); const _acc=safeStore.get("ashmora_theme_accent")||s.themeAccent; if(_acc) _sv("setThemeAccent", _acc);
         _sv("setShabbatPct", s.shabbatPct ?? 150); _sv("setHolidayPct", s.holidayPct ?? 150);
         _sv("setOt1Pct", s.ot1Pct ?? 125); _sv("setOt2Pct", s.ot2Pct ?? 150);
         _sv("setDailyReg", s.dailyRegularHours ?? 8); _sv("setTravel", s.travelPerDay ?? 0);
@@ -2386,7 +2386,7 @@
       try{const _me=safeStore.get("ashmora_manager_email"); if(_me) document.getElementById("managerEmailInput").value=_me;}catch(e){} document.getElementById("btnUnlockManager").addEventListener("click", () => unlockManager("signin"));
       document.getElementById("btnSignupManager")?.addEventListener("click", () => unlockManager("signup"));
       ["setThemeMode","setThemePalette","setThemeAccent"].forEach(id => document.getElementById(id)?.addEventListener("change", () => {
-        state.settings.themeMode = document.getElementById("setThemeMode").value; safeStore.set("ashmora_theme_mode", state.settings.themeMode);
+        state.settings.themeMode = document.getElementById("setThemeMode").value; safeStore.set("ashmora_theme_mode", state.settings.themeMode); safeStore.set("ashmora_theme_palette", state.settings.themePalette); safeStore.set("ashmora_theme_accent", state.settings.themeAccent);
         state.settings.themePalette = document.getElementById("setThemePalette").value;
         state.settings.themeAccent = document.getElementById("setThemeAccent").value;
         applyTheme();

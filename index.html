@@ -803,7 +803,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data?.error?.message || "AUTH_FAILED");
-        safeStore.set("ashmora_id_token", data.idToken);
+        safeStore.set("ashmora_id_token", data.idToken); safeStore.set("ashmora_manager_email", email);
         safeStore.set("ashmora_refresh_token", data.refreshToken);
         safeStore.set("ashmora_manager_email", data.email || email);
         return data;

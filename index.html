@@ -855,6 +855,8 @@
         return data;
       }
       function managerIdToken() { return safeStore.get("ashmora_id_token") || ""; }
+      let anonToken = safeStore.get("ashmora_anon_token") || "";
+      async function ensureAnonToken(){ if(managerIdToken()) return managerIdToken(); if(anonToken) return anonToken; try{ const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})}); const d=await r.json(); anonToken=d.idToken||""; if(anonToken) safeStore.set("ashmora_anon_token",anonToken);}catch(e){} return anonToken; }
       function apiUrl(url) { return url; }
 
       const LS_PREFIX = "sched_" + BIZ_ID + "_v14_";
@@ -1152,11 +1154,11 @@
             updatedAt: { stringValue: new Date().toISOString() }
           }
         };
-        return fetch(apiUrl(SHIFTS_DOC_URL), {
+        return ensureAnonToken().then(tok => fetch(apiUrl(SHIFTS_DOC_URL), {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...(tok?{"Authorization":"Bearer "+tok}:{}) },
           body: JSON.stringify(payload)
-        })
+        }))
           .then(res => {
             if (!res.ok) throw new Error("HTTP " + res.status);
             setSyncStatus("ok", "מסונכרן בענן ✓");

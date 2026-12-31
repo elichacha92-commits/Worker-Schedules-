@@ -645,7 +645,7 @@
           </label>
           <label class="field">
             לוגו העסק (יופיע ליד שם העסק)
-            <input type="file" id="setBizLogo" accept="image/*" />
+            <span class="btn btn-sm" style="text-align:center;">בחירת קובץ</span><input type="file" id="setBizLogo" accept="image/*" style="display:none;" />
           </label>
           <label class="field">מצב תצוגה
             <select id="setThemeMode"><option value="light">בהיר</option><option value="dark">כהה</option></select>
@@ -2583,6 +2583,7 @@
 
       /* ===== i18n: he / en / ru / ar / es ===== */
       const I18N = {
+        "בחירת קובץ": {en:"Choose file",ru:"Выбрать файл",ar:"اختر ملفًا",es:"Elegir archivo"},
         "הוסף מנה": {en:"Add dish",ru:"Добавить блюдо",ar:"إضافة طبق",es:"Agregar plato"},
         "הוסף מסמך": {en:"Add document",ru:"Добавить документ",ar:"إضافة مستند",es:"Agregar documento"},
         "הוסף מרכיב": {en:"Add ingredient",ru:"Добавить ингредиент",ar:"إضافة مكون",es:"Agregar ingrediente"},
